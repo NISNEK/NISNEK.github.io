@@ -145,10 +145,15 @@
         '<h4 class="career__company">' + esc(c.company) + '</h4>' +
         '<p class="career__meta">' + esc(c.role) + '<span>' + esc(c.type) + '</span>' + (c.place ? '<span>' + esc(c.place) + '</span>' : '') + '</p>' +
         '<ul class="career__points">' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        (c.learned ? '<div class="career__learned"><p class="career__learned-label">この経験で身についたこと</p><p>' + esc(c.learned) + '</p></div>' : '') +
       '</div></li>';
   }).join('');
   function factRows(list) {
-    return list.map(function (f) { return '<div><dt class="mono">' + esc(f.date) + '</dt><dd>' + esc(f.text) + '</dd></div>'; }).join('');
+    return list.map(function (f) {
+      return '<div><dt class="mono">' + esc(f.date) + '</dt><dd>' + esc(f.text) +
+        (f.note ? '<small>' + esc(f.note) + '</small>' : '') +
+        (f.work ? '<a class="text-link" href="#works/' + f.work + '">作品を見る<span aria-hidden="true">→</span></a>' : '') + '</dd></div>';
+    }).join('');
   }
   $('#edu-list').innerHTML = factRows(D.EDUCATION);
   $('#award-list').innerHTML = factRows(D.AWARDS);

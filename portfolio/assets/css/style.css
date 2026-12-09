@@ -546,12 +546,12 @@ dialog::backdrop { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(4px)
 .wd__bar-demo { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: filter 0.2s; }
 .wd__bar-demo:hover { filter: brightness(1.1); }
 @media (max-width: 599px) { .btn--demo { width: 100%; } }
-.wd__nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.wd__nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
 .wd__nav button { padding: 24px clamp(20px, 4vw, 40px); border: 0; background: none; text-align: left; display: grid; gap: 4px; transition: background-color 0.3s; }
 .wd__nav button + button { text-align: right; border-left: 1px solid var(--line); }
 .wd__nav button:hover { background: var(--surface); }
 .wd__nav small { font-size: 12px; color: var(--muted); }
-.wd__nav strong { background: none; font-size: clamp(16px, 2vw, 22px); font-weight: 900; }
+.wd__nav strong { overflow-wrap: anywhere; background: none; font-size: clamp(16px, 2vw, 22px); font-weight: 900; }
 
 .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgba(10, 10, 12, 0.94); color: #fff; }
 .lightbox::backdrop { background: transparent; }
@@ -676,3 +676,18 @@ dialog::backdrop { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(4px)
 .side-note__body b { font-size: 15px; font-weight: 900; color: var(--ink); margin-right: 12px; }
 .side-note__body span { color: var(--muted); margin-right: 4px; }
 .side-note__body small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+/* 代表作（1点） */
+.picks__list--one .pick { grid-template-columns: 176px 1fr; gap: 16px; padding: 10px; }
+.picks__list--one .pick img { width: 176px; height: 110px; }
+.picks__list--one .pick b { font-size: 19px; }
+.pick__award { color: var(--accent) !important; font-weight: 700; margin-top: 4px; }
+@media (max-width: 420px) { .picks__list--one .pick { grid-template-columns: 1fr; } .picks__list--one .pick img { width: 100%; height: auto; aspect-ratio: 16 / 10; } }
+
+/* 職務経歴：身についたこと / 受賞の補足 */
+.career__learned { margin-top: 18px; padding: 16px 18px; background: var(--surface); border-left: 2px solid var(--accent); font-size: 14px; color: var(--ink-2); line-height: 1.9; max-width: 44em; }
+.career__learned-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.facts__list dd small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.facts__list dd .text-link { margin-top: 6px; font-size: 13px; }
+/* 狭い画面では作品詳細の上部バーからパンくずを省き、横はみ出しを防ぐ */
+@media (max-width: 480px) { .wd__crumb { display: none; } .wd__bar { justify-content: flex-end; } }
