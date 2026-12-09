@@ -188,10 +188,10 @@ strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--ac
 .theme-toggle .i-moon { display: none; }
 [data-theme="dark"] .theme-toggle .i-sun { display: none; }
 [data-theme="dark"] .theme-toggle .i-moon { display: block; }
-.menu-toggle { display: none; flex-direction: column; gap: 6px; }
-.menu-toggle__bar { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease); }
-.menu-toggle[aria-expanded="true"] .menu-toggle__bar:first-child { transform: translateY(3.75px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] .menu-toggle__bar:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.menu-toggle { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.menu-toggle__bar { display: block; width: 18px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:last-child { transform: translateY(-4px) rotate(-45deg); }
 
 @media (min-width: 1100px) { .header__now { display: inline-flex; } }
 @media (max-width: 899px) {
@@ -284,7 +284,7 @@ body.is-locked { overflow: hidden; }
 /* ---------- 7. Sections ---------- */
 /* About */
 .about__grid { display: grid; gap: 56px; }
-.about__text { display: grid; gap: 1.4em; font-size: clamp(15px, 1.3vw, 17px); color: var(--ink-2); max-width: 36em; }
+.about__text { display: grid; gap: 1.3em; font-size: clamp(15px, 1.2vw, 16.5px); line-height: 2; color: var(--ink-2); max-width: 38em; }
 .traits { display: grid; gap: 0 40px; border-top: 1px solid var(--line); margin-top: clamp(56px, 8vw, 96px); }
 @media (min-width: 900px) { .traits { grid-template-columns: repeat(3, 1fr); } }
 .trait { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -623,21 +623,8 @@ dialog::backdrop { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(4px)
 .career__points li, .wd__list li { position: relative; padding-left: 22px; }
 .career__points li::before, .wd__list li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 10px; height: 2px; background: var(--accent); }
 
-.about__cols { display: grid; gap: 40px; margin-top: clamp(56px, 7vw, 88px); }
-@media (min-width: 900px) { .about__cols { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
-.dev-card { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
-.dev-card__label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-.dev-card__title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; color: var(--ink); line-height: 1.3; }
-.dev-card__meta { font-size: 13px; color: var(--muted); }
 .text-link { display: inline-flex; gap: 6px; align-items: center; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; word-break: break-all; }
 .text-link:hover { text-decoration-thickness: 2px; }
-.facts { display: grid; align-content: start; }
-.facts .sub-title { margin: 28px 0 10px; }
-.facts .sub-title:first-child { margin-top: 0; }
-.facts__list div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.facts__list dt { color: var(--accent); font-size: 13px; }
-.facts__certs { display: grid; }
-.facts__certs li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 
 .works__noscript { display: grid; gap: 8px; padding: 24px; border: 1px solid var(--line); }
 
@@ -660,7 +647,7 @@ dialog::backdrop { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(4px)
 .skill__filter { border: 1px solid var(--line-strong); background: none; border-radius: 999px; padding: 4px 12px; min-height: 32px; font-size: 12px; color: var(--ink-2); transition: border-color 0.2s, color 0.2s; }
 .skill__filter:hover, .skill__filter:focus-visible { border-color: var(--accent); color: var(--accent); }
 .skill__works { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
-.skill__works a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.skill__works a { display: inline-block; padding: 4px 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .skill__works a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .skill__evidence { font-size: 12px; color: var(--muted); }
 
@@ -671,3 +658,21 @@ dialog::backdrop { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(4px)
 .send-steps li:nth-child(2) b::before { content: "2. "; color: var(--accent); }
 .send-steps li:nth-child(3) b::before { content: "3. "; color: var(--accent); }
 .contact__intro > p.contact__note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+/* 学歴・受賞・資格 */
+.facts { display: grid; gap: 40px; margin-top: clamp(56px, 7vw, 88px); }
+@media (min-width: 900px) { .facts { grid-template-columns: 0.8fr 1.4fr 1fr; gap: 48px; } }
+.facts .sub-title { margin-bottom: 10px; }
+.facts__list div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.facts__list dt { color: var(--accent); font-size: 13px; line-height: 1.9; }
+.facts__certs { display: grid; }
+.facts__certs li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+
+/* 個人開発（作品一覧の下に小さく） */
+.side-note { display: grid; gap: 6px 24px; margin-top: clamp(40px, 5vw, 64px); padding: 20px 0; border-top: 1px dashed var(--line-strong); border-bottom: 1px dashed var(--line-strong); }
+@media (min-width: 760px) { .side-note { grid-template-columns: 120px 1fr; align-items: baseline; } }
+.side-note__label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.side-note__body { font-size: 14px; color: var(--ink-2); line-height: 1.9; }
+.side-note__body b { font-size: 15px; font-weight: 900; color: var(--ink); margin-right: 12px; }
+.side-note__body span { color: var(--muted); margin-right: 4px; }
+.side-note__body small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
