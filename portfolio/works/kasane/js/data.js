@@ -1,0 +1,225 @@
+/* =========================================================
+   KASANE — Product / Lookbook / Journal data
+   ※ 静的サイトのため、商品データはこのファイルで管理しています。
+   ========================================================= */
+(function () {
+  const IMG = 'assets/images/';
+
+  const CATEGORIES = [
+    { id: 'outerwear', name: 'Outerwear', ja: 'アウター', image: IMG + 'coat-camel-men-model.jpg' },
+    { id: 'knitwear', name: 'Knitwear', ja: 'ニット', image: IMG + 'knit-mocha-detail.jpg' },
+    { id: 'shirts', name: 'Shirts & Tops', ja: 'シャツ・トップス', image: IMG + 'shirt-white-women-model.jpg' },
+    { id: 'bottoms', name: 'Bottoms', ja: 'パンツ', image: IMG + 'trousers-beige-wide.jpg' },
+    { id: 'dresses', name: 'Dresses', ja: 'ワンピース', image: IMG + 'dress-linen-kaftan.jpg' },
+    { id: 'bags', name: 'Bags', ja: 'バッグ', image: IMG + 'bag-leather-tote-cognac.jpg' },
+    { id: 'shoes', name: 'Shoes', ja: 'シューズ', image: IMG + 'shoes-derby-brown.jpg' }
+  ];
+
+  const C = {
+    camel: { name: 'Camel', hex: '#b48a62' },
+    sand: { name: 'Sand', hex: '#d8c6a8' },
+    ivory: { name: 'Ivory', hex: '#efe9dd' },
+    stone: { name: 'Stone', hex: '#a8a29a' },
+    charcoal: { name: 'Charcoal', hex: '#45423e' },
+    black: { name: 'Black', hex: '#1f1d1b' },
+    white: { name: 'White', hex: '#f8f7f4' },
+    mocha: { name: 'Mocha', hex: '#8a6a52' },
+    olive: { name: 'Olive', hex: '#5f6a45' },
+    cognac: { name: 'Cognac', hex: '#9a5a2e' },
+    brown: { name: 'Brown', hex: '#6b4a33' },
+    natural: { name: 'Natural', hex: '#d9d1c1' },
+    greige: { name: 'Greige', hex: '#bfb5a6' },
+    stripe: { name: 'Pinstripe', hex: '#e9e6df' }
+  };
+
+  const APPAREL = ['XS', 'S', 'M', 'L', 'XL'];
+  const ONE = ['ONE SIZE'];
+  const SHOES = ['24.5', '25.5', '26.5', '27.5'];
+
+  // stock: サイズごとの在庫数（0=在庫なし, 1-3=残りわずか）
+  const P = (o) => Object.assign({ isNew: false, featured: false, gender: 'UNISEX' }, o);
+
+  const PRODUCTS = [
+    P({ id: 'k-001', name: 'Wool Cashmere Chester Coat', ja: 'ウールカシミヤ チェスターコート', category: 'outerwear', price: 68200, date: '2026-11-20', isNew: true, featured: true, gender: 'MEN',
+      colors: [C.camel, C.charcoal], sizes: APPAREL, stock: { XS: 2, S: 5, M: 8, L: 3, XL: 0 },
+      images: ['coat-camel-men-model.jpg', 'coat-camel-men-full.jpg', 'coat-camel-men-white.jpg', 'fabric-swatches-neutral.jpg'],
+      description: '尾州で織り上げたウール90%・カシミヤ10%の二重織り生地を使用。肩線をわずかに落とし、着丈を膝上に設定することで、ジャケットの上にも自然に重ねられる一着に仕上げました。裏地は背抜き仕様で、軽やかな羽織り心地です。',
+      material: '表地：ウール90% カシミヤ10% ／ 裏地：キュプラ100%', origin: '日本製', care: 'ドライクリーニング',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 98, 43, 52, 59], ['S', 100, 45, 54, 60], ['M', 102, 47, 56, 61], ['L', 104, 49, 58, 62], ['XL', 106, 51, 60, 63]] } }),
+    P({ id: 'k-002', name: 'Belted Wool Wrap Coat', ja: 'ベルテッド ウールラップコート', category: 'outerwear', price: 72600, date: '2026-11-14', isNew: true, featured: true, gender: 'WOMEN',
+      colors: [C.camel, C.sand], sizes: ['XS', 'S', 'M', 'L'], stock: { XS: 3, S: 6, M: 4, L: 1 },
+      images: ['coat-camel-wool-women.jpg', 'coat-belt-detail.jpg', 'lookbook-studio-beige-coat.jpg'],
+      description: 'ボタンを持たず、一本のベルトで形をつくるラップコート。縮絨をかけたウールビーバーは、ふくらみのある表情と高い保温性が特長です。ベルトの結び方ひとつで、シルエットを自在に変えられます。',
+      material: 'ウール100%（裏地なし）', origin: '日本製', care: 'ドライクリーニング',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 108, 40, 50, 56], ['S', 110, 41, 52, 57], ['M', 112, 42, 54, 58], ['L', 114, 43, 56, 59]] } }),
+    P({ id: 'k-003', name: 'Cotton Gabardine Trench', ja: 'コットンギャバジン トレンチコート', category: 'outerwear', price: 59400, date: '2026-10-02', featured: true,
+      colors: [C.sand, C.stone], sizes: APPAREL, stock: { XS: 4, S: 7, M: 9, L: 5, XL: 2 },
+      images: ['trench-coat-beige.jpg', 'lookbook-white-hat-coat.jpg', 'linen-texture-detail.jpg'],
+      description: '高密度に打ち込んだコットンギャバジンに撥水加工を施した、季節をまたいで着られるトレンチ。肩章やガンフラップなどの装飾を最小限に留め、現代の装いに馴染むよう再構築しました。',
+      material: 'コットン100%（撥水加工）', origin: '日本製', care: '手洗い可（陰干し）',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 104, 42, 53, 57], ['S', 106, 44, 55, 58], ['M', 108, 46, 57, 59], ['L', 110, 48, 59, 60], ['XL', 112, 50, 61, 61]] } }),
+    P({ id: 'k-004', name: 'Melton Single Coat', ja: 'メルトン シングルコート', category: 'outerwear', price: 64900, date: '2026-09-18', gender: 'MEN',
+      colors: [C.greige, C.charcoal], sizes: APPAREL, stock: { XS: 0, S: 2, M: 4, L: 3, XL: 1 },
+      images: ['coat-grey-men-detail.jpg', 'fabric-swatches-neutral.jpg', 'editorial-blazer-mono.jpg'],
+      description: '密度の高いメルトン生地を、比翼仕立ての前立てですっきりとまとめたシングルコート。ボタンを隠すことで、正面から見たときの面の美しさを際立たせています。',
+      material: 'ウール85% ナイロン15% ／ 裏地：キュプラ100%', origin: '日本製', care: 'ドライクリーニング',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 96, 43, 52, 59], ['S', 98, 45, 54, 60], ['M', 100, 47, 56, 61], ['L', 102, 49, 58, 62], ['XL', 104, 51, 60, 63]] } }),
+
+    P({ id: 'k-005', name: 'Wholegarment Rib Knit', ja: 'ホールガーメント リブニット', category: 'knitwear', price: 28600, date: '2026-11-25', isNew: true, featured: true,
+      colors: [C.mocha, C.ivory], sizes: ['S', 'M', 'L'], stock: { S: 6, M: 3, L: 2 },
+      images: ['knit-mocha-detail.jpg', 'knit-stack-ivory.jpg', 'knit-cardigan-ivory.jpg'],
+      description: '縫い目のないホールガーメント製法で編み立てた畦リブのニット。体に沿うように落ちるため、一枚で着ても、コートの下に重ねても美しいラインを描きます。',
+      material: 'ウール70% ヤク30%', origin: '日本製（新潟）', care: '手洗い可（平干し）',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '裄丈'], rows: [['S', 64, 52, 80], ['M', 67, 55, 83], ['L', 70, 58, 86]] } }),
+    P({ id: 'k-006', name: 'Soft Lambswool Crew', ja: 'ソフトラムズウール クルーネック', category: 'knitwear', price: 24200, date: '2026-10-28', featured: true,
+      colors: [C.ivory, C.stone, C.charcoal], sizes: APPAREL, stock: { XS: 3, S: 8, M: 10, L: 6, XL: 3 },
+      images: ['knit-grey-model.jpg', 'knit-stack-ivory.jpg'],
+      description: '空気を含むように甘く編んだラムズウールのクルーネック。チクチク感を抑えるため、紡績段階から原毛を選別しています。毎日手に取りたくなる、ベーシックの最上位を目指しました。',
+      material: 'ラムズウール100%', origin: '日本製', care: '手洗い可（平干し）',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '裄丈'], rows: [['XS', 62, 50, 78], ['S', 64, 53, 80], ['M', 66, 56, 82], ['L', 68, 59, 84], ['XL', 70, 62, 86]] } }),
+    P({ id: 'k-007', name: 'Hand-Knit Bobble Cardigan', ja: 'ハンドニット ボブルカーディガン', category: 'knitwear', price: 31900, date: '2026-11-08', isNew: true, gender: 'WOMEN',
+      colors: [C.ivory], sizes: ['S', 'M'], stock: { S: 2, M: 1 },
+      images: ['knit-cardigan-ivory.jpg', 'knit-stack-ivory.jpg'],
+      description: '職人がひと目ずつ手で編み上げたカーディガン。小さなボブル（玉編み）が控えめなアクセントになり、静かな装いに奥行きを与えます。生産数が限られるため、なくなり次第終了です。',
+      material: 'ウール80% アルパカ20%', origin: 'ペルー製', care: 'ドライクリーニング',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '裄丈'], rows: [['S', 58, 50, 76], ['M', 60, 53, 78]] } }),
+    P({ id: 'k-008', name: 'Merino High-Gauge Turtleneck', ja: 'メリノ ハイゲージタートルネック', category: 'knitwear', price: 22000, date: '2026-09-30', gender: 'MEN',
+      colors: [C.black, C.camel], sizes: APPAREL, stock: { XS: 4, S: 6, M: 0, L: 5, XL: 2 },
+      images: ['knit-black-men-chair.jpg', 'editorial-mono-sitting.jpg'],
+      description: '18.5マイクロンの極細メリノを30ゲージで編み立てた、シャツのように薄いタートルネック。ジャケットやコートのインナーとして、首元に一枚重ねるだけで装いが整います。',
+      material: 'メリノウール100%', origin: '日本製', care: '手洗い可（平干し）',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '裄丈'], rows: [['XS', 64, 46, 80], ['S', 66, 49, 82], ['M', 68, 52, 84], ['L', 70, 55, 86], ['XL', 72, 58, 88]] } }),
+
+    P({ id: 'k-009', name: 'Broadcloth Standard Shirt', ja: 'ブロードクロス スタンダードシャツ', category: 'shirts', price: 18700, date: '2026-10-10', featured: true, gender: 'MEN',
+      colors: [C.white, C.stone], sizes: APPAREL, stock: { XS: 5, S: 9, M: 12, L: 8, XL: 4 },
+      images: ['shirt-white-collar-detail.jpg', 'shirt-white-hanger.jpg', 'shirt-men-back.jpg'],
+      description: '120番手双糸のブロードクロスで仕立てた、KASANEの定番シャツ。台襟を低めに設定し、ボタンを外しても襟元が美しく開くよう設計しています。',
+      material: 'コットン100%', origin: '日本製', care: '洗濯機可（ネット使用）',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 72, 42, 51, 59], ['S', 74, 44, 53, 60], ['M', 76, 46, 55, 61], ['L', 78, 48, 57, 62], ['XL', 80, 50, 59, 63]] } }),
+    P({ id: 'k-010', name: 'Oversized Poplin Shirt', ja: 'オーバーサイズ ポプリンシャツ', category: 'shirts', price: 19800, date: '2026-11-18', isNew: true, gender: 'WOMEN',
+      colors: [C.white, C.black], sizes: ['XS', 'S', 'M'], stock: { XS: 4, S: 6, M: 3 },
+      images: ['shirt-white-women-model.jpg', 'shirt-model-mono.jpg', 'shirt-white-hanger.jpg'],
+      description: '身幅と袖にゆとりをもたせたオーバーサイズシャツ。ハリのあるポプリンが、体から離れた立体的なシルエットをつくります。前だけをタックインするのもおすすめです。',
+      material: 'コットン100%', origin: '日本製', care: '洗濯機可（ネット使用）',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 74, 50, 60, 52], ['S', 76, 52, 62, 53], ['M', 78, 54, 64, 54]] } }),
+    P({ id: 'k-011', name: 'Organic Cotton Heavy Tee', ja: 'オーガニックコットン ヘビーT', category: 'shirts', price: 8800, date: '2026-08-22',
+      colors: [C.white, C.sand, C.black], sizes: APPAREL, stock: { XS: 10, S: 14, M: 20, L: 12, XL: 6 },
+      images: ['tee-white-sunlight.jpg', 'flatlay-tee-denim.jpg'],
+      description: '旧式の吊り編み機でゆっくり編んだ、度詰めのオーガニックコットン天竺。洗うほどに柔らかく体に馴染み、首元のヨレにくさにもこだわりました。',
+      material: 'オーガニックコットン100%', origin: '日本製（和歌山）', care: '洗濯機可',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 64, 44, 50, 20], ['S', 67, 46, 53, 21], ['M', 70, 48, 56, 22], ['L', 73, 50, 59, 23], ['XL', 76, 52, 62, 24]] } }),
+    P({ id: 'k-012', name: 'Relaxed Washed Tee', ja: 'リラックス ウォッシュドT', category: 'shirts', price: 8800, date: '2026-07-30', gender: 'MEN',
+      colors: [C.stone, C.white], sizes: APPAREL, stock: { XS: 0, S: 4, M: 7, L: 7, XL: 3 },
+      images: ['tee-grey-men-street.jpg', 'flatlay-tee-denim.jpg'],
+      description: '製品染め後にストーンウォッシュをかけ、着古したような柔らかさを出したリラックスフィットのT。程よいくすみ感のあるカラーが、ニュートラルな装いにも自然に溶け込みます。',
+      material: 'コットン100%', origin: '日本製', care: '洗濯機可',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅', '袖丈'], rows: [['XS', 66, 48, 54, 22], ['S', 69, 50, 57, 23], ['M', 72, 52, 60, 24], ['L', 75, 54, 63, 25], ['XL', 78, 56, 66, 26]] } }),
+
+    P({ id: 'k-013', name: 'Linen Wide Trousers', ja: 'リネン ワイドトラウザー', category: 'bottoms', price: 22000, date: '2026-11-22', isNew: true, featured: true, gender: 'WOMEN',
+      colors: [C.sand, C.ivory], sizes: ['XS', 'S', 'M', 'L'], stock: { XS: 3, S: 5, M: 5, L: 2 },
+      images: ['trousers-beige-wide.jpg', 'linen-texture-detail.jpg', 'lookbook-linen-set-sofa.jpg'],
+      description: 'フレンチリネンを高密度に織り上げた、落ち感のあるワイドトラウザー。ウエストはフロントがフラット、バックのみゴム仕様で、きちんと見えて楽に穿けます。',
+      material: 'リネン100%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', 'ウエスト', 'ヒップ', '股下', 'わたり'], rows: [['XS', 62, 98, 72, 34], ['S', 65, 101, 73, 35], ['M', 68, 104, 74, 36], ['L', 71, 107, 75, 37]] } }),
+    P({ id: 'k-014', name: 'Pinstripe Easy Trousers', ja: 'ピンストライプ イージートラウザー', category: 'bottoms', price: 20900, date: '2026-10-15', gender: 'WOMEN',
+      colors: [C.stripe], sizes: ['XS', 'S', 'M'], stock: { XS: 2, S: 0, M: 3 },
+      images: ['trousers-stripe-white.jpg', 'linen-texture-detail.jpg'],
+      description: '細いピンストライプを配したコットンリネンのイージートラウザー。センタープレスを入れることで、リラックスしたシルエットながら端正な印象に。',
+      material: 'コットン55% リネン45%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', 'ウエスト', 'ヒップ', '股下', 'わたり'], rows: [['XS', 60, 96, 74, 33], ['S', 63, 99, 75, 34], ['M', 66, 102, 76, 35]] } }),
+    P({ id: 'k-015', name: 'High-Waist Wide Chino', ja: 'ハイウエスト ワイドチノ', category: 'bottoms', price: 19800, date: '2026-09-05',
+      colors: [C.olive, C.sand], sizes: APPAREL, stock: { XS: 4, S: 6, M: 6, L: 4, XL: 1 },
+      images: ['lookbook-olive-wide-pants.jpg', 'lookbook-tote-olive.jpg'],
+      description: 'ヴィンテージのチノクロスを参考に、目の詰まったツイルを製品洗いで仕上げたワイドチノ。ハイウエストの設計で、トップスを入れても出しても脚長に見えます。',
+      material: 'コットン100%', origin: '日本製（岡山）', care: '洗濯機可',
+      measurements: { headers: ['サイズ', 'ウエスト', 'ヒップ', '股下', 'わたり'], rows: [['XS', 62, 98, 74, 34], ['S', 66, 102, 75, 35], ['M', 70, 106, 76, 36], ['L', 74, 110, 77, 37], ['XL', 78, 114, 78, 38]] } }),
+
+    P({ id: 'k-016', name: 'Linen Sleeveless Dress', ja: 'リネン スリーブレスドレス', category: 'dresses', price: 26400, date: '2026-11-28', isNew: true, featured: true, gender: 'WOMEN',
+      colors: [C.natural, C.black], sizes: ['XS', 'S', 'M', 'L'], stock: { XS: 2, S: 4, M: 3, L: 2 },
+      images: ['dress-linen-sleeveless.jpg', 'linen-texture-detail.jpg', 'rack-linen-boutique.jpg'],
+      description: 'Aラインに広がる膝丈のスリーブレスドレス。一枚で着るのはもちろん、シャツやニットを重ねて季節をまたいで楽しめます。',
+      material: 'リネン100%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', '着丈', '肩幅', '身幅'], rows: [['XS', 96, 32, 46], ['S', 98, 33, 48], ['M', 100, 34, 50], ['L', 102, 35, 52]] } }),
+    P({ id: 'k-017', name: 'Linen Kaftan Dress', ja: 'リネン カフタンドレス', category: 'dresses', price: 33000, date: '2026-10-20', gender: 'WOMEN',
+      colors: [C.sand], sizes: ['S', 'M'], stock: { S: 3, M: 4 },
+      images: ['dress-linen-kaftan.jpg', 'dress-linen-belt-detail.jpg', 'lookbook-arch-duo.jpg'],
+      description: '直線裁ちのパターンで、布の美しさをそのまま纏うカフタンドレス。付属の共布ベルトでウエストをマークすると、表情が大きく変わります。',
+      material: 'リネン100%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '袖丈'], rows: [['S', 128, 66, 44], ['M', 130, 70, 45]] } }),
+    P({ id: 'k-018', name: 'Open-Back Linen Dress', ja: 'オープンバック リネンドレス', category: 'dresses', price: 29700, date: '2026-08-12', gender: 'WOMEN',
+      colors: [C.natural], sizes: ['XS', 'S', 'M'], stock: { XS: 0, S: 2, M: 1 },
+      images: ['dress-linen-back.jpg', 'dress-brown-back.jpg'],
+      description: '背中を大きくVに開けたリネンドレス。正面は控えめに、後ろ姿で印象を残す一着です。内側にはループを付け、下着が見えにくい設計にしています。',
+      material: 'リネン100%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '袖丈'], rows: [['XS', 118, 48, 30], ['S', 120, 50, 31], ['M', 122, 52, 32]] } }),
+    P({ id: 'k-019', name: 'Washed Linen Robe', ja: 'ウォッシュドリネン ローブ', category: 'dresses', price: 35200, date: '2026-09-25',
+      colors: [C.natural, C.mocha], sizes: ONE, stock: { 'ONE SIZE': 6 },
+      images: ['dress-linen-oversized.jpg', 'dress-brown-back.jpg', 'rack-linen-boutique.jpg'],
+      description: 'ドレスとしても、羽織りとしても使えるオーバーサイズのローブ。製品洗いによる自然なシワ感が、リネンらしい表情を引き出します。',
+      material: 'リネン100%', origin: '日本製', care: '手洗い可',
+      measurements: { headers: ['サイズ', '着丈', '身幅', '袖丈'], rows: [['ONE SIZE', 124, 72, 50]] } }),
+
+    P({ id: 'k-020', name: 'Cotton Canvas Tote', ja: 'コットンキャンバス トート', category: 'bags', price: 14300, date: '2026-11-02', isNew: true,
+      colors: [C.natural, C.black], sizes: ONE, stock: { 'ONE SIZE': 12 },
+      images: ['bag-canvas-tote.jpg', 'lookbook-tote-olive.jpg'],
+      description: '10号帆布を使った、A4書類が余裕をもって入るトートバッグ。内側にはPCを収納できるポケットを備え、日常のあらゆる場面に寄り添います。',
+      material: 'コットン100%（10号帆布）', origin: '日本製（倉敷）', care: '部分洗い',
+      measurements: { headers: ['サイズ', '幅', '高さ', 'マチ', '持ち手'], rows: [['ONE SIZE', 40, 36, 14, 60]] } }),
+    P({ id: 'k-021', name: 'Vegetable-Tanned Leather Tote', ja: 'ヌメ革 レザートート', category: 'bags', price: 46200, date: '2026-10-08', featured: true,
+      colors: [C.cognac, C.black], sizes: ONE, stock: { 'ONE SIZE': 3 },
+      images: ['bag-leather-tote-cognac.jpg', 'bag-leather-shoulder-model.jpg'],
+      description: '植物タンニンでなめしたヌメ革を、裏地をつけずに一枚革で仕立てたトート。使い込むほどに艶と色の深みが増し、持ち主だけの風合いへと育ちます。',
+      material: '牛革（ヌメ革）', origin: '日本製', care: '乾拭き・専用クリーム',
+      measurements: { headers: ['サイズ', '幅', '高さ', 'マチ', '持ち手'], rows: [['ONE SIZE', 36, 38, 12, 62]] } }),
+    P({ id: 'k-022', name: 'Soft Leather Pouch Bag', ja: 'ソフトレザー ポーチバッグ', category: 'bags', price: 38500, date: '2026-11-26', isNew: true,
+      colors: [C.black], sizes: ONE, stock: { 'ONE SIZE': 2 },
+      images: ['bag-black-leather-pouch.jpg'],
+      description: '柔らかなラムレザーをギャザーで包み込むように成形したポーチバッグ。手持ちでもクラッチとしても使え、装いに静かな存在感を添えます。',
+      material: '羊革', origin: '日本製', care: '乾拭き',
+      measurements: { headers: ['サイズ', '幅', '高さ', 'マチ'], rows: [['ONE SIZE', 34, 18, 12]] } }),
+
+    P({ id: 'k-023', name: 'Leather Derby Shoes', ja: 'レザー ダービーシューズ', category: 'shoes', price: 39600, date: '2026-09-12', featured: true,
+      colors: [C.brown, C.black], sizes: SHOES, stock: { '24.5': 2, '25.5': 4, '26.5': 3, '27.5': 1 },
+      images: ['shoes-derby-brown.jpg', 'shoes-worn-dress.jpg'],
+      description: 'グッドイヤーウェルト製法で仕立てた外羽根のダービーシューズ。ソールの交換が可能で、修理しながら長く履き続けられます。',
+      material: 'アッパー：牛革 ／ ソール：レザー＋ラバー', origin: '日本製（浅草）', care: '専用クリーム',
+      measurements: { headers: ['サイズ', '足長（cm）', 'ワイズ'], rows: [['24.5', 24.5, 'E'], ['25.5', 25.5, 'E'], ['26.5', 26.5, 'E'], ['27.5', 27.5, 'E']] } }),
+    P({ id: 'k-024', name: 'Plain-Toe Derby', ja: 'プレーントゥ ダービー', category: 'shoes', price: 37400, date: '2026-08-02',
+      colors: [C.camel], sizes: SHOES, stock: { '24.5': 3, '25.5': 0, '26.5': 2, '27.5': 2 },
+      images: ['shoes-derby-tan.jpg', 'shoes-worn-dress.jpg'],
+      description: '装飾を省いたプレーントゥのダービー。明るめのタンカラーは、ワイドパンツやリネンの装いを軽やかにまとめます。',
+      material: 'アッパー：牛革 ／ ソール：ラバー', origin: '日本製', care: '専用クリーム',
+      measurements: { headers: ['サイズ', '足長（cm）', 'ワイズ'], rows: [['24.5', 24.5, 'E'], ['25.5', 25.5, 'E'], ['26.5', 26.5, 'E'], ['27.5', 27.5, 'E']] } }),
+    P({ id: 'k-025', name: 'Leather High-Top Sneaker', ja: 'レザー ハイカットスニーカー', category: 'shoes', price: 34100, date: '2026-10-30',
+      colors: [C.black], sizes: SHOES, stock: { '24.5': 1, '25.5': 3, '26.5': 4, '27.5': 2 },
+      images: ['shoes-black-leather.jpg'],
+      description: 'しなやかなカーフレザーで仕立てたミニマルなハイカットスニーカー。ロゴを排し、シューレースまで同色で統一しています。',
+      material: 'アッパー：牛革 ／ ソール：ラバー', origin: 'イタリア製', care: '乾拭き',
+      measurements: { headers: ['サイズ', '足長（cm）', 'ワイズ'], rows: [['24.5', 24.5, 'E'], ['25.5', 25.5, 'E'], ['26.5', 26.5, 'E'], ['27.5', 27.5, 'E']] } })
+  ];
+
+  PRODUCTS.forEach((p) => { p.images = p.images.map((f) => IMG + f); });
+
+  const LOOKS = [
+    { id: 'look-01', title: 'Look 01', note: '駱駝色のコートに、同系色のタートルを重ねて。', image: IMG + 'coat-camel-men-full.jpg', products: ['k-001', 'k-008', 'k-023'] },
+    { id: 'look-02', title: 'Look 02', note: 'ラップコートはベルトを後ろで結び、背中に余白を。', image: IMG + 'lookbook-studio-beige-coat.jpg', products: ['k-002', 'k-006'] },
+    { id: 'look-03', title: 'Look 03', note: 'リネンの上下を、素足とともに軽く。', image: IMG + 'lookbook-linen-set-sofa.jpg', products: ['k-013', 'k-019'] },
+    { id: 'look-04', title: 'Look 04', note: '白い砂丘と、白いシャツ。輪郭だけを残す。', image: IMG + 'lookbook-men-dunes.jpg', products: ['k-009', 'k-015'] },
+    { id: 'look-05', title: 'Look 05', note: 'オリーブのチノに、生成りのキャンバストート。', image: IMG + 'lookbook-tote-olive.jpg', products: ['k-015', 'k-020', 'k-011'] },
+    { id: 'look-06', title: 'Look 06', note: 'カフタンを二人で。同じ布、異なる重ね方。', image: IMG + 'lookbook-arch-duo.jpg', products: ['k-017', 'k-002'] },
+    { id: 'look-07', title: 'Look 07', note: 'トレンチを羽織り、帽子で影をつくる。', image: IMG + 'lookbook-white-hat-coat.jpg', products: ['k-003', 'k-016'] },
+    { id: 'look-08', title: 'Look 08', note: 'オリーブのワイドパンツは、白一枚で受け止める。', image: IMG + 'lookbook-olive-wide-pants.jpg', products: ['k-015', 'k-011'] },
+    { id: 'look-09', title: 'Look 09', note: '黒のハイゲージを、椅子に浅く腰掛けて。', image: IMG + 'knit-black-men-chair.jpg', products: ['k-008', 'k-012'] }
+  ];
+
+  const NEWS = [
+    { id: 'n-03', date: '2026.12.01', tag: 'COLLECTION', title: '2026 Autumn / Winter Collection「余白の層」公開', image: IMG + 'hero-coast-trench.jpg',
+      body: ['KASANEの2026年秋冬コレクション「余白の層」を公開しました。', '今季は、尾州のウールカシミヤや新潟のホールガーメントニットなど、国内の産地と協業した素材を中心に、重ねることで完成する装いを提案しています。LOOKBOOKページでは全9ルックをご覧いただけます。'] },
+    { id: 'n-02', date: '2026.11.20', tag: 'STORE', title: '東京・神宮前にて期間限定ストアを開催（12/12–12/25）', image: IMG + 'rack-linen-boutique.jpg',
+      body: ['12月12日（土）から25日（金）まで、東京・神宮前にて期間限定ストアをオープンします。', '会場では全型を手に取ってご覧いただけるほか、職人によるコートのお直し相談会も予定しています。営業時間は12:00〜19:00です。'] },
+    { id: 'n-01', date: '2026.11.05', tag: 'CRAFT', title: 'ジャーナル更新：尾州の機屋を訪ねて', image: IMG + 'about-atelier-tailor.jpg',
+      body: ['チェスターコートの生地を織る、愛知県・尾州の機屋を訪ねました。', 'ゆっくりと時間をかけて織られる二重織りの生地は、手に取ると驚くほど軽く、それでいて目が詰まっています。素材の背景を知ることも、服を長く愛するための一つの層だと考えています。'] }
+  ];
+
+  window.KASANE_DATA = { CATEGORIES, PRODUCTS, LOOKS, NEWS };
+})();

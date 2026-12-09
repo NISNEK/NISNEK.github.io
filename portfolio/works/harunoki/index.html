@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暮らしと珈琲 ハルノキ｜下北沢・池ノ上のコーヒー店と豆の通販</title>
+  <meta name="description" content="下北沢と池ノ上のあいだにある小さなコーヒー店「暮らしと珈琲 ハルノキ」。ハンドドリップのコーヒー、モーニング、季節のスイーツ。営業時間・アクセス・席のご予約はこちら。">
+  <meta name="theme-color" content="#263b30">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="暮らしと珈琲 ハルノキ">
+  <meta property="og:description" content="ゆっくり淹れて、ゆっくり飲む。下北沢・池ノ上の小さなコーヒー店。">
+  <meta property="og:image" content="assets/images/hero/hero-seats.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263b30'/%3E%3Cpath d='M32 12c-9 8-14 16-14 24a14 14 0 0 0 28 0c0-8-5-16-14-24z' fill='%23c9a15a'/%3E%3Cpath d='M32 22v30' stroke='%23263b30' stroke-width='3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/images.js"></script>
+  <script>
+    /* ローカル画像が見つからないときは Unsplash の配信画像に切り替える */
+    window.addEventListener('error', function (e) {
+      var el = e.target;
+      if (!el || el.tagName !== 'IMG' || el.dataset.fallback) return;
+      var item = window.CAFE_IMAGES && window.CAFE_IMAGES[el.dataset.img];
+      if (!item) return;
+      el.dataset.fallback = '1';
+      if (el.parentNode && el.parentNode.tagName === 'PICTURE') {
+        Array.prototype.forEach.call(el.parentNode.querySelectorAll('source[data-img]'), function (s) {
+          var it = window.CAFE_IMAGES[s.dataset.img]; if (it) s.srcset = it.remote;
+        });
+      }
+      el.src = item.remote;
+      window.__usedRemoteImages = (window.__usedRemoteImages || 0) + 1;
+    }, true);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "暮らしと珈琲 ハルノキ",
+    "servesCuisine": "Coffee",
+    "priceRange": "¥¥",
+    "telephone": "03-0000-0000",
+    "address": { "@type": "PostalAddress", "postalCode": "155-0032", "addressRegion": "東京都", "addressLocality": "世田谷区", "streetAddress": "代沢5丁目" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday"], "opens": "08:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday","Sunday"], "opens": "08:00", "closes": "20:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="brand" href="#home" aria-label="暮らしと珈琲 ハルノキ トップへ">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3c-5 4.5-8 9-8 13.5a8 8 0 0 0 16 0C24 12 21 7.5 16 3z" fill="currentColor"/><path d="M16 9v19" stroke="var(--paper)" stroke-width="1.6"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__sub">暮らしと珈琲</span>
+          <span class="brand__name">ハルノキ</span>
+        </span>
+      </a>
+
+      <button class="cart-button" type="button" data-cart-open aria-label="カートを開く（0点）">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.4" fill="currentColor"/><circle cx="16.5" cy="19" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-button__count" data-cart-count hidden>0</span>
+      </button>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__label">メニューを開く</span>
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="サイト内">
+        <ul class="global-nav__list">
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#shop">ショップ</a></li>
+          <li><a href="#brew">おうちで淹れる</a></li>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li class="global-nav__cta"><a class="btn btn--brass" href="#reserve">席を予約する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <picture class="hero__media">
+        <source media="(max-width: 720px)" data-img="interiorWindow" srcset="assets/images/interior/interior-window-seats.jpg">
+        <img data-img="heroSeats" src="assets/images/hero/hero-seats.jpg" alt="格子窓と和紙の照明の下、テーブル席でくつろぐお客さま" width="2400" height="1600" fetchpriority="high">
+      </picture>
+      <div class="hero__inner">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">ゆっくり淹れて、</span>
+          <span class="hero__line">ゆっくり飲む。</span>
+        </h1>
+        <div class="hero__panel">
+          <p class="hero__lead">下北沢と池ノ上のあいだ、古い木造の家を手入れしてひらいた小さなコーヒー店です。<span class="hero__lead-more">豆は毎週店で焙煎し、一杯ずつハンドドリップで淹れています。</span></p>
+          <p class="status" data-status aria-live="polite">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span class="status__text">営業時間を確認しています</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--brass" href="#reserve">席を予約する</a>
+            <a class="btn btn--ghost-light" href="#menu">メニューを見る</a>
+            <a class="btn btn--ghost-light" href="#shop">豆と道具を買う</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section concept" aria-labelledby="concept-title">
+      <div class="container concept__grid">
+        <figure class="concept__media">
+          <img data-img="interiorShowcase" src="assets/images/interior/interior-showcase.jpg" alt="焼き菓子のショーケースと木の天井" width="1200" height="1800" loading="lazy">
+        </figure>
+        <div class="concept__text">
+          <h2 class="section-title" id="concept-title">毎日に、もうひとつの居場所を。</h2>
+          <p>築60年の木造家屋を、梁と格子窓を残して手入れしました。朝の一杯を飲みに来る人、昼休みに本を読む人、夕方に友人と話しこむ人。ハルノキは、そんな日々の合間に立ち寄れる店でありたいと思っています。</p>
+          <p>派手なことはしません。豆を選び、焼き、ていねいに淹れる。その繰り返しで、いつ来ても同じようにおいしい一杯をお出しします。</p>
+          <dl class="facts">
+            <div><dt>席数</dt><dd>22席（テラス6席）</dd></div>
+            <div><dt>焙煎</dt><dd>毎週火曜、店の奥の小さな焙煎機で</dd></div>
+            <div><dt>Wi-Fi・電源</dt><dd>あり（混雑時は90分まで）</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section recommend" aria-labelledby="recommend-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="recommend-title">まずはこちらから</h2>
+          <p class="section-head__note">はじめての方によく選ばれているメニューです。写真を押すと詳しい説明が開きます。</p>
+        </div>
+        <ul class="recommend__list" data-recommend></ul>
+        <p class="section-foot"><a class="text-link" href="#menu">すべてのメニューを見る</a></p>
+      </div>
+    </section>
+
+    <section class="seasonal" aria-labelledby="seasonal-title">
+      <figure class="seasonal__media">
+        <img data-img="holidayIced" src="assets/images/drinks/seasonal-holiday-iced.jpg" alt="クリスマスの飾りと並ぶ3つのアイスドリンク" width="1400" height="933" loading="lazy">
+      </figure>
+      <div class="seasonal__body">
+        <p class="seasonal__period">2026年12月1日から</p>
+        <h2 class="section-title section-title--light" id="seasonal-title">冬の限定メニュー</h2>
+        <p>スパイスの香るラテと、メープルの効いたタルト。寒い日の寄り道に。</p>
+        <ul class="seasonal__list" data-seasonal></ul>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="menu-title">メニュー</h2>
+          <p class="section-head__note">ドリンク、フード、スイーツあわせて<span data-menu-total></span>品。価格はすべて税込です。カードを押すとアレルギー表示などの詳細が開きます。</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="chip-tabs" role="tablist" aria-label="メニューのカテゴリ" data-menu-tabs></div>
+          <div class="menu-tools">
+            <div class="search">
+              <label class="visually-hidden" for="menu-search">メニューを探す</label>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="menu-search" type="search" placeholder="名前や素材で探す（例：抹茶、チョコ）" data-menu-search>
+            </div>
+            <label class="select-inline"><span>並べ替え</span>
+              <select data-menu-sort>
+                <option value="default">店のおすすめ順</option>
+                <option value="price-asc">価格の安い順</option>
+                <option value="price-desc">価格の高い順</option>
+              </select>
+            </label>
+            <div class="view-toggle" role="group" aria-label="表示方法">
+              <button type="button" class="view-toggle__btn" aria-pressed="true" data-menu-view="grid">写真で見る</button>
+              <button type="button" class="view-toggle__btn" aria-pressed="false" data-menu-view="list">一覧表で見る</button>
+            </div>
+          </div>
+          <details class="menu-filters">
+            <summary>条件で絞り込む<span class="menu-filters__active" data-filter-count></span></summary>
+            <div class="menu-filters__body">
+              <fieldset>
+                <legend>こだわり</legend>
+                <label class="check"><input type="checkbox" data-menu-flag="rec"><span>おすすめ</span></label>
+                <label class="check"><input type="checkbox" data-menu-flag="takeout"><span>テイクアウトできる</span></label>
+                <label class="check"><input type="checkbox" data-menu-flag="decaf"><span>カフェインなし・控えめ</span></label>
+                <label class="check"><input type="checkbox" data-menu-flag="ice"><span>アイスで飲める</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>アレルギー：この食材を使っていないもの</legend>
+                <div data-allergen-filters></div>
+              </fieldset>
+              <button class="text-button" type="button" data-menu-clear>条件をすべて外す</button>
+            </div>
+          </details>
+          <p class="menu-controls__count" aria-live="polite" data-menu-count></p>
+        </div>
+
+        <ul class="menu-grid" data-menu-grid></ul>
+        <div class="menu-table-wrap" data-menu-list hidden></div>
+        <div class="empty" data-menu-empty hidden>
+          <p>条件に合うメニューがありません。</p>
+          <button class="btn btn--outline" type="button" data-menu-clear>条件をすべて外す</button>
+        </div>
+        <p class="menu-note">アレルギー表示は特定原材料等28品目のうち使用しているものです。同じ厨房で調理しているため、微量の混入の可能性があります。</p>
+      </div>
+    </section>
+
+    <!-- コーヒー診断 -->
+    <section class="section finder" id="finder" aria-labelledby="finder-title">
+      <div class="container finder__grid">
+        <div class="finder__intro">
+          <h2 class="section-title" id="finder-title">4つの質問で、好みの豆を。</h2>
+          <p>どの豆を選べばいいかわからないときは、好みを教えてください。店の7種類の豆から、近い味わいのものを選びます。</p>
+          <figure class="finder__photo"><img data-img="goodsBeansOpen" src="assets/images/goods/beans-open-bag.jpg" alt="" width="1200" height="1500" loading="lazy"></figure>
+        </div>
+        <div class="finder__card" data-finder aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ショップ -->
+    <section class="section shop" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="shop-title">豆と道具のお店</h2>
+          <p class="section-head__note">店で焙煎した豆と、店で使っている道具をお届けします。<span data-shipping-note></span>店頭受け取りなら送料はかかりません。</p>
+        </div>
+        <div class="chip-tabs" role="tablist" aria-label="商品の種類" data-shop-tabs></div>
+        <ul class="product-grid" data-shop-grid></ul>
+      </div>
+    </section>
+
+    <!-- おうちで淹れる -->
+    <section class="section brew" id="brew" aria-labelledby="brew-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title section-title--light" id="brew-title">おうちで淹れる</h2>
+          <p class="section-head__note">杯数と濃さを選ぶと、豆とお湯の量を計算します。タイマーを動かすと、注ぐタイミングを順番にお知らせします。</p>
+        </div>
+        <div class="brew__grid">
+          <form class="brew__form" data-brew-form onsubmit="return false">
+            <fieldset class="brew__field">
+              <legend>杯数</legend>
+              <div class="seg" data-brew-cups></div>
+            </fieldset>
+            <fieldset class="brew__field">
+              <legend>濃さ</legend>
+              <div class="seg" data-brew-strength></div>
+            </fieldset>
+            <label class="brew__field brew__field--select">
+              <span>使う豆</span>
+              <select data-brew-bean></select>
+            </label>
+            <dl class="brew__recipe" data-brew-recipe></dl>
+          </form>
+          <div class="brew__timer">
+            <div class="dial" data-dial>
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" class="dial__track"/>
+                <circle cx="100" cy="100" r="88" class="dial__bar" data-dial-bar/>
+              </svg>
+              <div class="dial__center">
+                <p class="dial__time" data-brew-time>0:00</p>
+                <p class="dial__pour" data-brew-pour>0 g</p>
+              </div>
+            </div>
+            <ol class="brew__steps" data-brew-steps></ol>
+            <div class="brew__actions">
+              <button class="btn btn--brass" type="button" data-brew-start>タイマーを始める</button>
+              <button class="btn btn--ghost-light" type="button" data-brew-reset>最初に戻す</button>
+            </div>
+            <p class="brew__tools">道具をそろえるなら：<a href="#shop" data-shop-jump="tools">ドリッパーとケトル</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="about-title">私たちについて</h2>
+        </div>
+
+        <div class="about__story">
+          <p class="about__lead">ハルノキは2019年、古い木造の文具店を改装して始めた店です。店名は、店の前に立つ一本のケヤキから。春になると窓いっぱいに若葉が広がります。</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <img data-img="beansBowl" src="assets/images/shop/beans-bowl.jpg" alt="器に盛られた焙煎したてのコーヒー豆" width="1200" height="900" loading="lazy">
+            <h3>豆のこと</h3>
+            <p>生産者や輸入会社と直接やりとりできる、品質のわかる豆だけを使います。いま扱っているのはブラジル、グアテマラ、エチオピアなど5〜6種類。</p>
+          </article>
+          <article class="pillar">
+            <img data-img="beansBoard" src="assets/images/shop/beans-board.jpg" alt="木の板に広げたコーヒー豆と挽いた粉" width="1200" height="900" loading="lazy">
+            <h3>焙煎のこと</h3>
+            <p>焙煎は毎週火曜、定休日に店で行います。焼いてから2週間以内の豆だけをお出しするので、香りがしっかり立ちます。</p>
+          </article>
+          <article class="pillar">
+            <img data-img="croissantHoney" src="assets/images/food/croissant-honey.jpg" alt="はちみつを添えたクロワッサン" width="1200" height="900" loading="lazy">
+            <h3>食材のこと</h3>
+            <p>パンは近所のベーカリー、野菜は世田谷の農家さんから。ケーキと焼き菓子は、毎朝店で焼いています。</p>
+          </article>
+        </div>
+
+        <div class="atmosphere">
+          <div class="atmosphere__text">
+            <h3 class="sub-title">店内の雰囲気</h3>
+            <p>太い梁、格子窓、和紙の照明。BGMは小さめにして、会話も読書もしやすい音量にしています。午前中は光がよく入る窓ぎわの席が人気です。</p>
+            <ul class="features">
+              <li>全席禁煙</li>
+              <li>ベビーカーで入店可（段差なし）</li>
+              <li>テラス席はペット同伴可</li>
+              <li>Wi-Fi・電源あり</li>
+              <li>キャッシュレス決済対応</li>
+              <li>豆の販売・ギフト包装</li>
+            </ul>
+          </div>
+          <div class="atmosphere__photos">
+            <img data-img="interiorWindow" src="assets/images/interior/interior-window-seats.jpg" alt="木の梁と格子窓に囲まれた窓ぎわの席" width="1200" height="1800" loading="lazy">
+            <img data-img="interiorCounter" src="assets/images/interior/interior-counter.jpg" alt="焼き菓子を選ぶお客さまとカウンター" width="1200" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="gallery-title">ギャラリー</h2>
+          <p class="section-head__note">写真を押すと大きく表示します。矢印キーで前後の写真に移れます。</p>
+        </div>
+        <div class="chip-tabs" role="tablist" aria-label="写真のカテゴリ" data-gallery-tabs></div>
+        <ul class="gallery-grid" data-gallery-grid></ul>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section news" id="news" aria-labelledby="news-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 class="section-title" id="news-title">お知らせ</h2>
+        </div>
+        <div class="chip-tabs" role="tablist" aria-label="お知らせの種類" data-news-tabs></div>
+        <ul class="news-list" data-news-list></ul>
+      </div>
+    </section>
+
+    <!-- ACCESS -->
+    <section class="section access" id="access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="access-title">営業時間・アクセス</h2>
+        </div>
+        <div class="access__grid">
+          <div class="access__info">
+            <div class="hours-card">
+              <h3 class="sub-title">営業時間</h3>
+              <p class="status status--dark" data-status>
+                <span class="status__dot" aria-hidden="true"></span>
+                <span class="status__text">営業時間を確認しています</span>
+              </p>
+              <table class="hours-table" data-hours-table>
+                <caption class="visually-hidden">曜日ごとの営業時間</caption>
+                <tbody></tbody>
+              </table>
+              <p class="hours-note">定休日：火曜日（祝日の場合は営業）／ラストオーダーは閉店30分前／モーニングは11:00まで</p>
+              <div class="hours-upcoming" data-hours-upcoming></div>
+            </div>
+
+            <div class="crowd">
+              <h3 class="sub-title">混み具合の目安</h3>
+              <p class="crowd__now" data-crowd-now></p>
+              <div class="chip-tabs chip-tabs--small" role="tablist" aria-label="曜日" data-crowd-tabs></div>
+              <div class="crowd__chart" data-crowd-chart role="img"></div>
+              <p class="crowd__note">これまでの来店の傾向から作った目安です。天気やイベントで変わります。</p>
+            </div>
+
+            <dl class="shop-info">
+              <div><dt>住所</dt><dd>〒<span data-shop="zip"></span><br><span data-shop="address"></span></dd></div>
+              <div><dt>電話</dt><dd><a data-shop-tel href="tel:+81300000000">03-0000-0000</a></dd></div>
+              <div><dt>アクセス</dt><dd><ul class="access-list" data-access-list></ul></dd></div>
+            </dl>
+
+            <div class="access__actions">
+              <a class="btn btn--green" data-map-link href="https://www.google.com/maps/search/?api=1" target="_blank" rel="noopener">Google マップで開く</a>
+              <a class="btn btn--outline" data-shop-tel href="tel:+81300000000">電話をかける</a>
+            </div>
+          </div>
+          <div class="access__map">
+            <iframe data-map-embed title="店舗周辺の地図（Google マップ）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <img data-img="exterior" src="assets/images/shop/exterior-entrance.jpg" alt="瓦屋根と木の引き戸の入口" width="1200" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVE / CONTACT -->
+    <section class="section reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 class="section-title" id="reserve-title">ご予約・お問い合わせ</h2>
+          <p class="section-head__note">お席のご予約は来店日の前日まで受け付けています。当日のご予約はお電話でどうぞ。</p>
+        </div>
+
+        <div class="demo-notice" role="note">
+          <strong>このフォームは見本です。</strong>
+          入力内容の確認と送信完了の表示までは動きますが、内容は店舗に届きません。公開する前に、メール送信サービスや予約管理システムとつなぐ必要があります（README.md に手順があります）。
+        </div>
+
+        <div class="form-tabs" role="tablist" aria-label="フォームの種類">
+          <button class="form-tabs__tab" role="tab" type="button" id="tab-reserve" aria-controls="panel-reserve" aria-selected="true">席を予約する</button>
+          <button class="form-tabs__tab" role="tab" type="button" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">問い合わせる</button>
+        </div>
+
+        <!-- 予約フォーム -->
+        <div class="form-panel" id="panel-reserve" role="tabpanel" aria-labelledby="tab-reserve" data-flow="reserve">
+          <ol class="steps" aria-label="予約の手順">
+            <li class="steps__item is-current" data-step-label="input">入力</li>
+            <li class="steps__item" data-step-label="confirm">確認</li>
+            <li class="steps__item" data-step-label="done">完了</li>
+          </ol>
+
+          <form class="form" data-step="input" novalidate>
+            <div class="form__row form__row--3">
+              <div class="field">
+                <label for="r-date">来店日<span class="req">必須</span></label>
+                <input id="r-date" name="date" type="date" required aria-describedby="r-date-hint r-date-err">
+                <p class="field__hint" id="r-date-hint">火曜と臨時休業日は選べません</p>
+                <p class="field__error" id="r-date-err"></p>
+              </div>
+              <div class="field">
+                <label for="r-time">時間<span class="req">必須</span></label>
+                <select id="r-time" name="time" required aria-describedby="r-time-err" disabled>
+                  <option value="">先に来店日を選んでください</option>
+                </select>
+                <p class="field__error" id="r-time-err"></p>
+              </div>
+              <div class="field">
+                <label for="r-people">人数<span class="req">必須</span></label>
+                <select id="r-people" name="people" required aria-describedby="r-people-hint r-people-err">
+                  <option value="">選んでください</option>
+                  <option value="1">1名</option><option value="2">2名</option><option value="3">3名</option>
+                  <option value="4">4名</option><option value="5">5名</option><option value="6">6名</option>
+                </select>
+                <p class="field__hint" id="r-people-hint">7名以上はお電話でご相談ください</p>
+                <p class="field__error" id="r-people-err"></p>
+              </div>
+            </div>
+
+            <fieldset class="field field--choices">
+              <legend>席の希望</legend>
+              <label class="radio"><input type="radio" name="seat" value="どこでもよい" checked><span>どこでもよい</span></label>
+              <label class="radio"><input type="radio" name="seat" value="テーブル席"><span>テーブル席</span></label>
+              <label class="radio"><input type="radio" name="seat" value="カウンター席"><span>カウンター席</span></label>
+              <label class="radio"><input type="radio" name="seat" value="テラス席"><span>テラス席</span></label>
+            </fieldset>
+
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="r-name">お名前<span class="req">必須</span></label>
+                <input id="r-name" name="name" type="text" autocomplete="name" required maxlength="40" aria-describedby="r-name-err">
+                <p class="field__error" id="r-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="r-tel">電話番号<span class="req">必須</span></label>
+                <input id="r-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="090-1234-5678" aria-describedby="r-tel-err">
+                <p class="field__error" id="r-tel-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-email">メールアドレス<span class="req">必須</span></label>
+              <input id="r-email" name="email" type="email" autocomplete="email" required placeholder="example@mail.com" aria-describedby="r-email-hint r-email-err">
+              <p class="field__hint" id="r-email-hint">予約の確認メールをお送りするアドレスです</p>
+              <p class="field__error" id="r-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="r-note">ご要望・備考<span class="opt">任意</span></label>
+              <textarea id="r-note" name="note" rows="4" maxlength="400" placeholder="ベビーカーで伺います、誕生日のお祝いです、など" aria-describedby="r-note-count"></textarea>
+              <p class="field__hint" id="r-note-count" data-count-for="r-note">0 / 400文字</p>
+            </div>
+
+            <p class="form__summary" role="alert" data-summary hidden></p>
+            <div class="form__actions">
+              <button class="btn btn--green btn--wide" type="submit">入力内容を確認する</button>
+            </div>
+          </form>
+
+          <div class="confirm" data-step="confirm" hidden tabindex="-1">
+            <h3 class="sub-title">この内容で予約します</h3>
+            <dl class="confirm__list" data-confirm-list></dl>
+            <div class="form__actions">
+              <button class="btn btn--outline" type="button" data-action="back">入力に戻る</button>
+              <button class="btn btn--brass" type="button" data-action="send">予約を送信する</button>
+            </div>
+          </div>
+
+          <div class="done" data-step="done" hidden tabindex="-1">
+            <h3 class="sub-title">予約を送信しました（見本）</h3>
+            <p>受付番号 <strong data-done-id></strong></p>
+            <p data-done-text></p>
+            <p class="done__demo">これは見本の画面です。実際には店舗に届いていないため、予約は成立していません。</p>
+            <div class="form__actions">
+              <button class="btn btn--outline" type="button" data-action="reset">続けて別の予約を入力する</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- お問い合わせフォーム -->
+        <div class="form-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" data-flow="contact" hidden>
+          <ol class="steps" aria-label="お問い合わせの手順">
+            <li class="steps__item is-current" data-step-label="input">入力</li>
+            <li class="steps__item" data-step-label="confirm">確認</li>
+            <li class="steps__item" data-step-label="done">完了</li>
+          </ol>
+
+          <form class="form" data-step="input" novalidate>
+            <div class="field">
+              <label for="c-type">お問い合わせの種類<span class="req">必須</span></label>
+              <select id="c-type" name="type" required aria-describedby="c-type-err">
+                <option value="">選んでください</option>
+                <option>メニュー・アレルギーについて</option>
+                <option>豆の購入・ギフト</option>
+                <option>イベント参加</option>
+                <option>貸切・撮影のご相談</option>
+                <option>その他</option>
+              </select>
+              <p class="field__error" id="c-type-err"></p>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="c-name">お名前<span class="req">必須</span></label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="40" aria-describedby="c-name-err">
+                <p class="field__error" id="c-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="c-tel">電話番号<span class="opt">任意</span></label>
+                <input id="c-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678" aria-describedby="c-tel-err">
+                <p class="field__error" id="c-tel-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-email">メールアドレス<span class="req">必須</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required placeholder="example@mail.com" aria-describedby="c-email-err">
+              <p class="field__error" id="c-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="c-message">お問い合わせ内容<span class="req">必須</span></label>
+              <textarea id="c-message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="c-message-count c-message-err"></textarea>
+              <p class="field__hint" id="c-message-count" data-count-for="c-message">0 / 1000文字</p>
+              <p class="field__error" id="c-message-err"></p>
+            </div>
+            <div class="field">
+              <label class="check"><input type="checkbox" name="agree" required aria-describedby="c-agree-err"><span>お問い合わせへの返信のために、入力した情報を使うことに同意します</span></label>
+              <p class="field__error" id="c-agree-err"></p>
+            </div>
+
+            <p class="form__summary" role="alert" data-summary hidden></p>
+            <div class="form__actions">
+              <button class="btn btn--green btn--wide" type="submit">入力内容を確認する</button>
+            </div>
+          </form>
+
+          <div class="confirm" data-step="confirm" hidden tabindex="-1">
+            <h3 class="sub-title">この内容で送信します</h3>
+            <dl class="confirm__list" data-confirm-list></dl>
+            <div class="form__actions">
+              <button class="btn btn--outline" type="button" data-action="back">入力に戻る</button>
+              <button class="btn btn--brass" type="button" data-action="send">問い合わせを送信する</button>
+            </div>
+          </div>
+
+          <div class="done" data-step="done" hidden tabindex="-1">
+            <h3 class="sub-title">問い合わせを送信しました（見本）</h3>
+            <p>受付番号 <strong data-done-id></strong></p>
+            <p data-done-text></p>
+            <p class="done__demo">これは見本の画面です。実際には店舗に届いていません。</p>
+            <div class="form__actions">
+              <button class="btn btn--outline" type="button" data-action="reset">新しい問い合わせを入力する</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">暮らしと珈琲 ハルノキ</p>
+        <p>〒<span data-shop="zip"></span> <span data-shop="address"></span></p>
+        <p>電話 <a data-shop-tel href="tel:+81300000000">03-0000-0000</a></p>
+      </div>
+      <nav aria-label="フッター">
+        <ul class="site-footer__nav">
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#shop">豆と道具のお店</a></li>
+          <li><a href="#finder">コーヒー診断</a></li>
+          <li><a href="#brew">おうちで淹れる</a></li>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#gallery">ギャラリー</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#access">営業時間・アクセス</a></li>
+          <li><a href="#reserve">ご予約・お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__label">SNS</p>
+        <ul class="sns" data-sns></ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <button class="text-button" type="button" data-open-credits>写真のクレジット</button>
+      <p><small>&copy; <span data-year></span> 暮らしと珈琲 ハルノキ</small><br><small>&copy; 2026 Kawagoe Kenshin</small></p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="ページの先頭へ戻る" data-to-top>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <!-- ダイアログ -->
+  <dialog class="modal" id="menu-dialog" aria-labelledby="menu-dialog-title">
+    <div class="modal__inner modal__inner--split">
+      <button class="modal__close" type="button" data-close aria-label="閉じる">&times;</button>
+      <img class="modal__img" alt="" data-md-img>
+      <div class="modal__body">
+        <p class="modal__meta" data-md-meta></p>
+        <h2 class="modal__title" id="menu-dialog-title" data-md-title></h2>
+        <p class="modal__en" data-md-en></p>
+        <p class="modal__price" data-md-price></p>
+        <p data-md-desc></p>
+        <p data-md-detail></p>
+        <dl class="modal__facts">
+          <div><dt>アレルギー表示</dt><dd data-md-allergens></dd></div>
+          <div><dt>テイクアウト</dt><dd data-md-takeout></dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="modal__inner modal__inner--split">
+      <button class="modal__close" type="button" data-close aria-label="閉じる">&times;</button>
+      <img class="modal__img" alt="" data-pd-img>
+      <div class="modal__body" data-pd-body></div>
+    </div>
+  </dialog>
+
+  <aside class="cart" id="cart" aria-labelledby="cart-title" aria-hidden="true" inert>
+    <div class="cart__backdrop" data-cart-close></div>
+    <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart__head">
+        <h2 id="cart-title">カート</h2>
+        <button class="modal__close cart__close" type="button" data-cart-close aria-label="カートを閉じる">&times;</button>
+      </div>
+      <div class="cart__body" data-cart-body></div>
+      <div class="cart__foot" data-cart-foot></div>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="modal__inner modal__inner--text checkout">
+      <button class="modal__close" type="button" data-close aria-label="閉じる">&times;</button>
+      <h2 class="modal__title" id="checkout-title">ご注文の手続き</h2>
+      <p class="demo-notice demo-notice--small"><strong>注文フォームは見本です。</strong>確認画面と完了画面までは動きますが、決済や発送は行われません。</p>
+      <ol class="steps" aria-label="注文の手順">
+        <li class="steps__item is-current" data-step-label="input">入力</li>
+        <li class="steps__item" data-step-label="confirm">確認</li>
+        <li class="steps__item" data-step-label="done">完了</li>
+      </ol>
+      <div data-checkout-flow>
+        <form class="form" data-step="input" novalidate>
+          <fieldset class="field field--choices">
+            <legend>受け取り方法</legend>
+            <label class="radio"><input type="radio" name="method" value="delivery" checked><span>配送</span></label>
+            <label class="radio"><input type="radio" name="method" value="pickup"><span>店頭で受け取る（送料無料）</span></label>
+          </fieldset>
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="o-name">お名前<span class="req">必須</span></label>
+              <input id="o-name" name="name" type="text" autocomplete="name" required aria-describedby="o-name-err">
+              <p class="field__error" id="o-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="o-tel">電話番号<span class="req">必須</span></label>
+              <input id="o-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="090-1234-5678" aria-describedby="o-tel-err">
+              <p class="field__error" id="o-tel-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="o-email">メールアドレス<span class="req">必須</span></label>
+            <input id="o-email" name="email" type="email" autocomplete="email" required placeholder="example@mail.com" aria-describedby="o-email-err">
+            <p class="field__error" id="o-email-err"></p>
+          </div>
+          <div data-method="delivery">
+            <div class="form__row form__row--zip">
+              <div class="field">
+                <label for="o-zip">郵便番号<span class="req">必須</span></label>
+                <input id="o-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="155-0032" aria-describedby="o-zip-err">
+                <p class="field__error" id="o-zip-err"></p>
+              </div>
+              <div class="field">
+                <label for="o-address">住所<span class="req">必須</span></label>
+                <input id="o-address" name="address" type="text" autocomplete="street-address" placeholder="都道府県から建物名・部屋番号まで" aria-describedby="o-address-err">
+                <p class="field__error" id="o-address-err"></p>
+              </div>
+            </div>
+          </div>
+          <div data-method="pickup" hidden>
+            <div class="field">
+              <label for="o-pickup">受け取り日<span class="req">必須</span></label>
+              <input id="o-pickup" name="pickup" type="date" aria-describedby="o-pickup-hint o-pickup-err">
+              <p class="field__hint" id="o-pickup-hint">翌営業日以降、営業時間内にお渡しします</p>
+              <p class="field__error" id="o-pickup-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="o-note">備考<span class="opt">任意</span></label>
+            <textarea id="o-note" name="note" rows="3" maxlength="300" placeholder="ギフトの豆の種類、のしの表書きなど"></textarea>
+          </div>
+          <div class="checkout__summary" data-checkout-summary></div>
+          <p class="form__summary" role="alert" data-summary hidden></p>
+          <div class="form__actions">
+            <button class="btn btn--green btn--wide" type="submit">注文内容を確認する</button>
+          </div>
+        </form>
+        <div class="confirm" data-step="confirm" hidden tabindex="-1">
+          <h3 class="sub-title">この内容で注文します</h3>
+          <dl class="confirm__list" data-confirm-list></dl>
+          <div class="form__actions">
+            <button class="btn btn--outline" type="button" data-action="back">入力に戻る</button>
+            <button class="btn btn--brass" type="button" data-action="send">注文を確定する</button>
+          </div>
+        </div>
+        <div class="done" data-step="done" hidden tabindex="-1">
+          <h3 class="sub-title">ご注文を受け付けました（見本）</h3>
+          <p>注文番号 <strong data-done-id></strong></p>
+          <p data-done-text></p>
+          <p class="done__demo">これは見本の画面です。決済も発送も行われていません。</p>
+          <div class="form__actions">
+            <button class="btn btn--outline" type="button" data-close>閉じる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="news-dialog" aria-labelledby="news-dialog-title">
+    <div class="modal__inner modal__inner--text">
+      <button class="modal__close" type="button" data-close aria-label="閉じる">&times;</button>
+      <p class="modal__meta" data-nd-meta></p>
+      <h2 class="modal__title" id="news-dialog-title" data-nd-title></h2>
+      <div class="modal__text" data-nd-body></div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="写真の拡大表示">
+    <button class="lightbox__close" type="button" data-close aria-label="閉じる">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="前の写真">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img alt="" data-lb-img>
+      <figcaption><span data-lb-caption></span><span class="lightbox__count" data-lb-count></span><a data-lb-credit target="_blank" rel="noopener"></a></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="次の写真">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+  </dialog>
+
+  <dialog class="modal" id="credits-dialog" aria-labelledby="credits-title">
+    <div class="modal__inner modal__inner--text">
+      <button class="modal__close" type="button" data-close aria-label="閉じる">&times;</button>
+      <h2 class="modal__title" id="credits-title">写真のクレジット</h2>
+      <p>このサイトの写真は <a href="https://unsplash.com/ja?utm_source=harunoki_coffee&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a> のもので、Unsplash License のもとで使用しています。</p>
+      <ul class="credits" data-credits></ul>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

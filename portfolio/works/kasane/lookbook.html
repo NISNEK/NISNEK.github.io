@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lookbook — KASANE</title>
+  <meta name="description" content="KASANE 2026秋冬ルックブック「Strata」">
+  <meta name="theme-color" content="#f5f1ea">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lookbook">
+  <main id="main">
+    <section class="page-hero container ">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Lookbook</span></nav>
+      <p class="eyebrow">2026 Autumn / Winter</p>
+      <h1 class="display">Lookbook — <em style="font-style:italic">Strata</em></h1>
+      <p class="lead">「地層（Strata）」をテーマに、時間をかけて積み重なる色と素材の層を表現した、全9ルック。写真をクリックすると拡大表示、アイテム名から商品ページへ移動できます。</p>
+    </section>
+    <div class="container">
+      <figure class="lb-wide reveal"><img src="assets/images/lookbook-desert-duo.jpg" alt="赤い岩場に座る二人のモデル"><figcaption>Chapter 01 — Strata / Photographed on location</figcaption></figure>
+      <div class="looks" id="looks"></div>
+      <div style="text-align:center;padding:100px 0 120px"><a href="shop.html" class="btn btn-dark">Shop the Collection</a></div>
+    </div>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示">
+      <button class="icon-btn lb-close" id="lbClose" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="前の画像"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
+      <img id="lbImg" alt="">
+      <button class="lb-nav lb-next" id="lbNext" aria-label="次の画像"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
+      <p class="lb-count" id="lbCount"></p>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/lookbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>川越 謙臣｜フロントエンドエンジニア・Webデザイナー ポートフォリオ</title>
+  <meta name="description" content="現場の違和感を、動く仕組みに。フロントエンドエンジニア／Webデザイナー 川越謙臣のポートフォリオ。Webアプリ・Webサイト・iOSゲームの制作実績、制作プロセス、スキルを掲載しています。">
+  <meta name="author" content="川越 謙臣 (Kawagoe Kenshin)">
+  <meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="川越 謙臣｜ポートフォリオ">
+  <meta property="og:description" content="現場の違和感を、動く仕組みに。デザインと実装の両方から、使われるWebをつくります。">
+  <meta property="og:image" content="https://nisnek.github.io/portfolio/assets/img/ogp.png">
+  <meta property="og:url" content="https://nisnek.github.io/portfolio/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- テーマのちらつき防止（保存済み設定 → OS 設定の順） -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('fs-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "川越 謙臣",
+    "alternateName": "Kawagoe Kenshin",
+    "jobTitle": "Frontend Engineer / Web Designer",
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "Unity", "UI/UX Design"],
+    "award": ["三大都市合同 Webコンペティション 金賞 (2024)"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- 計測用の定規とクロスヘア（装飾） -->
+  <div class="rulers" aria-hidden="true">
+    <div class="ruler ruler--x"></div>
+    <div class="ruler ruler--y"></div>
+    <div class="crosshair">
+      <span class="crosshair__x"></span>
+      <span class="crosshair__y"></span>
+      <span class="crosshair__label">x 0 / y 0</span>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="header__inner">
+      <a class="logo" href="#top" aria-label="トップへ戻る">
+        <span class="logo__text">Kawagoe Kenshin<small>ポートフォリオ 2026</small></span>
+      </a>
+
+      <p class="header__now" aria-live="polite"><span class="header__now-no">00</span><span class="header__now-label">トップ</span></p>
+
+      <nav class="nav" id="global-nav" aria-label="メインメニュー">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about"><span>01</span>自己紹介</a></li>
+          <li><a class="nav__link" href="#works"><span>02</span>作品</a></li>
+          <li><a class="nav__link" href="#skills"><span>03</span>スキル</a></li>
+          <li><a class="nav__link" href="#contact"><span>04</span>お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-btn theme-toggle" type="button" aria-label="ダークモードに切り替え" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+          <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="hero__meta mono"><span>ポートフォリオ 2026</span><span>川越 謙臣</span><span class="hero__clock" aria-hidden="true">日本時間 --:--</span></p>
+
+        <div class="measure" data-measure>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line"><span>現場の違和感を、</span></span>
+            <span class="hero__line"><span>動く<em class="hero__em">仕組み</em>に。</span></span>
+          </h1>
+          <span class="dim dim--w" aria-hidden="true"><span class="dim__label">幅 0</span></span>
+          <span class="dim dim--h" aria-hidden="true"><span class="dim__label">高さ 0</span></span>
+        </div>
+
+        <div class="hero__body">
+          <p class="hero__en">現場をよく見て、二度測ってから、本当に使えるものをつくる。</p>
+          <p class="hero__lead">
+            フロントエンドエンジニア／Webデザイナーの川越謙臣です。<br class="pc-only">
+            接客、Web運用、システム運用の現場で見てきた「小さな不便」を、<br class="pc-only">
+            デザインと実装の両方から、使われる形に変えていきます。
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#works">作品を見る<span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact">相談する</a>
+          </div>
+        </div>
+
+        <dl class="spec" aria-label="プロフィール概要">
+          <div class="spec__row"><dt>名前</dt><dd>川越 謙臣（かわごえ けんしん）</dd></div>
+          <div class="spec__row"><dt>職種</dt><dd>フロントエンドエンジニア／Webデザイナー</dd></div>
+          <div class="spec__row"><dt>作品</dt><dd><span data-count="works">8</span>件（Webサイト・Webアプリ・ゲーム）</dd></div>
+        </dl>
+
+        <a class="hero__scroll mono" href="#about">スクロール<span aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-section="01" aria-labelledby="about-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-head__no mono">01 / 自己紹介</p>
+          <h2 class="sec-head__title" id="about-title">現場を知っている、<br>つくり手でありたい。</h2>
+        </header>
+
+        <div class="about__grid">
+          <figure class="portrait reveal">
+            <div class="portrait__frame">
+              <img src="assets/img/about/profile.webp" srcset="assets/img/about/profile-480.webp 480w, assets/img/about/profile.webp 545w" sizes="(min-width: 900px) 440px, 90vw" width="545" height="681" alt="筆を持って笑顔で絵付けをする川越謙臣" loading="lazy" decoding="async">
+              <span class="dim dim--pw" aria-hidden="true"><span class="dim__label">4 : 5</span></span>
+            </div>
+            <figcaption class="portrait__cap"><strong>川越 謙臣</strong><span>かわごえ けんしん／広島県出身</span></figcaption>
+          </figure>
+
+          <div class="about__text reveal">
+            <p>
+              コーヒー店の接客、Webマーケティング、大規模システムの運用・保守、そして個人でのゲーム開発。
+              一見ばらばらな経験ですが、どこでも同じことをしてきました。<strong>目の前の状況をよく観察し、何が不便なのかを言葉にして、自分の手で直す</strong>ことです。
+            </p>
+            <p>
+              運用の現場では、繰り返しの確認作業に課題を感じ、生成AIを使った業務改善ツールを自主的に制作しました。
+              個人開発では、3Dオンラインゲームを企画からApp Storeでのリリース、運営まで一人でやり切りました。
+            </p>
+            <p>
+              技術を学ぶこと自体はゴールではありません。その技術で誰かの仕事が少し楽になり、使う人が迷わなくなること。そこまで届けて、はじめて「つくった」と言えると考えています。
+            </p>
+          </div>
+        </div>
+
+        <ul class="traits reveal" aria-label="強み">
+          <li class="trait">
+            <span class="trait__no mono">1</span>
+            <h3 class="trait__title">観る力</h3>
+            <p>接客と店舗運営で、相手の状況を先回りして読む習慣が身につきました。UI を考えるときも、まず使う人の状況から考えます。</p>
+          </li>
+          <li class="trait">
+            <span class="trait__no mono">2</span>
+            <h3 class="trait__title">形にする力</h3>
+            <p>デザインだけ、実装だけで止めず、動く状態まで持っていきます。必要な技術はその都度学び、試しながら完成させます。</p>
+          </li>
+          <li class="trait">
+            <span class="trait__no mono">3</span>
+            <h3 class="trait__title">磨き続ける力</h3>
+            <p>公開して終わりにしません。ユーザーの声や数値をもとに、リリース後も改善と修正を続けています。</p>
+          </li>
+        </ul>
+
+        <div class="about__history">
+          <h3 class="sub-title reveal">経歴</h3>
+          <ol class="timeline" id="timeline"></ol>
+          <div class="about__extra reveal">
+            <h3 class="sub-title">資格</h3>
+            <p>バリスタ／マルチメディア検定 ベーシック</p>
+          </div>
+        </div>
+
+        <div class="hobbies">
+          <header class="hobbies__head reveal">
+            <h3 class="sub-title">趣味・好きなこと</h3>
+            <p class="hobbies__lead">写真を選ぶと大きく表示します。</p>
+          </header>
+
+          <article class="coffee reveal" id="hobby-coffee" aria-labelledby="coffee-title"></article>
+
+          <div class="hobbies__scroller">
+            <ul class="hobbies__grid" id="hobbies-grid" aria-label="趣味の写真"></ul>
+          </div>
+          <p class="hobbies__swipe" aria-hidden="true"><span id="hobby-pos">01</span> / <span id="hobby-total">05</span>　横にスワイプ →</p>
+
+          <div class="hobbies__more reveal">
+            <p class="hobbies__more-label">ほかにも好きなこと</p>
+            <dl class="hobby-groups" id="hobby-groups"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKS ============ -->
+    <section class="section works" id="works" data-section="02" aria-labelledby="works-title">
+      <div class="container">
+        <header class="sec-head sec-head--row reveal">
+          <div>
+            <p class="sec-head__no mono">02 / 作品</p>
+            <h2 class="sec-head__title" id="works-title">つくったもの</h2>
+          </div>
+          <p class="sec-head__lead">すべての作品について、企画・デザイン・実装を自分で担当しています。カードを選ぶと、機能や画面の詳細をご覧いただけます。</p>
+        </header>
+
+        <div class="filter reveal" role="group" aria-label="作品の絞り込み">
+          <div class="filter__cats" id="filter-cats"></div>
+          <div class="filter__tech" id="filter-tech" hidden>
+            <span>技術：</span>
+            <button type="button" class="chip chip--active" id="filter-tech-clear"><span id="filter-tech-name"></span><span aria-hidden="true">×</span><span class="sr-only">の絞り込みを解除</span></button>
+          </div>
+          <p class="filter__count mono" aria-live="polite"><span id="works-count">0</span> / <span id="works-total">0</span></p>
+        </div>
+
+        <ul class="works__grid" id="works-grid"></ul>
+        <p class="works__empty" id="works-empty" hidden>条件に合う作品はありません。</p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills" data-section="03" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="sec-head sec-head--row reveal">
+          <div>
+            <p class="sec-head__no mono">03 / スキル</p>
+            <h2 class="sec-head__title" id="skills-title">使っている道具</h2>
+          </div>
+          <p class="sec-head__lead">習熟度の数字ではなく、実際に使った作品で示します。技術名を選ぶと、その技術を使った作品に絞り込みます。</p>
+        </header>
+        <div class="skills__grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" data-section="04" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro reveal">
+          <p class="sec-head__no mono">04 / お問い合わせ</p>
+          <h2 class="sec-head__title" id="contact-title">お話し<br>しましょう。</h2>
+          <p>採用のご連絡、制作のご相談、作品についての質問など、お気軽にどうぞ。</p>
+          <div class="mail-box">
+            <p class="mail-box__label">メールアドレス</p>
+            <a class="mail-box__addr" id="mail-addr" href="#">&nbsp;</a>
+            <button type="button" class="chip" id="copy-mail">アドレスをコピー</button>
+            <p class="mail-box__status" id="copy-status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap reveal">
+          <form class="form" id="contact-form" novalidate>
+            <p class="form__note">※ <span class="req" aria-hidden="true">*</span> は必須項目です。</p>
+            <div class="form__errors" id="form-errors" tabindex="-1" hidden></div>
+
+            <div class="field">
+              <label class="field__label" for="f-name">お名前 <span class="req" aria-hidden="true">*</span></label>
+              <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required maxlength="50" aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-company">会社名・団体名</label>
+              <input class="field__input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="80">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-email">メールアドレス <span class="req" aria-hidden="true">*</span></label>
+              <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="f-email-err">
+              <p class="field__err" id="f-email-err"></p>
+            </div>
+
+            <fieldset class="field field--radio">
+              <legend class="field__label">ご用件 <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radios" aria-describedby="f-topic-err">
+                <label class="radio"><input type="radio" name="topic" value="採用について" required><span>採用について</span></label>
+                <label class="radio"><input type="radio" name="topic" value="制作のご相談"><span>制作のご相談</span></label>
+                <label class="radio"><input type="radio" name="topic" value="その他"><span>その他</span></label>
+              </div>
+              <p class="field__err" id="f-topic-err"></p>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="f-message">内容 <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="field__input field__textarea" id="f-message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="f-message-err f-message-count"></textarea>
+              <div class="field__foot">
+                <p class="field__err" id="f-message-err"></p>
+                <p class="field__count mono" id="f-message-count"><span>0</span> / 1000</p>
+              </div>
+            </div>
+
+            <div class="field field--check">
+              <label class="check"><input type="checkbox" id="f-agree" name="agree" required aria-describedby="f-agree-err"><span>入力内容は返信のためにのみ使用することに同意します</span></label>
+              <p class="field__err" id="f-agree-err"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit">入力内容を確認する<span class="btn__arrow" aria-hidden="true">→</span></button>
+          </form>
+
+          <!-- 確認・送信結果 -->
+          <div class="form-result" id="form-result" tabindex="-1" hidden>
+            <div class="form-result__confirm" id="form-confirm">
+              <p class="form-result__label">確認</p>
+              <h3 class="form-result__title">この内容で送信します</h3>
+              <dl class="form-result__list" id="confirm-list"></dl>
+              <p class="form-result__help">このサイトは静的サイトのため、「メールで送信する」を押すとお使いのメールアプリが開き、入力内容が本文に入った状態になります。</p>
+              <div class="form-result__actions">
+                <button class="btn btn--ghost" type="button" id="form-back">修正する</button>
+                <a class="btn btn--primary" id="form-send" href="#">メールで送信する<span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="form-result__done" id="form-done" hidden>
+              <p class="form-result__label">ありがとうございます</p>
+              <h3 class="form-result__title">メールアプリを開きました</h3>
+              <p>メールアプリで送信を完了してください。メールアプリが開かない場合は、下のボタンで本文をコピーし、<span class="nowrap" data-mail-text></span> 宛にお送りください。</p>
+              <div class="form-result__actions">
+                <button class="btn btn--ghost" type="button" id="copy-body">本文をコピー</button>
+                <button class="btn btn--ghost" type="button" id="form-reset">新しく入力する</button>
+              </div>
+              <p class="mail-box__status" id="copy-body-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__big"><em>使われるもの</em>を、<br>一緒につくりましょう。</p>
+      <div class="footer__row">
+        <nav aria-label="フッターメニュー">
+          <ul class="footer__nav">
+            <li><a href="#about">自己紹介</a></li>
+            <li><a href="#works">作品</a></li>
+            <li><a href="#skills">スキル</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__copy mono"><small>© 2026 Kawagoe Kenshin</small></p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="ページの先頭へ戻る">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle class="to-top__track" cx="24" cy="24" r="21"/><circle class="to-top__bar" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <!-- 作品詳細 -->
+  <dialog class="work-dialog" id="work-dialog" aria-labelledby="wd-title">
+    <div class="work-dialog__inner" id="work-dialog-body"></div>
+  </dialog>
+
+  <!-- 画像の拡大表示 -->
+  <dialog class="lightbox" id="lightbox" aria-label="画像の拡大表示">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightbox-img" src="data:," alt="">
+      <figcaption class="lightbox__cap" id="lightbox-cap"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close icon-btn" type="button" data-lb="close" aria-label="閉じる">×</button>
+    <button class="lightbox__btn lightbox__prev icon-btn" type="button" data-lb="prev" aria-label="前の画像">←</button>
+    <button class="lightbox__btn lightbox__next icon-btn" type="button" data-lb="next" aria-label="次の画像">→</button>
+  </dialog>
+
+  <noscript><p class="noscript">作品一覧・フォームなどの機能を使うには JavaScript を有効にしてください。</p></noscript>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

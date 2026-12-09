@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上映スケジュール｜ルミナシネマズ港灯</title>
+  <meta name="description" content="ルミナシネマズ港灯の7日分の上映スケジュール。日付ごとに上映時間・スクリーン・字幕／吹替・2D／3D／LUMINA MAXを確認して、そのまま座席を予約できます。">
+  <meta name="theme-color" content="#17121f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ルミナシネマズ港灯">
+  <meta property="og:title" content="上映スケジュール｜ルミナシネマズ港灯">
+  <meta property="og:description" content="ルミナシネマズ港灯の7日分の上映スケジュール。日付ごとに上映時間・スクリーン・字幕／吹替・2D／3D／LUMINA MAXを確認して、そのまま座席を予約できます。">
+  <meta property="og:image" content="assets/images/hero/hero-auditorium.jpg">
+  <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+    <div class="page-head"><div class="wrap">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">上映スケジュール</li></ol></nav>
+      <h1>上映スケジュール</h1>
+      <p>チケットの販売は各回の開映20分前まで。毎月1日と毎週水曜は一般1,300円、20時以降の回は1,500円です。</p>
+    </div></div>
+    <div class="wrap" style="padding-block:32px 80px">
+      <div class="date-tabs" id="date-tabs" role="tablist" aria-label="上映日"></div>
+      <form class="toolbar" id="sched-filter" onsubmit="return false">
+        <div class="toolbar-row">
+          <div class="search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <label class="sr-only" for="sq">作品名で絞り込む</label><input class="input" id="sq" type="search" placeholder="作品名で絞り込む" autocomplete="off"></div>
+          <div class="field"><label class="sr-only" for="f-format">上映形式</label><select class="input" id="f-format"><option value="">すべての上映形式</option><option>2D</option><option>3D</option><option>LUMINA MAX</option></select></div>
+          <div class="field"><label class="sr-only" for="f-audio">字幕・吹替</label><select class="input" id="f-audio"><option value="">字幕・吹替すべて</option><option>字幕</option><option>吹替</option><option>日本語</option><option>日本語字幕付き</option></select></div>
+          <div class="field"><label class="sr-only" for="f-time">時間帯</label><select class="input" id="f-time"><option value="">すべての時間帯</option><option value="morning">午前（〜11:59）</option><option value="day">昼（12:00〜16:59）</option><option value="evening">夕方〜夜（17:00〜19:59）</option><option value="late">レイト（20:00〜）</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-fav"> お気に入りの作品だけ表示</label>
+      </form>
+      <div class="legend" aria-label="表示の見方"><span><b style="color:var(--ok)">購入可</b> 空席あり</span><span><b style="color:var(--amber)">残りわずか</b> 残り15%未満</span><span><b style="color:#ff8c9d">満席</b></span><span>グレー表示：販売終了（開映20分前を過ぎた回）</span></div>
+      <p class="result-count" id="sched-count" aria-live="polite" style="margin-top:18px"></p>
+      <div id="sched-list"><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>読み込んでいます</div></div>
+    </div>
+
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <noscript><p class="wrap notice warn">このサイトの上映スケジュールやチケット購入などの機能はJavaScriptを使用しています。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+  <script src="assets/js/data/site.js"></script>
+  <script src="assets/js/data/movies.js"></script>
+  <script src="assets/js/data/movie-images.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/pages/schedule.js"></script>
+</body>
+</html>

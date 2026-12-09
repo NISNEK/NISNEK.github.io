@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>作品を探す｜TEKOBA DIY</title>
+<meta name="description" content="DIY作品をキーワード・カテゴリー・難易度・作業時間・材料費で絞り込み検索できます。">
+<meta name="theme-color" content="#FAF6EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TEKOBA DIY">
+<meta property="og:title" content="作品を探す｜TEKOBA DIY">
+<meta property="og:description" content="DIY作品をキーワード・カテゴリー・難易度・作業時間・材料費で絞り込み検索できます。">
+<meta property="og:image" content="assets/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23D2643A'/%3E%3Cpath d='M9 21 20 11l11 10v9a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1Z' fill='%23FAF6EF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="works">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="TEKOBA DIY ホーム"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#D2643A"/><path d="M9 21 20 11l11 10v9a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1Z" fill="#FAF6EF"/><path d="M16 31v-6.5h8V31" fill="#8A5A3B"/><path d="M24.5 9.5h6v3.5h-6z" fill="#E9B44C"/></svg><span>TEKOBA<small>DIY RECIPE &amp; GUIDE</small></span></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="works.html" aria-current="page">作品を探す</a></li>
+        <li><a href="diy-tools.html">DIYツール</a></li>
+        <li><a href="tools.html">工具ガイド</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="works.html#search" class="icon-btn" aria-label="作品を検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <a href="shopping.html" class="icon-btn" aria-label="買い物リスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2M9 20.5h.01M17 20.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="shop-count" hidden>0</span></a>
+      <a href="favorites.html" class="icon-btn" aria-label="お気に入り一覧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.6 8 3.5 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.5 0 5.4 3.5 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="fav-count" hidden>0</span></a>
+      <button type="button" class="icon-btn menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="container">
+    <ol class="breadcrumb"><li><a href="index.html">ホーム</a></li><li aria-current="page">作品を探す</li></ol>
+    <h1 class="page-title">作品を探す</h1>
+    <p class="page-lead">キーワードや条件を組み合わせて、つくりたい作品を見つけましょう。</p>
+  </div>
+</div>
+
+<div class="container works-layout">
+  <aside class="filters" id="filters" aria-label="絞り込み条件">
+    <form id="filter-form" onsubmit="return false">
+      <div class="filters__head"><h2>絞り込み</h2><button type="button" class="text-btn" id="reset">条件をクリア</button></div>
+      <div class="search-field" id="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label for="q" class="sr-only">キーワード</label>
+        <input id="q" name="q" type="search" placeholder="キーワード（作品名・タグ・材料）" autocomplete="off">
+        <button type="button" class="clear" id="q-clear" aria-label="キーワードを消去" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <fieldset class="filter-group" style="margin-top:16px"><legend>カテゴリー</legend><div id="cat-list"></div></fieldset>
+      <fieldset class="filter-group"><legend>難易度</legend><div id="level-list"></div></fieldset>
+      <fieldset class="filter-group"><legend>作業時間</legend>
+        <label class="chk"><input type="radio" name="time" value="" checked>指定なし</label>
+        <label class="chk"><input type="radio" name="time" value="120">2時間以内</label>
+        <label class="chk"><input type="radio" name="time" value="240">4時間以内</label>
+        <label class="chk"><input type="radio" name="time" value="241">半日以上</label>
+      </fieldset>
+      <div class="filter-group">
+        <label class="filter-group__title" for="budget">材料費の上限</label>
+        <div class="range-row"><span>¥0</span><output id="budget-out" for="budget">上限なし</output></div>
+        <input type="range" id="budget" name="budget" min="2000" max="20000" step="1000" value="20000">
+      </div>
+      <div class="filter-group">
+        <label class="chk"><input type="checkbox" id="fav-only" name="fav">お気に入りのみ表示</label>
+      </div>
+      <button type="button" class="btn btn--primary filters__close" id="filters-close">この条件で表示する</button>
+    </form>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <section aria-labelledby="result-heading">
+    <h2 id="result-heading" class="sr-only">検索結果</h2>
+    <div class="toolbar">
+      <p class="result-count" aria-live="polite"><strong id="count">0</strong>件の作品</p>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button type="button" class="btn btn--light btn--sm filter-toggle" id="filter-toggle" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>絞り込み</button>
+        <div class="select"><label for="sort" class="sr-only">並び替え</label>
+          <select id="sort">
+            <option value="new">新着順</option>
+            <option value="cost">材料費が安い順</option>
+            <option value="time">作業時間が短い順</option>
+            <option value="level">難易度がやさしい順</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="active-filters" id="active-filters" aria-label="選択中の条件"></div>
+    <div class="work-grid" id="results"></div>
+    <div class="empty" id="empty" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.35-4.35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h3>条件に合う作品が見つかりませんでした</h3>
+      <p>キーワードを変えるか、条件を減らしてもう一度お試しください。</p>
+      <button type="button" class="btn btn--ghost" id="empty-reset">条件をクリアする</button>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#D2643A"/><path d="M9 21 20 11l11 10v9a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1Z" fill="#FAF6EF"/><path d="M16 31v-6.5h8V31" fill="#8A5A3B"/><path d="M24.5 9.5h6v3.5h-6z" fill="#E9B44C"/></svg><span>TEKOBA<small>DIY RECIPE &amp; GUIDE</small></span></a>
+        <p class="footer-desc">TEKOBA（テコバ）は、暮らしの中の「あったらいいな」を自分の手でかたちにするためのDIYレシピ＆ガイドです。</p>
+      </div>
+      <div class="footer-col">
+        <h3>作品を探す</h3>
+        <ul>
+          <li><a href="works.html">すべての作品</a></li>
+          <li><a href="works.html?level=1">はじめての方向け</a></li>
+          <li><a href="works.html?cat=storage">収納</a></li>
+          <li><a href="works.html?cat=furniture">家具</a></li>
+          <li><a href="favorites.html">お気に入り</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>DIYツール・ガイド</h3>
+        <ul>
+          <li><a href="diy-tools.html">DIYツール一覧</a></li>
+          <li><a href="cutplan.html">木取り図メーカー</a></li>
+          <li><a href="toolmatch.html">工具から探す</a></li>
+          <li><a href="diagnosis.html">おすすめ診断</a></li>
+          <li><a href="compare.html">作品比較</a></li>
+          <li><a href="shopping.html">買い物リスト</a></li>
+          <li><a href="tools.html">工具ガイド・材料費シミュレーター</a></li>
+          <li><a href="faq.html">よくある質問</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>サポート</h3>
+        <ul>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="contact.html#privacy">個人情報の取り扱い</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright"><span>&copy; <span id="year">2026</span> TEKOBA DIY</span><span>&copy; 2026 Kawagoe Kenshin</span><span>写真：<a href="https://unsplash.com/ja" target="_blank" rel="noopener" style="text-decoration:underline">Unsplash</a>　／　作業の際は工具の取扱説明書をよく読み、安全に配慮してください。</span></div>
+  </div>
+</footer>
+<button type="button" class="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/pages/works.js"></script>
+</body>
+</html>

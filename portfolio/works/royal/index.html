@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE ROYAL｜公式サイト ― 最高級が魅せる、圧倒的なグレード。</title>
+  <meta name="description" content="THE ROYAL 公式サイト。軽井沢 渓流・ニューヨーク・フィンランド・ロサンゼルス。空室検索・宿泊予約、客室・宿泊プラン、館内施設のご案内。">
+  <meta name="theme-color" content="#0f0e0c">
+  <link rel="icon" href="画像/logo-dark.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="header-logo" aria-label="THE ROYAL トップへ">
+        <img src="画像/logo-light.png" alt="THE ROYAL" class="logo-light">
+      </a>
+      <nav class="global-nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="#concept" data-i18n="nav.concept">コンセプト</a></li>
+          <li><a href="#hotels" data-i18n="nav.hotels">ホテル</a></li>
+          <li><a href="#rooms" data-i18n="nav.rooms">客室</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">宿泊プラン</a></li>
+          <li><a href="#facilities" data-i18n="nav.facilities">館内施設</a></li>
+          <li><a href="#news" data-i18n="nav.news">お知らせ</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="#access" data-i18n="nav.access">アクセス</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="言語切替">
+          <button type="button" class="lang-btn is-active" data-lang="ja">JA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="header-link" data-action="open-myres" data-i18n="nav.myres">予約確認</button>
+        <button type="button" class="btn btn-gold btn-sm" data-action="open-booking" data-i18n="cta.book">ご予約</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <nav aria-label="モバイルメニュー">
+      <ul>
+        <li><a href="#concept" data-i18n="nav.concept">コンセプト</a></li>
+        <li><a href="#hotels" data-i18n="nav.hotels">ホテル</a></li>
+        <li><a href="#rooms" data-i18n="nav.rooms">客室</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">宿泊プラン</a></li>
+        <li><a href="#facilities" data-i18n="nav.facilities">館内施設</a></li>
+        <li><a href="#news" data-i18n="nav.news">お知らせ</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#access" data-i18n="nav.access">アクセス</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-actions">
+      <button type="button" class="btn btn-outline-light" data-action="open-myres" data-i18n="nav.myres">予約確認</button>
+      <div class="lang-switch" role="group" aria-label="言語切替">
+        <button type="button" class="lang-btn is-active" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <img src="画像/logo-light.png" alt="THE ROYAL" class="hero-logo">
+        <h1 class="hero-copy" id="heroCopy"></h1>
+        <p class="hero-sub">THE MOMENT, THE FINEST SEAT.</p>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="メインビジュアル切替"></div>
+
+      <!-- Search bar -->
+      <form class="search-bar" id="searchForm" novalidate>
+        <div class="sb-field">
+          <label for="sbHotel" data-i18n="form.hotel">ホテル</label>
+          <select id="sbHotel" name="hotel"></select>
+        </div>
+        <div class="sb-field">
+          <label for="sbIn" data-i18n="form.checkin">チェックイン</label>
+          <input type="date" id="sbIn" name="checkin" required>
+        </div>
+        <div class="sb-field">
+          <label for="sbOut" data-i18n="form.checkout">チェックアウト</label>
+          <input type="date" id="sbOut" name="checkout" required>
+        </div>
+        <div class="sb-field sb-guests">
+          <span class="sb-label" data-i18n="form.guests">人数・部屋数</span>
+          <button type="button" class="guest-trigger" id="guestTrigger" aria-expanded="false" aria-controls="guestPanel"></button>
+          <div class="guest-panel" id="guestPanel" hidden>
+            <div class="stepper" data-key="adults"><span>大人</span><div><button type="button" data-step="-1" aria-label="大人を減らす">−</button><output>2</output><button type="button" data-step="1" aria-label="大人を増やす">＋</button></div></div>
+            <div class="stepper" data-key="children"><span>子ども<small>（小学生以下）</small></span><div><button type="button" data-step="-1" aria-label="子どもを減らす">−</button><output>0</output><button type="button" data-step="1" aria-label="子どもを増やす">＋</button></div></div>
+            <div class="stepper" data-key="rooms"><span>部屋数</span><div><button type="button" data-step="-1" aria-label="部屋数を減らす">−</button><output>1</output><button type="button" data-step="1" aria-label="部屋数を増やす">＋</button></div></div>
+            <button type="button" class="btn btn-dark btn-sm btn-block" id="guestDone">決定</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold sb-submit" data-i18n="cta.search">空室検索</button>
+        <p class="sb-error" id="sbError" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ============ Concept ============ -->
+    <section class="section concept" id="concept">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Concept</p>
+          <h2 class="sec-title" data-i18n="sec.concept">その瞬間の特等席へ。</h2>
+        </header>
+        <p class="concept-lead reveal" id="conceptLead"></p>
+        <div class="features" id="features"></div>
+      </div>
+    </section>
+
+    <!-- ============ Hotels ============ -->
+    <section class="section hotels dark" id="hotels">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Hotels</p>
+          <h2 class="sec-title" data-i18n="sec.hotels">施設一覧</h2>
+          <p class="sec-desc" id="hotelsNote"></p>
+        </header>
+        <div class="hotel-tabs" role="tablist" aria-label="エリアで絞り込み">
+          <button type="button" class="chip is-active" data-region="all">すべて</button>
+          <button type="button" class="chip" data-region="japan">日本</button>
+          <button type="button" class="chip" data-region="overseas">海外</button>
+        </div>
+        <div class="hotel-grid" id="hotelGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Rooms ============ -->
+    <section class="section rooms" id="rooms">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Rooms &amp; Suites</p>
+          <h2 class="sec-title" data-i18n="sec.rooms">客室</h2>
+        </header>
+        <div class="filters" id="roomFilters">
+          <label>ホテル
+            <select id="rfHotel"></select>
+          </label>
+          <label>定員
+            <select id="rfCap">
+              <option value="0">指定なし</option>
+              <option value="2">2名以上</option>
+              <option value="3">3名以上</option>
+              <option value="4">4名以上</option>
+            </select>
+          </label>
+          <label>タイプ
+            <select id="rfType"><option value="">すべて</option></select>
+          </label>
+          <label>並び替え
+            <select id="rfSort">
+              <option value="recommend">おすすめ順</option>
+              <option value="price-asc">料金が安い順</option>
+              <option value="price-desc">料金が高い順</option>
+              <option value="size-desc">広さ順</option>
+            </select>
+          </label>
+          <p class="filter-count" id="roomCount" aria-live="polite"></p>
+        </div>
+        <div class="room-grid" id="roomGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Plans ============ -->
+    <section class="section plans ivory" id="plans">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Stay Plans</p>
+          <h2 class="sec-title" data-i18n="sec.plans">宿泊プラン</h2>
+        </header>
+        <div class="filters" id="planFilters">
+          <label>ホテル
+            <select id="pfHotel"></select>
+          </label>
+          <div class="chip-group" role="group" aria-label="食事条件">
+            <button type="button" class="chip is-active" data-meal="">すべて</button>
+            <button type="button" class="chip" data-meal="none">食事なし</button>
+            <button type="button" class="chip" data-meal="breakfast">朝食付き</button>
+            <button type="button" class="chip" data-meal="half">2食付き</button>
+          </div>
+          <label>並び替え
+            <select id="pfSort">
+              <option value="recommend">おすすめ順</option>
+              <option value="price-asc">料金が安い順</option>
+              <option value="price-desc">料金が高い順</option>
+            </select>
+          </label>
+          <p class="filter-count" id="planCount" aria-live="polite"></p>
+        </div>
+        <p class="note">※料金は「大人2名・1室・1泊」の目安（最安客室の場合）です。デモ用のサンプル料金です。</p>
+        <div class="plan-list" id="planList"></div>
+      </div>
+    </section>
+
+    <!-- ============ Facilities ============ -->
+    <section class="section facilities" id="facilities">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Facilities &amp; Services</p>
+          <h2 class="sec-title" data-i18n="sec.facilities">館内施設・サービス</h2>
+        </header>
+        <div class="tabs" role="tablist" aria-label="ホテル別に表示" id="facTabs"></div>
+        <div class="fac-grid" id="facGrid"></div>
+        <h3 class="sub-title reveal">ご利用いただけるサービス</h3>
+        <ul class="service-list" id="serviceList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ News ============ -->
+    <section class="section news ivory" id="news">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">News &amp; Features</p>
+          <h2 class="sec-title" data-i18n="sec.news">お知らせ</h2>
+        </header>
+        <div class="chip-group news-filter" role="group" aria-label="カテゴリ">
+          <button type="button" class="chip is-active" data-ncat="">すべて</button>
+          <button type="button" class="chip" data-ncat="特集">特集</button>
+          <button type="button" class="chip" data-ncat="お知らせ">お知らせ</button>
+          <button type="button" class="chip" data-ncat="プラン">プラン</button>
+        </div>
+        <ul class="news-list" id="newsList"></ul>
+        <div class="center"><button type="button" class="btn btn-outline" id="newsMore">特集一覧をすべて見る</button></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <header class="sec-head reveal">
+          <p class="sec-en">FAQ</p>
+          <h2 class="sec-title" data-i18n="sec.faq">よくあるご質問</h2>
+        </header>
+        <div class="faq-search">
+          <label for="faqSearch" class="visually-hidden">質問を検索</label>
+          <input type="search" id="faqSearch" placeholder="キーワードで検索（例：駐車場、キャンセル）">
+        </div>
+        <div class="faq-list" id="faqList"></div>
+        <p class="faq-empty" id="faqEmpty" hidden>該当する質問が見つかりませんでした。<a href="#contact">お問い合わせ</a>ください。</p>
+      </div>
+    </section>
+
+    <!-- ============ Access ============ -->
+    <section class="section access dark" id="access">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-en">Access</p>
+          <h2 class="sec-title" data-i18n="sec.access">アクセス・所在地</h2>
+        </header>
+        <div class="tabs tabs-light" role="tablist" aria-label="ホテルを選択" id="accessTabs"></div>
+        <div class="access-body" id="accessBody"></div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact" id="contact">
+      <div class="container narrow">
+        <header class="sec-head reveal">
+          <p class="sec-en">Contact</p>
+          <h2 class="sec-title" data-i18n="sec.contact">お問い合わせ</h2>
+          <p class="sec-desc">ご宿泊・ご宴席・取材など、お気軽にお問い合わせください。</p>
+        </header>
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="cName">お名前 <span class="req">必須</span></label>
+            <input type="text" id="cName" name="name" autocomplete="name" placeholder="山田 太郎">
+            <p class="field-error" data-for="cName"></p>
+          </div>
+          <div class="form-row">
+            <label for="cEmail">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="example@mail.com">
+            <p class="field-error" data-for="cEmail"></p>
+          </div>
+          <div class="form-row">
+            <label for="cTel">電話番号 <span class="opt">任意</span></label>
+            <input type="tel" id="cTel" name="tel" autocomplete="tel" placeholder="090-1234-5678">
+            <p class="field-error" data-for="cTel"></p>
+          </div>
+          <div class="form-row two">
+            <div>
+              <label for="cHotel">対象ホテル <span class="req">必須</span></label>
+              <select id="cHotel" name="hotel"></select>
+              <p class="field-error" data-for="cHotel"></p>
+            </div>
+            <div>
+              <label for="cType">お問い合わせ種別 <span class="req">必須</span></label>
+              <select id="cType" name="type">
+                <option value="">選択してください</option>
+                <option>ご宿泊について</option>
+                <option>ご予約の変更・キャンセル</option>
+                <option>レストラン・スパについて</option>
+                <option>取材・その他</option>
+              </select>
+              <p class="field-error" data-for="cType"></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="cMsg">お問い合わせ内容 <span class="req">必須</span> <span class="counter" id="cMsgCount">0 / 1000</span></label>
+            <textarea id="cMsg" name="message" rows="6" maxlength="1000" placeholder="10文字以上でご入力ください"></textarea>
+            <p class="field-error" data-for="cMsg"></p>
+          </div>
+          <div class="form-row">
+            <label class="check"><input type="checkbox" id="cAgree" name="agree"> <span><button type="button" class="text-link" data-action="open-privacy">個人情報の取り扱い</button>に同意する</span></label>
+            <p class="field-error" data-for="cAgree"></p>
+          </div>
+          <p class="demo-note">※デモ版のため、送信内容はメール送信されず、お使いのブラウザ（localStorage）にのみ保存されます。入力途中の内容も自動で保存されます。</p>
+          <div class="center"><button type="submit" class="btn btn-dark btn-wide">確認して送信する</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="画像/logo-light.png" alt="THE ROYAL" class="footer-logo">
+        <p>最高級が魅せる、圧倒的なグレード。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <ul id="footerHotels"></ul>
+        <ul>
+          <li><a href="#rooms">客室</a></li>
+          <li><a href="#plans">宿泊プラン</a></li>
+          <li><a href="#facilities">館内施設</a></li>
+          <li><a href="#faq">よくあるご質問</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+        <ul>
+          <li><button type="button" class="text-link light" data-action="open-myres">予約確認・キャンセル</button></li>
+          <li><button type="button" class="text-link light" data-action="open-privacy">プライバシーポリシー</button></li>
+          <li><button type="button" class="text-link light" data-action="open-credits">画像クレジット</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p class="demo-disclaimer">本サイトは制作課題用の架空ホテルのデモサイトです。客室・料金・営業時間等はサンプルであり、実際の予約・決済・メール送信は行われません。写真：Unsplash</p>
+      <p class="copyright">© THE ROYAL</p>
+      <p class="copyright">© 2026 Kawagoe Kenshin</p>
+    </div>
+  </footer>
+
+  <!-- Mobile fixed CTA -->
+  <div class="mobile-cta" id="mobileCta">
+    <a href="#rooms" class="mobile-cta-sub">客室を見る</a>
+    <button type="button" class="btn btn-gold" data-action="open-booking">空室検索・ご予約</button>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ">↑</button>
+
+  <!-- ============ Modal shell ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-panel" tabindex="-1">
+      <button type="button" class="modal-close" data-close aria-label="閉じる">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
