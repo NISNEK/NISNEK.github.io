@@ -205,7 +205,7 @@
     if (w.art === 'makurix') {
       media = makurixArt();
     } else {
-      media = '<img src="' + WORK_IMG + w.id + '-cover-640.webp" srcset="' + WORK_IMG + w.id + '-cover-640.webp 640w, ' + WORK_IMG + w.id + '-cover-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" width="1200" height="750" alt="' + esc(w.title + 'のトップ画面') + '" loading="lazy" decoding="async">';
+      media = '<img src="' + WORK_IMG + w.id + '-cover-640.webp" srcset="' + WORK_IMG + w.id + '-cover-640.webp 640w, ' + WORK_IMG + w.id + '-cover-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" width="1200" height="750" alt="' + esc(w.coverAlt || (w.title + 'のトップ画面')) + '" loading="lazy" decoding="async">';
     }
     var size = w.img.length ? imgSize(w.img[0]) : [800, 500];
     return '<li class="work' + (w.featured ? ' work--featured' : '') + '" data-id="' + w.id + '" data-cat="' + w.category + '">' +
@@ -306,9 +306,9 @@
     }
     var gallery = w.img.length > 1 ? '<section><h3 class="wd__h">画面</h3><div class="wd__gallery">' +
       w.img.map(function (f, i) {
-        var s = imgSize(f), mobile = s[0] < 900;
+        var s = imgSize(f), mobile = s[0] <= 800 && s[1] > s[0];
         return '<button type="button" class="wd__thumb' + (mobile ? ' is-mobile' : '') + '" data-zoom="' + i + '" aria-label="画面 ' + (i + 1) + ' を拡大表示">' +
-          '<img src="' + WORK_IMG + f + '" width="' + s[0] + '" height="' + s[1] + '" alt="" loading="lazy" decoding="async"><span>' + (mobile ? 'スマホ ' : 'PC ') + String(i + 1).padStart(2, '0') + '</span></button>';
+          '<img src="' + WORK_IMG + f + '" width="' + s[0] + '" height="' + s[1] + '" alt="" loading="lazy" decoding="async"><span>' + (mobile ? 'スマホ ' : (w.category === 'game' ? '' : 'PC ')) + String(i + 1).padStart(2, '0') + '</span></button>';
       }).join('') + '</div></section>' : '';
     var demoUrl = w.demo ? esc(D.SITE.demoBase + w.demo) : '';
     // 見出しのすぐ下（いちばん目につく位置）と、スクロールしても見える上部バーの2か所に置く

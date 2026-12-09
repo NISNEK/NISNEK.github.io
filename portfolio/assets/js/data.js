@@ -47,8 +47,8 @@
         'リリース後のフィードバックに基づく改善・不具合修正',
         '公式 Web サイト・TikTok・X の運用、動画コンテンツの企画制作'
       ],
-      img: [],
-      art: 'makurix'
+      img: ['makurix-01.webp', 'makurix-02.webp'],
+      coverAlt: 'MAKURIX の App Store 用プロモーション画像。競輪選手がバンクを駆け抜けるイラストに「残り半周。」「前には、8人。」「外から、捲れ。」のコピー'
     },
     {
       id: 'lumina',
@@ -308,4 +308,4 @@
 })();
 
 /* 画像サイズ（レイアウトのずれ防止用・tools で自動生成） */
-window.FS_IMG_SIZE = {"tasklane-01.webp":[1440,1600],"tasklane-02.webp":[1440,900],"tasklane-03.webp":[1440,1425],"tasklane-04.webp":[1440,1600],"tasklane-05.webp":[375,825],"lueur-01.webp":[1440,900],"lueur-02.webp":[1440,900],"lueur-03.webp":[1440,900],"lueur-04.webp":[1440,900],"lueur-05.webp":[1440,900],"lueur-06.webp":[600,1299],"royal-01.webp":[1440,900],"royal-02.webp":[1440,900],"royal-03.webp":[1440,900],"royal-04.webp":[1440,900],"royal-05.webp":[600,1298],"kasane-01.webp":[1440,900],"kasane-02.webp":[600,1298],"harunoki-01.webp":[1440,900],"harunoki-02.webp":[1440,900],"harunoki-03.webp":[600,1298],"tekoba-01.webp":[1440,900],"tekoba-02.webp":[1440,900],"tekoba-03.webp":[1440,900],"tekoba-04.webp":[600,1298],"park-01.webp":[1440,900],"park-02.webp":[1440,900],"park-03.webp":[1440,900],"park-04.webp":[600,1298],"lumina-01.webp":[1440,900],"lumina-02.webp":[1440,900],"lumina-03.webp":[1440,900],"lumina-04.webp":[1440,900],"lumina-05.webp":[1440,900],"lumina-06.webp":[1440,900],"lumina-07.webp":[600,1298]};
+window.FS_IMG_SIZE = {"tasklane-01.webp":[1440,1600],"tasklane-02.webp":[1440,900],"tasklane-03.webp":[1440,1425],"tasklane-04.webp":[1440,1600],"tasklane-05.webp":[375,825],"lueur-01.webp":[1440,900],"lueur-02.webp":[1440,900],"lueur-03.webp":[1440,900],"lueur-04.webp":[1440,900],"lueur-05.webp":[1440,900],"lueur-06.webp":[600,1299],"royal-01.webp":[1440,900],"royal-02.webp":[1440,900],"royal-03.webp":[1440,900],"royal-04.webp":[1440,900],"royal-05.webp":[600,1298],"kasane-01.webp":[1440,900],"kasane-02.webp":[600,1298],"harunoki-01.webp":[1440,900],"harunoki-02.webp":[1440,900],"harunoki-03.webp":[600,1298],"tekoba-01.webp":[1440,900],"tekoba-02.webp":[1440,900],"tekoba-03.webp":[1440,900],"tekoba-04.webp":[600,1298],"park-01.webp":[1440,900],"park-02.webp":[1440,900],"park-03.webp":[1440,900],"park-04.webp":[600,1298],"lumina-01.webp":[1440,900],"lumina-02.webp":[1440,900],"lumina-03.webp":[1440,900],"lumina-04.webp":[1440,900],"lumina-05.webp":[1440,900],"lumina-06.webp":[1440,900],"lumina-07.webp":[600,1298],"makurix-01.webp":[844,554],"makurix-02.webp":[473,423]};
