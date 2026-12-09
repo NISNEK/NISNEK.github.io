@@ -359,7 +359,7 @@
     dlg.scrollTop = 0;
     var closeBtn = dlg.querySelector('[data-close]'); if (closeBtn) closeBtn.focus();
     if (!fromHash && location.hash !== '#works/' + id) history.pushState(null, '', '#works/' + id);
-    document.title = current.title + ' | 川越 謙臣 — FIELD SPEC';
+    document.title = current.title + '｜川越 謙臣 ポートフォリオ';
   }
 
   var baseTitle = document.title;
