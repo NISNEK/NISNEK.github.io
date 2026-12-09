@@ -17,7 +17,9 @@ const normalize = s => String(s).normalize("NFKC").toLowerCase()
 
 const store = {
   get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
-  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 保存不可の環境では無視 */ } }
+  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 保存不可の環境では無視 */ } },
+  /* 保存できたかどうかを返す（写真など容量の大きいデータ用） */
+  trySet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
 };
 
 /* ---------- アイコン ---------- */
@@ -46,6 +48,7 @@ const ICON = {
   tool: '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5L16 12l-4-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  plus: '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   chat: '<path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
 };
 const icon = (name, attrs = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" ${attrs}>${ICON[name] || ""}</svg>`;
@@ -103,55 +106,116 @@ function partsOf(w, d) {
   });
 }
 
-/* 木取り計算（ギロチンカット／段詰め方式）
+/* ---------- 木取りの設定（切りしろ・端の切り落とし）：全ページで共有 ---------- */
+const CUT_OPTS_KEY = "tekoba:cutopts";
+const CUT_LIMITS = { kerf: [0, 6], trim: [0, 50] };
+function cutOpts() {
+  const o = store.get(CUT_OPTS_KEY, null) || {};
+  const num = (v, [lo, hi], def) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def; };
+  return { kerf: num(o.kerf, CUT_LIMITS.kerf, KERF), trim: num(o.trim, CUT_LIMITS.trim, 0) };
+}
+function saveCutOpts(o) { store.set(CUT_OPTS_KEY, o); _costCache.clear(); }
+
+/* 配置パターン（木取りの並べ方） */
+const CUT_STRATEGIES = {
+  long: { name: "長い部品から順に", desc: "長い部品を先に並べる、手作業でも追いやすい基本の並べ方" },
+  wide: { name: "幅の広い部品から順に", desc: "幅の広い部品を先に並べ、細い部品をすき間に詰める" },
+  best: { name: "すき間が最も小さくなる位置へ", desc: "部品ごとに、置いたあとの余りが最も小さくなる場所を探す" }
+};
+
+/* 木取り計算の本体（ギロチンカット／帯詰め方式）
    - 木目方向をそろえるため部品は回転しない
-   - 部品を長い順に並べ、木材の長さ方向に「帯」を切り出し、帯の中で幅方向に詰める
-   - 部品と部品の間には切りしろ（KERF）を確保する */
-function planCut(w, d) {
-  const parts = partsOf(w, d);
-  if (!parts.length) return null;
-  const errors = [], sheets = [];
-  const pieces = [];
-  parts.forEach((p, pi) => {
-    const st = STOCKS[p.stock];
-    if (p.len > st.len || p.wid > st.wid) { errors.push(`「${p.name}」（${p.len}×${p.wid}mm）が${st.name}（${st.len}×${st.wid}mm）より大きいため切り出せません`); return; }
-    if (p.len <= 0 || p.wid <= 0) { errors.push(`「${p.name}」の寸法が0以下になっています`); return; }
-    for (let i = 0; i < p.qty; i++) pieces.push({ name: p.name, len: p.len, wid: p.wid, t: p.t, stock: p.stock, pi });
-  });
-  pieces.sort((a, b) => a.stock.localeCompare(b.stock) || b.len - a.len || b.wid - a.wid);
-  pieces.forEach(pc => {
-    const st = STOCKS[pc.stock];
-    let placed = false;
-    // 1) 既存の帯に詰める
+   - 木材の長さ方向に「帯」を切り出し、帯の中で幅方向に部品を詰める
+   - 部品と部品の間に切りしろ（kerf）、木材の両端に切り落とし（trim）を確保する
+   pieces: [{ name, len, wid, t, stock, pi }] / stockOf(id) → { len, wid, t, price, name } */
+function packPieces(pieces, stockOf, { kerf = KERF, trim = 0, strategy = "long" } = {}) {
+  const list = pieces.map(p => ({ ...p }));
+  const sorters = {
+    long: (a, b) => a.stock.localeCompare(b.stock) || b.len - a.len || b.wid - a.wid,
+    wide: (a, b) => a.stock.localeCompare(b.stock) || b.wid - a.wid || b.len - a.len,
+    best: (a, b) => a.stock.localeCompare(b.stock) || b.len * b.wid - a.len * a.wid
+  };
+  list.sort(sorters[strategy] || sorters.long);
+  const sheets = [];
+  const usable = st => st.len - trim * 2;
+  list.forEach(pc => {
+    const st = stockOf(pc.stock);
+    // 切り落としを入れると長さが足りない部品は、木材1本をそのまま使う（端は切り落とさない）
+    if (pc.len > usable(st)) {
+      pc.x = 0; pc.y = 0; pc.noTrim = true;
+      sheets.push({ stockId: pc.stock, stock: st, usedL: st.len, full: true, strips: [{ y: 0, len: pc.len, usedW: pc.wid, pieces: [pc] }] });
+      return;
+    }
+    let target = null, score = Infinity;
     for (const sh of sheets) {
       if (sh.stockId !== pc.stock) continue;
       for (const strip of sh.strips) {
-        const need = strip.usedW + (strip.pieces.length ? KERF : 0) + pc.wid;
+        const need = strip.usedW + kerf + pc.wid;
         if (pc.len <= strip.len && need <= st.wid) {
-          pc.x = strip.y; pc.y = strip.usedW + (strip.pieces.length ? KERF : 0);
-          strip.usedW = need; strip.pieces.push(pc); placed = true; break;
+          const s = strategy === "best" ? (st.wid - need) + (strip.len - pc.len) * .01 : 0;
+          if (s < score) { score = s; target = { type: "strip", sh, strip }; }
+          if (strategy !== "best") break;
         }
       }
-      if (placed) break;
-      // 2) 同じ木材に新しい帯を作る
-      const needL = sh.usedL + (sh.strips.length ? KERF : 0) + pc.len;
-      if (needL <= st.len) {
-        const y = sh.usedL + (sh.strips.length ? KERF : 0);
-        pc.x = y; pc.y = 0;
-        sh.strips.push({ y, len: pc.len, usedW: pc.wid, pieces: [pc] }); sh.usedL = needL; placed = true; break;
+      if (target && strategy !== "best") break;
+      const needL = sh.usedL + kerf + pc.len;
+      if (needL <= usable(st)) {
+        const s = strategy === "best" ? 1e6 + (usable(st) - needL) : 0;
+        if (!target && strategy !== "best") { target = { type: "newstrip", sh }; break; }
+        if (s < score) { score = s; target = { type: "newstrip", sh }; }
       }
     }
-    // 3) 新しい木材を使う
-    if (!placed) {
-      pc.x = 0; pc.y = 0;
-      sheets.push({ stockId: pc.stock, stock: st, usedL: pc.len, strips: [{ y: 0, len: pc.len, usedW: pc.wid, pieces: [pc] }] });
+    if (target && target.type === "strip") {
+      const { strip } = target;
+      pc.x = strip.y; pc.y = strip.usedW + kerf; strip.usedW += kerf + pc.wid; strip.pieces.push(pc);
+    } else if (target) {
+      const sh = target.sh, y = sh.usedL + kerf;
+      pc.x = y; pc.y = 0; sh.strips.push({ y, len: pc.len, usedW: pc.wid, pieces: [pc] }); sh.usedL = y + pc.len;
+    } else {
+      pc.x = trim; pc.y = 0;
+      sheets.push({ stockId: pc.stock, stock: st, usedL: trim + pc.len, strips: [{ y: trim, len: pc.len, usedW: pc.wid, pieces: [pc] }] });
     }
+  });
+  // 端材：木材の残りの長さと、帯の中の幅方向の余り
+  const offcuts = [];
+  sheets.forEach((sh, si) => {
+    const st = sh.stock, restL = st.len - trim - sh.usedL - kerf;
+    if (restL >= 50) offcuts.push({ sheet: si, len: Math.floor(restL), wid: st.wid, t: st.t, stockId: sh.stockId });
+    sh.strips.forEach(strip => {
+      const restW = st.wid - strip.usedW - kerf;
+      if (restW >= 20 && strip.len >= 100) offcuts.push({ sheet: si, len: strip.len, wid: Math.floor(restW), t: st.t, stockId: sh.stockId });
+    });
   });
   const byStock = {};
   sheets.forEach(sh => byStock[sh.stockId] = (byStock[sh.stockId] || 0) + 1);
-  const usedArea = pieces.reduce((s, p) => s + p.len * p.wid, 0);
+  const usedArea = list.reduce((s, p) => s + p.len * p.wid, 0);
   const totalArea = sheets.reduce((s, sh) => s + sh.stock.len * sh.stock.wid, 0);
-  return { parts, pieces, sheets, byStock, errors, yieldRate: totalArea ? usedArea / totalArea : 0 };
+  const cost = sheets.reduce((s, sh) => s + (sh.stock.price || 0), 0);
+  return { pieces: list, sheets, byStock, offcuts, cost, strategy, kerf, trim, yieldRate: totalArea ? usedArea / totalArea : 0 };
+}
+/* 3つの配置パターンを計算し、費用 → 本数 → 使用率の順で最も良いものを選ぶ */
+function packBest(pieces, stockOf, opts = {}) {
+  const all = Object.keys(CUT_STRATEGIES).map(k => packPieces(pieces, stockOf, { ...opts, strategy: k }));
+  const rank = (a, b) => a.cost - b.cost || a.sheets.length - b.sheets.length || b.yieldRate - a.yieldRate;
+  const best = [...all].sort(rank)[0];
+  return { best, all };
+}
+/* 作品の木取り計算。strategy を省略すると最も良いパターンを使う */
+function planCut(w, d, strategy) {
+  const parts = partsOf(w, d);
+  if (!parts.length) return null;
+  const { kerf, trim } = cutOpts();
+  const errors = [], warnings = [], pieces = [];
+  parts.forEach((p, pi) => {
+    const st = STOCKS[p.stock];
+    if (p.len <= 0 || p.wid <= 0) { errors.push(`「${p.name}」の寸法が0以下になっています`); return; }
+    if (p.len > st.len || p.wid > st.wid) { errors.push(`「${p.name}」（${p.len}×${p.wid}mm）が${st.name}（${st.len}×${st.wid}mm）より大きいため切り出せません`); return; }
+    if (p.len > st.len - trim * 2) warnings.push(`「${p.name}」（長さ${p.len}mm）は両端の切り落とし（${trim}mm）を入れると木材の長さが足りないため、${st.name}を1本そのまま使う配置にしています`);
+    for (let i = 0; i < p.qty; i++) pieces.push({ name: p.name, len: p.len, wid: p.wid, t: p.t, stock: p.stock, pi });
+  });
+  const { best, all } = packBest(pieces, id => STOCKS[id], { kerf, trim });
+  const chosen = strategy ? all.find(x => x.strategy === strategy) || best : best;
+  return { ...chosen, parts, errors, warnings: [...new Set(warnings)], alternatives: all, bestStrategy: best.strategy };
 }
 
 /* 材料一覧（木材は木取り結果から本数を算出） */
@@ -223,7 +287,11 @@ const Shopping = {
   data() { const d = store.get(this.KEY, null) || {}; return { works: (d.works || []).filter(id => getWork(id)), checked: d.checked || {} }; },
   save(d) { store.set(this.KEY, d); updateShopBadge(); document.dispatchEvent(new CustomEvent("shopping:change")); },
   has(id) { return this.data().works.includes(id); },
-  add(id) { const d = this.data(); if (!d.works.includes(id)) d.works.push(id); this.save(d); },
+  add(id) {
+    const d = this.data(); if (!d.works.includes(id)) d.works.push(id); this.save(d);
+    if (!Projects.has(id)) Projects.create(id);
+    Projects.log(id, "材料を買い物リストに追加");
+  },
   remove(id) { const d = this.data(); d.works = d.works.filter(x => x !== id); delete d.checked[id]; this.save(d); },
   isChecked(id, key) { return (this.data().checked[id] || []).includes(key); },
   setChecked(id, key, on) {
@@ -288,6 +356,87 @@ document.addEventListener("click", e => {
   });
   toast(on ? `お気に入りに追加しました <a href="favorites.html">一覧を見る</a>` : "お気に入りから外しました");
 });
+
+/* ---------- マイDIY（プロジェクト）：作品ごとの予算・完成記録・履歴 ----------
+   進み具合そのものは、既存のデータ（寸法・買い物リスト・工程チェック）を共有して判定します */
+const Projects = {
+  KEY: "tekoba:projects",
+  all() { const v = store.get(this.KEY, {}) || {}; Object.keys(v).forEach(id => { if (!getWork(id)) delete v[id]; }); return v; },
+  get(id) { return this.all()[id] || null; },
+  has(id) { return !!this.get(id); },
+  save(all) { const ok = store.trySet(this.KEY, all); updateProjBadge(); document.dispatchEvent(new CustomEvent("projects:change")); return ok; },
+  create(id) {
+    const all = this.all(); if (all[id]) return all[id];
+    const now = new Date().toISOString();
+    all[id] = { startedAt: now, updatedAt: now, budget: null, extras: [], photos: [], memo: "", completedAt: null, log: [{ t: now, text: "プロジェクトを開始" }] };
+    this.save(all); return all[id];
+  },
+  update(id, fn, logText) {
+    const all = this.all(); if (!all[id]) return false;
+    fn(all[id]); all[id].updatedAt = new Date().toISOString();
+    if (logText) { all[id].log.unshift({ t: all[id].updatedAt, text: logText }); all[id].log = all[id].log.slice(0, 40); }
+    return this.save(all);
+  },
+  log(id, text) { if (this.has(id)) this.update(id, () => {}, text); },
+  remove(id) { const all = this.all(); delete all[id]; this.save(all); }
+};
+const stepsDone = w => (store.get(`tekoba:steps:${w.id}`, []) || []).filter(i => i < w.steps.length);
+/* 状況の判定：完成 → 制作中 → 材料がそろった → 買い物中 → 計画中 */
+const STAGES = [
+  { id: "plan", label: "計画中" }, { id: "buy", label: "買い物中" }, { id: "ready", label: "材料がそろった" },
+  { id: "make", label: "制作中" }, { id: "done", label: "完成" }
+];
+function projectState(w) {
+  const p = Projects.get(w.id), d = getDims(w), mats = materialsOf(w, d);
+  const sh = Shopping.data(), inList = sh.works.includes(w.id), checked = new Set(sh.checked[w.id] || []);
+  const bought = mats.filter(m => checked.has(m.key));
+  const done = stepsDone(w);
+  const matCost = sumCost(mats), paid = sumCost(bought);
+  const extras = p ? p.extras.reduce((s, x) => s + (Number(x.amount) || 0), 0) : 0;
+  let stage = "plan";
+  if (p && p.completedAt) stage = "done";
+  else if (done.length) stage = "make";
+  else if (mats.length && bought.length === mats.length) stage = "ready";
+  else if (bought.length || inList) stage = "buy";
+  return { p, d, mats, bought, done, matCost, paid, extras, total: matCost + extras, spent: paid + extras, stage,
+    buyPct: mats.length ? Math.round(bought.length / mats.length * 100) : 100, makePct: Math.round(done.length / w.steps.length * 100), inList };
+}
+function updateProjBadge() {
+  const n = Object.keys(Projects.all()).length;
+  $$(".proj-count").forEach(b => { b.textContent = n; b.hidden = n === 0; });
+}
+/* 写真を縮小して JPEG の文字列にする（保存容量を抑える） */
+function shrinkImage(file, max = 1000, quality = .8) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) { reject(new Error("画像ファイルを選んでください")); return; }
+    if (file.size > 20 * 1024 * 1024) { reject(new Error("20MB以下の画像を選んでください")); return; }
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("画像を読み込めませんでした")); };
+    img.src = url;
+  });
+}
+const fmtDate = iso => { const d = new Date(iso); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+const fmtDateTime = iso => { const d = new Date(iso); return `${fmtDate(iso)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+
+/* ---------- 安全上の注意：使う工具・材料・工程から自動で表示 ---------- */
+function safetyNotes(w) {
+  const n = [...(w.cautions || [])], has = t => w.tools.includes(t);
+  if (has("circularsaw") || has("jigsaw")) n.push("丸ノコ・ジグソーを使うときは、保護メガネを着け、材料をクランプでしっかり固定してください。刃が止まるまで手を近づけないでください。");
+  if (has("driver") || has("drill")) n.push("ビスを打つ位置は板の端から20mm以上離し、硬い木材には下穴を開けると割れを防げます。");
+  if (has("sander") || w.steps.some(s => s.photo === "sand")) n.push("研磨で出る木の粉を吸い込まないよう、マスクを着けて換気をしながら作業してください。");
+  if (w.steps.some(s => s.photo === "paint")) n.push("塗装は窓を2か所開けるなど換気をしながら行い、乾燥時間を守ってから使ってください。");
+  if (w.tags.some(t => /キッズ|子ども|踏み台/.test(t)) || w.category === "kids") n.push("お子さまが使う家具は、角や縁を丸め、ささくれやビスの頭が出ていないか確認してください。");
+  if (w.category === "garden") n.push("屋外で使う作品は、ステンレスビスと屋外用塗料を使い、年に1回を目安に塗り直してください。");
+  if (w.tags.includes("照明")) n.push("電気配線の工事は資格が必要です。配線が不要な引掛シーリング用の器具を使ってください。");
+  if (w.steps.some(s => s.photo === "wallmount" || s.photo === "install") && !w.tags.includes("照明")) n.push("壁や天井に取り付ける場合は、下地の位置と耐荷重を確認してから固定してください。");
+  return [...new Set(n)];
+}
 
 /* ---------- 作品カード ---------- */
 function levelDots(lv) { return `<span class="level" aria-label="難易度 ${LEVELS[lv]}">${[1, 2, 3].map(i => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span>`; }
@@ -355,13 +504,13 @@ function initChrome() {
     matchMedia("(min-width: 1101px)").addEventListener("change", close);
   }
   const tt = $(".to-top"); tt && tt.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-  updateFavBadge(); updateShopBadge(); updateCompareTray();
+  updateFavBadge(); updateShopBadge(); updateProjBadge(); updateCompareTray();
   observeReveal();
   const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 }
 document.addEventListener("DOMContentLoaded", initChrome);
 /* 他タブでお気に入りが変わったときもバッジを同期 */
-addEventListener("storage", e => { if (e.key === Favorites.KEY) updateFavBadge(); if (e.key === Shopping.KEY) updateShopBadge(); if (e.key === Compare.KEY) updateCompareTray(); });
+addEventListener("storage", e => { if (e.key === Favorites.KEY) updateFavBadge(); if (e.key === Shopping.KEY) updateShopBadge(); if (e.key === Compare.KEY) updateCompareTray(); if (e.key === Projects.KEY) updateProjBadge(); });
 
 /* ---------- FAQアコーディオン（トップ・FAQページ共通） ---------- */
 function faqItem(f, i, q = "") {

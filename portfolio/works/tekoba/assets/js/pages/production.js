@@ -6,7 +6,10 @@
   /* 作品が指定されていないときは作品選択を表示 */
   if (!w) {
     $("#make-lead").textContent = "作る作品を選んでください。工程の写真・説明・作業時間を見ながら、タイマーで時間を管理できます。";
-    root.innerHTML = `<div class="work-grid">${WORKS.map(x => `<article class="work-card reveal"><div class="work-card__thumb">${imgTag(x)}<span class="work-card__cat">${x.steps.length}工程</span></div>
+    // マイDIYで進行中の作品を先頭に
+    const prog = x => { const p = Projects.get(x.id); return p && !p.completedAt ? 1 : 0; };
+    const list = [...WORKS].sort((a, b) => prog(b) - prog(a));
+    root.innerHTML = `<div class="work-grid">${list.map(x => `<article class="work-card reveal"><div class="work-card__thumb">${imgTag(x)}<span class="work-card__cat">${prog(x) ? `制作中・${stepsDone(x).length}/${x.steps.length}工程` : `${x.steps.length}工程`}</span></div>
       <div class="work-card__body"><h3 class="work-card__title"><a href="make.html?id=${x.id}">${esc(x.title)}</a></h3>
       <div class="work-card__meta"><span class="meta-item">${icon("clock")}作業 <strong>${fmtTime(x.time)}</strong></span>${x.dryTime ? `<span class="meta-item">乾燥など <strong>${fmtTime(x.dryTime)}</strong></span>` : ""}</div></div></article>`).join("")}</div>`;
     observeReveal(root); return;
@@ -64,6 +67,12 @@
     </aside>
   </div>`;
 
+  /* マイDIYと連携：工程を進めたら自動で追加し、履歴に残す */
+  function logStep(i, on) {
+    if (!Projects.has(w.id)) Projects.create(w.id);
+    Projects.log(w.id, `STEP ${i + 1}「${w.steps[i].title}」を${on ? "完了" : "未完了に戻す"}（制作モード）`);
+  }
+
   /* ---------- 工程の表示 ---------- */
   function drawStep() {
     const s = w.steps[cur], isDone = done.includes(cur), last = cur === w.steps.length - 1;
@@ -90,7 +99,7 @@
     const pct = Math.round(done.length / w.steps.length * 100);
     $("#prog-badge").textContent = `${done.length} / ${w.steps.length} 完了`;
     $("#prog-bar").style.width = pct + "%";
-    $("#finish").innerHTML = done.length === w.steps.length ? `<div class="panel" style="margin-top:24px;text-align:center"><div class="complete"><div class="check-circle">${icon("check")}</div><h2>完成おめでとうございます！</h2><p>すべての工程が完了しました。作品のある暮らしを楽しんでください。</p><div class="btn-row" style="justify-content:center;margin-top:18px"><a class="btn btn--primary" href="toolmatch.html">次に作れる作品を探す</a><button type="button" class="btn btn--light" id="again">もう一度最初から</button></div></div></div>` : "";
+    $("#finish").innerHTML = done.length === w.steps.length ? `<div class="panel" style="margin-top:24px;text-align:center"><div class="complete"><div class="check-circle">${icon("check")}</div><h2>完成おめでとうございます！</h2><p>すべての工程が完了しました。マイDIYに写真とメモを残すと、完成ギャラリーにいつでも見返せる記録ができます。</p><div class="btn-row" style="justify-content:center;margin-top:18px"><a class="btn btn--primary" href="mydiy.html?id=${w.id}#record">${icon("check")}完成写真を記録する</a><a class="btn btn--light" href="toolmatch.html">次に作れる作品を探す</a><button type="button" class="btn btn--light" id="again">もう一度最初から</button></div></div></div>` : "";
     store.set(STEP_KEY, done); store.set(CUR_KEY, cur);
     if (!T || T.status === "idle" || T.status === "done") setTimer(cur, T && T.step === cur ? T.mode : "work");
     drawTimer();
@@ -100,9 +109,9 @@
   root.addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.id === "prev") go(cur - 1);
-    if (t.id === "toggle-done") { done = done.includes(cur) ? done.filter(x => x !== cur) : [...done, cur]; drawStep(); }
+    if (t.id === "toggle-done") { const on = !done.includes(cur); done = on ? [...done, cur] : done.filter(x => x !== cur); logStep(cur, on); drawStep(); }
     if (t.id === "next") {
-      if (!done.includes(cur)) done = [...done, cur];
+      if (!done.includes(cur)) { done = [...done, cur]; logStep(cur, true); }
       if (cur < w.steps.length - 1) go(cur + 1); else { drawStep(); $("#finish").scrollIntoView({ behavior: "smooth", block: "center" }); }
     }
     if (t.dataset.go !== undefined) go(+t.dataset.go);

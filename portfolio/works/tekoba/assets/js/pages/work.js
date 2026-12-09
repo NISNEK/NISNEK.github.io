@@ -39,7 +39,8 @@
       <p class="hint" style="margin:-12px 0 14px">完成サイズ：${fmtSize(size)}${custom ? "（カスタム寸法）" : ""}</p>
       <ul class="tag-list">${w.tags.map(t => `<li><a class="tag" href="works.html?q=${encodeURIComponent(t)}">#${esc(t)}</a></li>`).join("")}</ul>
       <div class="detail-actions">
-        <a class="btn btn--primary" href="make.html?id=${w.id}">${icon("clock")}制作モードで作る</a>
+        <span id="proj-btn"></span>
+        <a class="btn btn--light" href="make.html?id=${w.id}">${icon("clock")}制作モードで作る</a>
         <button type="button" class="btn btn--light btn-fav" data-fav="${w.id}" aria-pressed="${fav}" aria-label="${fav ? "お気に入りから外す" : "お気に入りに追加"}">${icon("heart")}<span class="fav-label">${fav ? "お気に入り済み" : "お気に入りに追加"}</span></button>
         <button type="button" class="btn btn--light" data-compare="${w.id}" aria-pressed="${Compare.has(w.id)}">${icon("filter")}<span class="cmp-label">${Compare.has(w.id) ? "比較中" : "比較に追加"}</span></button>
       </div>
@@ -48,9 +49,22 @@
 
   <div class="detail-body">
     <div class="detail-main">
+      <section class="reveal" aria-labelledby="flow-title">
+        <h2 id="flow-title">この作品をつくる流れ</h2>
+        <ol class="mini-flow" id="mini-flow"></ol>
+      </section>
+
       <section class="reveal" aria-labelledby="pt-title">
         <h2 id="pt-title">失敗しないためのポイント</h2>
         <ul class="point-list">${w.points.map(p => `<li>${icon("bulb")}<span>${esc(p)}</span></li>`).join("")}</ul>
+      </section>
+
+      <section id="drawing" class="reveal" aria-labelledby="dr-title" style="scroll-margin-top:90px">
+        <h2 id="dr-title">寸法と設計図</h2>
+        <p class="hint" style="margin:-8px 0 12px">${w.dims ? `${custom ? "カスタム寸法" : "標準の寸法"}で描いています。寸法は木取り図メーカーで変更できます。` : "完成時のおおよその外形寸法です。"}</p>
+        <figure class="drawing">${drawingSVG(size)}<figcaption>外形寸法図（単位：mm）　完成サイズ ${fmtSize(size)}</figcaption></figure>
+        ${w.parts ? `<h3 class="sub-h">部材の寸法</h3><div class="table-wrap"><table class="parts-table"><thead><tr><th scope="col">部材</th><th scope="col" class="num">長さ × 幅 × 厚み（mm）</th><th scope="col" class="num">数量</th><th scope="col">使う木材</th></tr></thead>
+          <tbody>${partsOf(w, d).map(p => `<tr><td><strong>${esc(p.name)}</strong></td><td class="num">${p.len} × ${p.wid} × ${p.t}</td><td class="num">${p.qty}</td><td>${esc(STOCKS[p.stock].name)}</td></tr>`).join("")}</tbody></table></div>` : ""}
       </section>
 
       <section id="materials" class="reveal" aria-labelledby="mat-title" style="scroll-margin-top:90px">
@@ -69,6 +83,11 @@
           </div>
         </div>
         ${w.parts ? "" : `<p class="hint">この作品は木材を切り出す工程がないため、木取り図はありません。</p>`}
+      </section>
+
+      <section class="reveal" aria-labelledby="ct-title">
+        <h2 id="ct-title">作業の注意点</h2>
+        <ul class="caution-list">${safetyNotes(w).map(n => `<li>${icon("alert")}<span>${esc(n)}</span></li>`).join("")}</ul>
       </section>
 
       <section id="steps" class="reveal" aria-labelledby="step-title" style="scroll-margin-top:90px">
@@ -110,6 +129,49 @@
     </aside>
   </div>`;
 
+  /* ----- 外形寸法図（正面・側面・上面） ----- */
+  function drawingSVG(sz) {
+    const W = 760, H = 420, gap = 70, m = 46;
+    const s = Math.min((W - m * 2 - gap) / (sz.w + sz.d), (H - m * 2 - gap) / (sz.h + sz.d));
+    const fw = sz.w * s, fh = sz.h * s, dd = sz.d * s;
+    const ox = m + (W - m * 2 - gap - fw - dd) / 2, oyTop = m, oyFront = m + dd + gap;
+    const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#F3E6D6" stroke="#8A5A3B" stroke-width="1.6" rx="2"/>`;
+    const dimH = (x1, x2, y, label) => `<g class="dwg-dim"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y - 5}" x2="${x1}" y2="${y + 5}"/><line x1="${x2}" y1="${y - 5}" x2="${x2}" y2="${y + 5}"/><text x="${(x1 + x2) / 2}" y="${y - 7}" text-anchor="middle">${label}</text></g>`;
+    const dimV = (x, y1, y2, label) => `<g class="dwg-dim"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x - 5}" y1="${y1}" x2="${x + 5}" y2="${y1}"/><line x1="${x - 5}" y1="${y2}" x2="${x + 5}" y2="${y2}"/><text x="${x - 8}" y="${(y1 + y2) / 2}" text-anchor="middle" transform="rotate(-90 ${x - 8} ${(y1 + y2) / 2})">${label}</text></g>`;
+    const name = (x, y, t) => `<text x="${x}" y="${y}" class="dwg-name">${t}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="外形寸法図：幅${sz.w}mm、奥行${sz.d}mm、高さ${sz.h}mm" font-family="'Hiragino Sans','Yu Gothic','Meiryo',sans-serif">
+      <style>.dwg-dim line{stroke:#8C8177;stroke-width:1}.dwg-dim text{font-size:15px;fill:#5C524A;font-weight:700}.dwg-name{font-size:13px;fill:#8C8177}</style>
+      ${box(ox, oyTop, fw, dd)}${name(ox, oyTop - 8, "上面図")}${dimV(ox - 14, oyTop, oyTop + dd, sz.d)}
+      ${box(ox, oyFront, fw, fh)}${name(ox, oyFront + fh + 18, "正面図")}${dimH(ox, ox + fw, oyFront - 12, sz.w)}${dimV(ox - 14, oyFront, oyFront + fh, sz.h)}
+      ${box(ox + fw + gap, oyFront, dd, fh)}${name(ox + fw + gap, oyFront + fh + 18, "側面図")}${dimH(ox + fw + gap, ox + fw + gap + dd, oyFront - 12, sz.d)}
+      <line x1="${ox}" y1="${oyTop + dd}" x2="${ox}" y2="${oyFront}" stroke="#D8CBB9" stroke-dasharray="4 4"/><line x1="${ox + fw}" y1="${oyTop + dd}" x2="${ox + fw}" y2="${oyFront}" stroke="#D8CBB9" stroke-dasharray="4 4"/>
+    </svg>`;
+  }
+
+  /* ----- つくる流れ（マイDIYと同じデータで判定） ----- */
+  function drawFlow() {
+    const st = projectState(w), on = !!st.p;
+    $("#proj-btn").innerHTML = on ? `<a class="btn btn--primary" href="mydiy.html?id=${w.id}">${icon("box")}マイDIYで管理する</a>`
+      : `<button type="button" class="btn btn--primary" id="start-proj">${icon("check")}この作品をつくる</button>`;
+    const items = [
+      { t: "寸法を決める", ok: !w.parts || isCustomDims(w) || on, href: w.parts ? `cutplan.html?id=${w.id}` : "#drawing", sub: w.parts ? (isCustomDims(w) ? "カスタム寸法" : "標準の寸法") : "寸法の変更なし" },
+      { t: "材料を確認", ok: on, href: "#materials", sub: `${st.mats.length}品目・${yen(st.matCost)}` },
+      { t: "材料を買う", ok: st.mats.length && st.bought.length === st.mats.length, href: st.inList ? `shopping.html#w-${w.id}` : "#materials", sub: st.inList || st.bought.length ? `${st.bought.length}/${st.mats.length} 購入済み` : "買い物リスト未追加" },
+      { t: "工程を進める", ok: st.done.length === w.steps.length, href: `make.html?id=${w.id}`, sub: `${st.done.length}/${w.steps.length} 工程` },
+      { t: "完成を記録", ok: st.stage === "done", href: on ? `mydiy.html?id=${w.id}#record` : "#", sub: st.stage === "done" ? "完成済み" : "写真とメモ", start: !on }
+    ];
+    $("#mini-flow").innerHTML = items.map((x, i) => `<li class="${x.ok ? "is-done" : ""}"><a href="${x.href}" ${x.start ? 'data-need-proj' : ""}><span class="n">${x.ok ? icon("check") : i + 1}</span><strong>${x.t}</strong><small>${esc(x.sub)}</small></a></li>`).join("");
+  }
+  root.addEventListener("click", e => {
+    if (e.target.closest("#start-proj") || e.target.closest("[data-need-proj]")) {
+      e.preventDefault();
+      Projects.create(w.id);
+      toast(`マイDIYに追加しました <a href="mydiy.html?id=${w.id}">管理ページを見る</a>`);
+    }
+  });
+  ["projects:change", "shopping:change"].forEach(ev => document.addEventListener(ev, drawFlow));
+  drawFlow();
+
   /* ----- 作業手順の進捗（制作モードと共有） ----- */
   function drawSteps() {
     $$(".step").forEach(li => {
@@ -126,9 +188,11 @@
     const i = +e.target.dataset.step; if (Number.isNaN(i)) return;
     done = e.target.checked ? [...new Set([...done, i])] : done.filter(x => x !== i);
     drawSteps();
-    if (done.length === w.steps.length) toast("完成おめでとうございます！");
+    if (!Projects.has(w.id)) Projects.create(w.id);
+    Projects.log(w.id, `STEP ${i + 1}「${w.steps[i].title}」を${e.target.checked ? "完了" : "未完了に戻す"}`);
+    if (done.length === w.steps.length) toast(`すべての工程が完了しました！ <a href="mydiy.html?id=${w.id}#record">完成を記録する</a>`);
   });
-  $("#step-reset").addEventListener("click", () => { done = []; drawSteps(); });
+  $("#step-reset").addEventListener("click", () => { done = []; drawSteps(); drawFlow(); });
   drawSteps();
 
   /* ----- リンクコピー ----- */

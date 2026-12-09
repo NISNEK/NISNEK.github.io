@@ -36,8 +36,10 @@ const STOCKS = {
   sx14_6:   { name: "1×4材 6フィート",        t: 19, wid: 89,  len: 1820, price: 398,  unit: "本" },
   sx14_6ac: { name: "防腐1×4材 6フィート",    t: 19, wid: 89,  len: 1820, price: 598,  unit: "本" },
   sx16_6:   { name: "1×6材 6フィート",        t: 19, wid: 140, len: 1820, price: 798,  unit: "本" },
+  sx110_6:  { name: "1×10材 6フィート",       t: 19, wid: 235, len: 1820, price: 1580, unit: "本" },
   pine250:  { name: "パイン集成材",           t: 18, wid: 250, len: 900,  price: 1180, unit: "枚" },
   pine300:  { name: "パイン集成材",           t: 18, wid: 300, len: 900,  price: 1280, unit: "枚" },
+  pine450l: { name: "パイン集成材（天板用）",   t: 18, wid: 450, len: 1820, price: 4980, unit: "枚" },
   kiri12:   { name: "桐集成材",               t: 12, wid: 300, len: 910,  price: 1080, unit: "枚" },
   sugi180:  { name: "杉荒材",                 t: 30, wid: 180, len: 1820, price: 1980, unit: "本" },
   taruki:   { name: "垂木",                   t: 30, wid: 40,  len: 1820, price: 348,  unit: "本" },
@@ -504,6 +506,184 @@ const WORKS = [
       { title: "研磨する", body: "表面と角を研磨し、手触りをなめらかにします。", work: 15, photo: "sand" },
       { title: "接着する", body: "背板を約70度に傾けて台座に接着し、クランプで固定します。ストッパーも接着します。", work: 15, dry: 60, photo: "clamp" },
       { title: "仕上げ", body: "オイルを塗って乾かし、底に滑り止めを貼って完成です。", work: 10, dry: 60, photo: "finish" }
+    ]
+  },
+  {
+    id: "bookshelf", title: "1×10材のオープン本棚", category: "storage", level: 2, createdAt: "2026-12-07",
+    tags: ["本棚", "リビング", "2列収納"],
+    summary: "幅の広い1×10材で組む、2列のオープン本棚。棚板の段数や幅を変えれば、文庫本から大型の雑誌までぴったり収まります。",
+    points: ["棚板は側板と中仕切りの間に入れるので、寸法は「内寸」で考える", "背面に幕板を2本入れると、ゆがみ（菱形に倒れる力）に強くなる", "高さ900mm以上なら転倒防止ベルトで壁に固定する"],
+    cautions: ["本を詰めると想像以上に重くなるため、棚板の幅は450mm以内にすると、たわみにくくなります"],
+    tools: ["driver", "saw", "measure", "square", "sandpaper", "clamp", "brush"],
+    dims: [
+      { key: "W", label: "全体の幅", min: 600, max: 1000, step: 10, def: 900, unit: "mm" },
+      { key: "H", label: "全体の高さ", min: 600, max: 1200, step: 10, def: 900, unit: "mm" },
+      { key: "n", label: "段数", min: 2, max: 5, step: 1, def: 3, unit: "段" }
+    ],
+    parts: d => [
+      { name: "側板", stock: "sx110_6", len: d.H, qty: 2 },
+      { name: "天板・地板", stock: "sx110_6", len: d.W - 38, qty: 2 },
+      { name: "中仕切り", stock: "sx110_6", len: d.H - 38, qty: 1 },
+      { name: "棚板", stock: "sx110_6", len: Math.floor((d.W - 57) / 2), qty: (d.n - 1) * 2 },
+      { name: "背面の幕板", stock: "sx14_6", len: d.W - 38, qty: 2 }
+    ],
+    size: d => ({ w: d.W, d: 235, h: d.H }),
+    hardware: [
+      { name: "コーススレッド", spec: "3.8×41mm 50本入", qty: d => Math.ceil((16 + (d.n - 1) * 8) / 50), unit: "箱", price: 348 },
+      { name: "木工用ボンド", spec: "180g", qty: 1, unit: "本", price: 398 },
+      { name: "水性ステイン", spec: "ダークブラウン 300ml", qty: 1, unit: "缶", price: 1180 },
+      { name: "家具転倒防止ベルト", spec: "2本入", qty: 1, unit: "セット", price: 698 }
+    ],
+    steps: [
+      { title: "部材をカットする", body: "木取り図を見ながら、側板・天板・地板・中仕切り・棚板・幕板を切り出します。棚板は同じ長さのものを同時に測ると、そろえやすくなります。", work: 50, photo: "cut" },
+      { title: "棚の位置に印を付ける", body: "側板と中仕切りを並べてクランプで固定し、さしがねで棚板の位置を一度に墨付けします。左右で高さがずれるのを防げます。", work: 20, photo: "mark" },
+      { title: "研磨して塗装する", body: "組み立て前に#180で研磨し、ステインを塗ります。組んでからでは塗りにくい内側の角まで、きれいに仕上がります。", work: 40, dry: 90, photo: "paint" },
+      { title: "外枠を組む", body: "側板で天板と地板をはさみ、ボンドを塗ってからビスで固定します。さしがねで4つの角が直角になっているか確認します。", work: 40, photo: "screw" },
+      { title: "中仕切りと棚板を固定する", body: "中仕切りを中央に入れて固定し、印に合わせて棚板を左右に取り付けます。", work: 50, photo: "assemble" },
+      { title: "幕板を付けて設置する", body: "背面の上下に幕板をビス留めしてゆがみを防ぎます。設置場所に置き、転倒防止ベルトで壁に固定して完成です。", work: 25, photo: "install" }
+    ]
+  },
+  {
+    id: "low-table", title: "ヘアピンレッグのローテーブル", category: "furniture", level: 1, createdAt: "2026-12-08",
+    tags: ["リビング", "初心者向け", "アイアン脚"],
+    summary: "厚みのある杉板をつないだ天板に、市販のヘアピンレッグを付けるだけのローテーブル。脚はビス留めなので、はじめてでも半日で完成します。",
+    points: ["天板材は反りの向きが交互になるように並べる", "補強桟は天板の幅より少し短くして、横から見えないようにする", "脚は天板の角から50mmほど内側に付けるとぐらつきにくい"],
+    tools: ["driver", "saw", "measure", "sandpaper", "clamp", "brush"],
+    dims: [
+      { key: "L", label: "天板の長さ", min: 700, max: 1200, step: 10, def: 1000, unit: "mm" },
+      { key: "n", label: "天板の枚数（1枚 幅180mm）", min: 2, max: 3, step: 1, def: 3, unit: "枚" }
+    ],
+    parts: d => [
+      { name: "天板材", stock: "sugi180", len: d.L, qty: d.n },
+      { name: "補強桟", stock: "taruki", len: d.n * 180 - 60, qty: 3 }
+    ],
+    size: d => ({ w: d.L, d: d.n * 180, h: 430 }),
+    hardware: [
+      { name: "ヘアピンレッグ", spec: "高さ400mm 4本セット", qty: 1, unit: "セット", price: 4980 },
+      { name: "木工用ボンド", spec: "500g", qty: 1, unit: "本", price: 598 },
+      { name: "コーススレッド", spec: "3.8×51mm 50本入", qty: 1, unit: "箱", price: 398 },
+      { name: "オイルステイン", spec: "ナチュラル 300ml", qty: 1, unit: "缶", price: 1280 }
+    ],
+    steps: [
+      { title: "天板材を並べて切る", body: "杉材を並べて木目の見え方を決め、木取り図どおりの長さに切りそろえます。", work: 30, photo: "cut" },
+      { title: "補強桟でつなぐ", body: "裏返して補強桟を3本渡し、ボンドとビスで天板材を1枚につなぎます。クランプで締めると継ぎ目にすき間ができません。", work: 40, dry: 60, photo: "clamp" },
+      { title: "研磨する", body: "表面を#120→#240の順に研磨し、角を軽く丸めます。", work: 30, photo: "sand" },
+      { title: "塗装する", body: "オイルステインを塗り、10分ほどおいてから余分をウエスで拭き取ります。", work: 20, dry: 120, photo: "paint" },
+      { title: "脚を取り付ける", body: "天板を裏返し、角から50mm内側に脚を当てて付属のビスで固定します。表に返してがたつきがないか確認して完成です。", work: 20, photo: "screw" }
+    ]
+  },
+  {
+    id: "apple-crate", title: "りんご箱風スタッキングボックス", category: "storage", level: 1, createdAt: "2026-12-05",
+    tags: ["初心者向け", "見せる収納", "積み重ね"],
+    summary: "昔ながらのりんご箱をお手本にした木箱。同じサイズで複数作れば、積み重ねて棚にしたり、横に並べてベンチ代わりにしたりできます。",
+    points: ["複数作るときは、同じ部材をまとめて切ると寸法がそろう", "底板どうしの間は5mmほど空けると湿気がこもりにくい", "ヴィンテージ風にするなら、ステインを塗る前にワイヤーブラシで木目を立てる"],
+    tools: ["driver", "saw", "measure", "square", "sandpaper", "brush"],
+    dims: [
+      { key: "L", label: "長さ", min: 400, max: 650, step: 10, def: 610, unit: "mm" },
+      { key: "D", label: "奥行き", min: 250, max: 330, step: 10, def: 300, unit: "mm" },
+      { key: "n", label: "作る個数", min: 1, max: 4, step: 1, def: 2, unit: "個" }
+    ],
+    parts: d => [
+      { name: "側板", stock: "sx16_6", len: d.L, qty: d.n * 4 },
+      { name: "妻板", stock: "pine300", len: 280, wid: d.D - 38, qty: d.n * 2 },
+      { name: "底板", stock: "sx16_6", len: d.L - 38, qty: d.n * Math.ceil(d.D / 145) }
+    ],
+    size: d => ({ w: d.L, d: d.D, h: 280 }),
+    hardware: [
+      { name: "コーススレッド", spec: "3.8×38mm 50本入", qty: d => Math.ceil(d.n * 28 / 50), unit: "箱", price: 328 },
+      { name: "水性ステイン", spec: "ヴィンテージブラウン 300ml", qty: 1, unit: "缶", price: 1180 }
+    ],
+    steps: [
+      { title: "部材をまとめて切る", body: "木取り図を見ながら、側板・妻板・底板を個数分まとめて切り出します。", work: 40, photo: "cut" },
+      { title: "研磨して塗装する", body: "切り口のささくれを研磨し、ステインを塗って乾かします。", work: 30, dry: 60, photo: "paint" },
+      { title: "妻板に側板を付ける", body: "妻板2枚を立て、側板を上下2段ずつビス留めします。さしがねで直角を確認しながら進めます。", work: 30, photo: "screw" },
+      { title: "底板を張る", body: "箱を裏返し、底板を5mm間隔で並べてビス留めします。", work: 20, photo: "assemble" }
+    ]
+  },
+  {
+    id: "shoe-rack", title: "すのこ風2段シューズラック", category: "storage", level: 1, createdAt: "2026-11-24",
+    tags: ["玄関", "初心者向け", "すのこ"],
+    summary: "垂木の枠に1×4材を並べた、通気性のよいシューズラック。玄関の幅に合わせて長さを変えられ、段数を増やせば収納力もアップします。",
+    points: ["棚板のすき間は10mmほど空けると、泥が下に落ちやすい", "下の段は床から30mm浮かせると掃除がしやすい", "脚の長さをそろえるため、4本はまとめて切る"],
+    tools: ["driver", "saw", "measure", "square", "sandpaper", "brush"],
+    dims: [
+      { key: "W", label: "幅", min: 400, max: 900, step: 10, def: 600, unit: "mm" },
+      { key: "n", label: "段数（1段 高さ220mm）", min: 2, max: 3, step: 1, def: 2, unit: "段" }
+    ],
+    parts: d => [
+      { name: "脚", stock: "taruki", len: d.n * 220 + 30, qty: 4 },
+      { name: "棚受けの桟", stock: "taruki", len: 287, qty: d.n * 2 },
+      { name: "棚板", stock: "sx14_6", len: d.W, qty: d.n * 3 }
+    ],
+    size: d => ({ w: d.W, d: 287, h: d.n * 220 + 30 }),
+    hardware: [
+      { name: "コーススレッド", spec: "3.3×32mm 50本入", qty: d => Math.ceil(d.n * 20 / 50), unit: "箱", price: 298 },
+      { name: "水性ウレタンニス", spec: "クリア 300ml", qty: 1, unit: "缶", price: 1380 }
+    ],
+    steps: [
+      { title: "部材をカットする", body: "木取り図を見ながら、脚・棚受けの桟・棚板を切り出します。", work: 30, photo: "cut" },
+      { title: "側面の枠を作る", body: "脚2本に棚受けの桟を各段の高さでビス留めし、左右の枠を2つ作ります。", work: 30, photo: "screw" },
+      { title: "棚板を張る", body: "左右の枠に棚板を3枚ずつ、10mm間隔で並べてビス留めします。", work: 30, photo: "assemble" },
+      { title: "仕上げ塗装", body: "全体を研磨し、ニスを2回塗りします。靴の汚れが染み込みにくくなります。", work: 30, dry: 180, photo: "paint" }
+    ]
+  },
+  {
+    id: "work-desk", title: "2×4材のシンプルなワークデスク", category: "furniture", level: 2, createdAt: "2026-11-30",
+    tags: ["在宅ワーク", "デスク", "2×4材"],
+    summary: "集成材の天板と2×4材の脚で作る、在宅ワーク向けのデスク。幅と高さを部屋や体格に合わせて決められるのが、手作りならではの良さです。",
+    points: ["天板の高さは「身長 × 0.25 − 0.5」cm前後が作業しやすい目安", "脚と幕板の接合部はボンドを併用すると、揺れが大きく減る", "足元の貫は床から100mmほどの高さにすると足が当たりにくい"],
+    cautions: ["パソコンやモニターを載せるため、組み立て後に天板を手で揺すってぐらつきがないか必ず確認してください"],
+    tools: ["driver", "saw", "measure", "square", "sander", "clamp", "brush"],
+    dims: [
+      { key: "W", label: "幅", min: 900, max: 1500, step: 10, def: 1200, unit: "mm" },
+      { key: "H", label: "高さ", min: 680, max: 740, step: 5, def: 720, unit: "mm" }
+    ],
+    parts: d => [
+      { name: "天板", stock: "pine450l", len: d.W, wid: 450, qty: 1 },
+      { name: "脚", stock: "sx24_6", len: d.H - 18, qty: 4 },
+      { name: "幕板（前後）", stock: "sx24_6", len: d.W - 200, qty: 2 },
+      { name: "幕板（左右）", stock: "sx24_6", len: 290, qty: 2 },
+      { name: "足元の貫", stock: "sx24_6", len: d.W - 200, qty: 1 }
+    ],
+    size: d => ({ w: d.W, d: 450, h: d.H }),
+    hardware: [
+      { name: "コーススレッド", spec: "4.2×65mm 50本入", qty: 1, unit: "箱", price: 498 },
+      { name: "コーススレッド", spec: "3.8×32mm 50本入", qty: 1, unit: "箱", price: 328 },
+      { name: "木工用ボンド", spec: "500g", qty: 1, unit: "本", price: 598 },
+      { name: "水性塗料", spec: "マットブラック 0.7L", qty: 1, unit: "缶", price: 1680 },
+      { name: "オイルステイン", spec: "ライトオーク 300ml", qty: 1, unit: "缶", price: 1280 }
+    ],
+    steps: [
+      { title: "部材をカットする", body: "木取り図どおりに脚・幕板・貫を切り出します。天板はホームセンターで幅にカットしてもらうと正確です。", work: 50, photo: "cut" },
+      { title: "研磨して塗装する", body: "脚と幕板はマットブラック、天板はオイルステインで塗り分けます。", work: 60, dry: 120, photo: "paint" },
+      { title: "左右の脚を組む", body: "脚2本を幕板（左右）でつなぎ、ボンドとビスで固定します。左右で同じものを2つ作ります。", work: 40, photo: "screw" },
+      { title: "前後の幕板と貫でつなぐ", body: "前後の幕板と足元の貫で左右の脚をつなぎます。さしがねで直角を確認しながら固定します。", work: 50, photo: "assemble" },
+      { title: "天板を固定する", body: "天板を裏返して置き、その上に脚の枠を載せて、幕板の内側から斜めにビスを打って固定します。", work: 30, photo: "drill" }
+    ]
+  },
+  {
+    id: "monitor-stand", title: "デスクを広く使えるモニター台", category: "interior", level: 1, createdAt: "2026-12-03",
+    tags: ["在宅ワーク", "初心者向け", "デスク"],
+    summary: "集成材の天板にコの字のアイアン脚を付けるだけのモニター台。下にキーボードや小物をしまえて、机の上がすっきり片付きます。",
+    points: ["奥行きはモニターの台座より30mm以上大きくする", "脚は天板の端から20mmほど内側に付けると見た目がきれい", "天板の裏に滑り止めフェルトを貼らず、脚の底に貼ると机を傷つけない"],
+    tools: ["driver", "saw", "measure", "sandpaper", "brush"],
+    dims: [
+      { key: "W", label: "幅", min: 450, max: 900, step: 10, def: 700, unit: "mm" },
+      { key: "D", label: "奥行き", min: 200, max: 300, step: 10, def: 250, unit: "mm" }
+    ],
+    parts: d => [{ name: "天板", stock: "pine300", len: d.W, wid: d.D, qty: 1 }],
+    size: d => ({ w: d.W, d: d.D, h: 118 }),
+    hardware: [
+      { name: "アイアン脚（コの字）", spec: "高さ100mm 2本組", qty: 1, unit: "組", price: 2480 },
+      { name: "トラスタッピングビス", spec: "4×13mm 20本入", qty: 1, unit: "袋", price: 198 },
+      { name: "オイルステイン", spec: "ウォルナット 100ml", qty: 1, unit: "缶", price: 780 },
+      { name: "フェルトシール", spec: "丸型 16個入", qty: 1, unit: "袋", price: 198 }
+    ],
+    steps: [
+      { title: "天板を切る", body: "集成材を幅と奥行きに合わせて切ります。切り口は#180で研磨して角を整えます。", work: 20, photo: "cut" },
+      { title: "塗装する", body: "オイルステインを塗り、余分を拭き取って乾かします。", work: 15, dry: 60, photo: "paint" },
+      { title: "脚を取り付ける", body: "天板を裏返し、端から20mm内側に脚を当てて、下穴を開けてからビスで固定します。", work: 15, photo: "screw" },
+      { title: "フェルトを貼って設置", body: "脚の底にフェルトを貼り、机に置いて完成です。", work: 5, photo: "install" }
     ]
   }
 ];
