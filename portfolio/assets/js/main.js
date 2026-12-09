@@ -114,60 +114,45 @@
   });
 
   /* =========================================================
-     Hero: dimension lines, viewport, clock, crosshair
+     Hero: 見出しの寸法線（装飾）
      ========================================================= */
   var title = $('.hero__title');
   var dimW = $('.dim--w .dim__label');
   var dimH = $('.dim--h .dim__label');
-  var vpEl = $('[data-viewport]');
   function measure() {
     var r = title.getBoundingClientRect();
     dimW.textContent = '幅 ' + Math.round(r.width) + 'px';
     dimH.textContent = '高さ ' + Math.round(r.height) + 'px';
-    if (vpEl) vpEl.textContent = window.innerWidth + ' × ' + window.innerHeight + ' px';
   }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(title);
   window.addEventListener('resize', measure);
   measure();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-  var clock = $('.hero__clock');
-  function tick() {
-    try {
-      var t = new Intl.DateTimeFormat('ja-JP', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Tokyo' }).format(new Date());
-      clock.textContent = '日本時間 ' + t;
-    } catch (e) { clock.textContent = ''; }
-  }
-  tick(); setInterval(tick, 30000);
-
-  if (finePointer && !reduceMotion) {
-    var ch = $('.crosshair');
-    var chLabel = $('.crosshair__label');
-    var hero = $('.hero');
-    var px = 0, py = 0, raf = 0;
-    function draw() {
-      ch.style.setProperty('--cx', px + 'px');
-      ch.style.setProperty('--cy', py + 'px');
-      chLabel.textContent = 'x ' + px + ' / y ' + py;
-      raf = 0;
-    }
-    hero.addEventListener('pointermove', function (e) {
-      px = Math.round(e.clientX); py = Math.round(e.clientY);
-      if (!raf) raf = requestAnimationFrame(draw);
-    });
-    hero.addEventListener('pointerenter', function () { ch.classList.add('is-on'); });
-    hero.addEventListener('pointerleave', function () { ch.classList.remove('is-on'); });
-  }
+  // 代表作（ヒーロー）にサムネイルを付ける
+  $$('#picks-list .pick').forEach(function (a) {
+    var id = a.getAttribute('href').split('/')[1];
+    a.insertAdjacentHTML('afterbegin', '<img src="' + WORK_IMG + id + '-cover-800.webp" width="800" height="500" alt="" decoding="async">');
+  });
 
   /* =========================================================
-     Timeline
+     About: 職務経歴・学歴・受賞・資格
      ========================================================= */
-  $('#timeline').innerHTML = D.TIMELINE.map(function (t) {
-    return '<li class="timeline__item reveal">' +
-      '<p class="timeline__date">' + esc(t.date) + '</p>' +
-      '<h4 class="timeline__title">' + esc(t.title) + '</h4>' +
-      '<p class="timeline__body">' + esc(t.body) + '</p></li>';
+  $('#career-list').innerHTML = D.CAREER.map(function (c) {
+    return '<li class="career__item reveal">' +
+      '<p class="career__period mono">' + esc(c.period) + '</p>' +
+      '<div class="career__body">' +
+        '<h4 class="career__company">' + esc(c.company) + '</h4>' +
+        '<p class="career__meta">' + esc(c.role) + '<span>' + esc(c.type) + '</span>' + (c.place ? '<span>' + esc(c.place) + '</span>' : '') + '</p>' +
+        '<ul class="career__points">' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '</div></li>';
   }).join('');
+  function factRows(list) {
+    return list.map(function (f) { return '<div><dt class="mono">' + esc(f.date) + '</dt><dd>' + esc(f.text) + '</dd></div>'; }).join('');
+  }
+  $('#edu-list').innerHTML = factRows(D.EDUCATION);
+  $('#award-list').innerHTML = factRows(D.AWARDS);
+  $('#cert-list').innerHTML = D.CERTS.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
 
   /* =========================================================
      Works
@@ -177,42 +162,15 @@
   var techWrap = $('#filter-tech');
   var state = { cat: 'all', tech: null };
 
-  function makurixArt(cls) {
-    // MAKURIX のキービジュアル（バンクのついた競走路を線で表現したオリジナル SVG）
-    var rings = '';
-    for (var i = 0; i < 9; i++) {
-      var rx = 300 - i * 22, ry = 120 - i * 9;
-      rings += '<ellipse cx="400" cy="270" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + (i === 3 ? '#ff6b47' : 'rgba(236,232,223,' + (0.5 - i * 0.045).toFixed(2) + ')') + '" stroke-width="' + (i === 3 ? 2.5 : 1) + '"' + (i === 3 ? ' stroke-dasharray="14 10"' : '') + '/>';
-    }
-    var speed = '';
-    for (var j = 0; j < 14; j++) {
-      var y = 60 + j * 34, x = 40 + (j * 53) % 180;
-      speed += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 90 + (j % 4) * 40) + '" y2="' + y + '" stroke="rgba(236,232,223,0.12)" stroke-width="1"/>';
-    }
-    return '<svg class="' + (cls || '') + '" viewBox="0 0 800 500" role="img" aria-label="MAKURIX：楕円の競走路を走るイメージのキービジュアル" preserveAspectRatio="xMidYMid slice">' +
-      '<defs><radialGradient id="mkg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#2a1a17"/><stop offset="1" stop-color="#0d0d0f"/></radialGradient></defs>' +
-      '<rect width="800" height="500" fill="url(#mkg)"/>' + speed + rings +
-      '<g transform="translate(612 226)"><circle r="9" fill="#ff6b47"/><circle r="20" fill="none" stroke="#ff6b47" stroke-opacity=".4"/></g>' +
-      '<path d="M612 226 C 560 180, 470 150, 400 150" fill="none" stroke="#ff6b47" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
-      '<text x="48" y="452" fill="#ece8df" font-family="Instrument Serif, serif" font-size="64" font-style="italic">MAKURIX</text>' +
-      '<text x="52" y="476" fill="rgba(236,232,223,.6)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">3Dオンライン競輪レース／iOS</text>' +
-      '<text x="752" y="60" text-anchor="end" fill="#ff6b47" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">1周目 / 4周</text>' +
-      '</svg>';
-  }
+  function shotSize(f) { return imgSize(f); }
+  function isMobileShot(f) { var s = shotSize(f); return s[1] > s[0] * 1.3; }
 
   function workCard(w) {
-    var media;
-    if (w.art === 'makurix') {
-      media = makurixArt();
-    } else {
-      media = '<img src="' + WORK_IMG + w.id + '-cover-640.webp" srcset="' + WORK_IMG + w.id + '-cover-640.webp 640w, ' + WORK_IMG + w.id + '-cover-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" width="1200" height="750" alt="' + esc(w.coverAlt || (w.title + 'のトップ画面')) + '" loading="lazy" decoding="async">';
-    }
-    var size = w.img.length ? imgSize(w.img[0]) : [800, 500];
+    var media = '<img src="' + WORK_IMG + w.id + '-cover-800.webp" srcset="' + WORK_IMG + w.id + '-cover-800.webp 800w, ' + WORK_IMG + w.id + '-cover-1600.webp 1600w" sizes="(min-width: 1100px) 50vw, (min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="' + esc(w.coverAlt || (w.title + 'のトップ画面')) + '" loading="lazy" decoding="async">';
     return '<li class="work' + (w.featured ? ' work--featured' : '') + '" data-id="' + w.id + '" data-cat="' + w.category + '">' +
       '<a class="work__link" href="#works/' + w.id + '" aria-label="' + esc(w.title + '（' + w.titleJa + '）の詳細を見る') + '">' +
         '<div class="work__media">' + media +
           '<span class="work__cat">' + esc(catLabel(w.category)) + '</span>' +
-          '<span class="work__size" aria-hidden="true">' + size[0] + ' × ' + size[1] + '</span>' +
         '</div>' +
         '<div class="work__body">' +
           '<span class="work__no">' + w.no + '</span>' +
@@ -292,28 +250,41 @@
     return -1;
   }
 
+  function list(items) {
+    return '<ul class="wd__list">' + items.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+  }
+
   function renderDetail(w, idx) {
     var prev = D.WORKS[(idx - 1 + D.WORKS.length) % D.WORKS.length];
     var next = D.WORKS[(idx + 1) % D.WORKS.length];
-    var hero;
-    if (w.art === 'makurix') {
-      hero = '<div class="wd__hero" style="cursor:default">' + makurixArt() + '</div>';
-    } else {
-      var s0 = imgSize(w.img[0]);
-      hero = '<button type="button" class="wd__hero" data-zoom="0" aria-label="' + esc(w.title) + 'の画面を拡大表示">' +
-        '<img src="' + WORK_IMG + w.img[0] + '" width="' + s0[0] + '" height="' + s0[1] + '" alt="' + esc(w.title + 'の画面 1') + '">' +
-        '<span class="zoom-hint" aria-hidden="true">クリックで拡大</span></button>';
+    var s0 = shotSize(w.shots[0][0]);
+    var hero = '<button type="button" class="wd__hero" data-zoom="0" aria-label="' + esc(w.title + '：' + w.shots[0][1] + 'を拡大表示') + '">' +
+      '<img src="' + WORK_IMG + w.shots[0][0] + '" width="' + s0[0] + '" height="' + s0[1] + '" alt="' + esc(w.title + '：' + w.shots[0][1]) + '">' +
+      '<span class="zoom-hint" aria-hidden="true">クリックで拡大</span></button>';
+
+    // 画面：PC とスマートフォンを分けて並べる
+    function thumb(sh, i) {
+      var s = shotSize(sh[0]), mobile = isMobileShot(sh[0]);
+      return '<li><button type="button" class="wd__thumb' + (mobile ? ' is-mobile' : '') + '" data-zoom="' + i + '" aria-label="' + esc(sh[1] + 'を拡大表示') + '">' +
+        '<img src="' + WORK_IMG + sh[0] + '" width="' + s[0] + '" height="' + s[1] + '" alt="' + esc(w.title + '：' + sh[1]) + '" loading="lazy" decoding="async"></button>' +
+        '<p class="wd__cap">' + esc(sh[1]) + '</p></li>';
     }
-    var gallery = w.img.length > 1 ? '<section><h3 class="wd__h">画面</h3><div class="wd__gallery">' +
-      w.img.map(function (f, i) {
-        var s = imgSize(f), mobile = s[0] <= 800 && s[1] > s[0];
-        return '<button type="button" class="wd__thumb' + (mobile ? ' is-mobile' : '') + '" data-zoom="' + i + '" aria-label="画面 ' + (i + 1) + ' を拡大表示">' +
-          '<img src="' + WORK_IMG + f + '" width="' + s[0] + '" height="' + s[1] + '" alt="" loading="lazy" decoding="async"><span>' + (mobile ? 'スマホ ' : (w.category === 'game' ? '' : 'PC ')) + String(i + 1).padStart(2, '0') + '</span></button>';
-      }).join('') + '</div></section>' : '';
+    var pcs = [], sps = [];
+    w.shots.forEach(function (sh, i) { if (i === 0) return; (isMobileShot(sh[0]) ? sps : pcs).push(thumb(sh, i)); });
+    var gallery = '';
+    if (pcs.length) gallery += '<h4 class="wd__h4">' + (w.category === 'game' ? 'ビジュアル' : 'PC') + '</h4><ul class="wd__gallery">' + pcs.join('') + '</ul>';
+    if (sps.length) gallery += '<h4 class="wd__h4">スマートフォン</h4><ul class="wd__gallery wd__gallery--sp">' + sps.join('') + '</ul>';
+    if (gallery) gallery = '<section class="wd__sec"><h3 class="wd__h">画面</h3>' + gallery + '</section>';
+
     var demoUrl = w.demo ? esc(D.SITE.demoBase + w.demo) : '';
-    // 見出しのすぐ下（いちばん目につく位置）と、スクロールしても見える上部バーの2か所に置く
-    var demo = w.demo ? '<a class="btn btn--primary btn--demo" href="' + demoUrl + '" target="_blank" rel="noopener">ローカルのデモを開く<span class="btn__arrow" aria-hidden="true">↗</span></a>' : '';
+    var webUrl = w.web ? D.SITE.webBase + w.id + '/' : '';
+    var ghUrl = w.web ? D.SITE.githubBase + w.id : '';
+    var demo = w.demo ? '<a class="btn btn--primary btn--demo" href="' + demoUrl + '" target="_blank" rel="noopener">デモを開く<span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a>' : '';
     var demoBar = w.demo ? '<a class="wd__bar-demo" href="' + demoUrl + '" target="_blank" rel="noopener">デモを開く<span aria-hidden="true">↗</span></a>' : '';
+    var links = '';
+    if (webUrl) links += '<div><dt>公開 URL</dt><dd><a class="text-link" href="' + esc(webUrl) + '" target="_blank" rel="noopener">' + esc(webUrl.replace('https://', '')) + '</a></dd></div>';
+    if (ghUrl) links += '<div><dt>GitHub</dt><dd><a class="text-link" href="' + esc(ghUrl) + '" target="_blank" rel="noopener">ソースを見る</a>' + (w.ghNote ? '<small>（' + esc(w.ghNote) + '）</small>' : '') + '</dd></div>';
+    if (w.note) links += '<div><dt>補足</dt><dd>' + esc(w.note) + '</dd></div>';
 
     dlgBody.innerHTML =
       '<div class="wd">' +
@@ -328,15 +299,21 @@
         '<div class="wd__cols">' +
           '<dl class="wd__meta">' +
             '<div><dt>制作年</dt><dd>' + esc(w.year) + '</dd></div>' +
+            (w.status ? '<div><dt>公開</dt><dd>' + esc(w.status) + '</dd></div>' : '') +
             '<div><dt>担当</dt><dd>' + esc(w.role) + '</dd></div>' +
-            (w.status ? '<div><dt>状況</dt><dd>' + esc(w.status) + '</dd></div>' : '') +
             '<div><dt>使用技術</dt><dd><ul class="work__tags">' + w.stack.map(function (s) { return '<li class="tag">' + esc(s) + '</li>'; }).join('') + '</ul></dd></div>' +
+            links +
           '</dl>' +
           '<div class="wd__main">' +
-            '<section><h3 class="wd__h">概要</h3><p>' + esc(w.overview) + '</p></section>' +
-            '<section><h3 class="wd__h">主な機能</h3><ul class="wd__features">' + w.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' +
+            '<dl class="wd__brief">' +
+              '<div><dt>制作の目的</dt><dd>' + esc(w.purpose) + '</dd></div>' +
+              '<div><dt>想定ユーザー</dt><dd>' + esc(w.users) + '</dd></div>' +
+              '<div><dt>解決したかった課題</dt><dd>' + esc(w.problem) + '</dd></div>' +
+            '</dl>' +
+            '<section class="wd__sec"><h3 class="wd__h">主な機能</h3>' + list(w.features) + '</section>' +
+            '<section class="wd__sec"><h3 class="wd__h">デザインで工夫した点</h3>' + list(w.design) + '</section>' +
+            '<section class="wd__sec"><h3 class="wd__h">' + (w.category === 'game' ? '開発で工夫した点' : '実装で工夫した点') + '</h3>' + list(w.impl) + '</section>' +
             gallery +
-            (w.note ? '<p class="wd__note">※ ' + esc(w.note) + '</p>' : '') +
           '</div>' +
         '</div>' +
         '<nav class="wd__nav" aria-label="ほかの作品">' +
@@ -389,7 +366,7 @@
     var go = e.target.closest('[data-goto]');
     if (go) { openWork(go.getAttribute('data-goto')); return; }
     var z = e.target.closest('[data-zoom]');
-    if (z && current) openLightbox(current, Number(z.getAttribute('data-zoom')));
+    if (z && current) openLightbox(workGallery(current), Number(z.getAttribute('data-zoom')));
   });
 
   function routeFromHash() {
@@ -408,6 +385,14 @@
   var lbCap = $('#lightbox-cap');
   var lbState = { work: null, i: 0 };
 
+  function workGallery(w) {
+    return {
+      title: w.title, base: WORK_IMG,
+      img: w.shots.map(function (s) { return s[0]; }),
+      alts: w.shots.map(function (s) { return w.title + '：' + s[1]; }),
+      caps: w.shots.map(function (s) { return w.title + '｜' + s[1]; })
+    };
+  }
   function showLb() {
     var w = lbState.work, f = w.img[lbState.i], s = w.sizes ? w.sizes[lbState.i] : imgSize(f);
     lbImg.src = (w.base || WORK_IMG) + f;
@@ -498,16 +483,21 @@
   /* =========================================================
      Skills（技術名から作品を絞り込み）
      ========================================================= */
+  function worksFor(s) {
+    if (s.works) return D.WORKS.filter(function (w) { return s.works.indexOf(w.id) !== -1; });
+    if (s.tech) return D.WORKS.filter(function (w) { return w.stack.indexOf(s.tech) !== -1; });
+    return [];
+  }
   $('#skills-grid').innerHTML = D.SKILLS.map(function (g) {
-    return '<section class="skill-group reveal"><div class="skill-group__head"><h3 class="skill-group__title">' + esc(g.ja) + '</h3></div><ul class="skill-list">' +
+    return '<section class="skill-group reveal"><div class="skill-group__head"><p class="skill-group__en mono">' + esc(g.group) + '</p><h3 class="skill-group__title">' + esc(g.ja) + '</h3></div><ul class="skill-list">' +
       g.items.map(function (s) {
-        var used = s.tech ? D.WORKS.filter(function (w) { return w.stack.indexOf(s.tech) !== -1; }) : [];
-        var inner = '<span class="skill__name">' + esc(s.name) + '</span><span class="skill__note">' + esc(s.note) + '</span>';
-        if (used.length) {
-          return '<li class="skill"><button type="button" class="skill__btn" data-tech="' + esc(s.tech) + '" aria-label="' + esc(s.name + 'を使った作品 ' + used.length + '件を表示') + '">' + inner +
-            '<span class="skill__used">' + used.length + ' 作品</span></button></li>';
-        }
-        return '<li class="skill"><div class="skill__btn">' + inner + '<span class="skill__used">' + (s.tech ? '' : '実務経験') + '</span></div></li>';
+        var used = worksFor(s);
+        var head = '<div class="skill__head"><span class="skill__name">' + esc(s.name) + '</span>' +
+          (s.tech && used.length ? '<button type="button" class="skill__filter" data-tech="' + esc(s.tech) + '">' + used.length + ' 作品で絞り込む</button>' : '') + '</div>';
+        var works = used.length
+          ? '<ul class="skill__works" aria-label="' + esc(s.name + 'を使った作品') + '">' + used.map(function (w) { return '<li><a href="#works/' + w.id + '">' + esc(w.title) + '</a></li>'; }).join('') + '</ul>'
+          : (s.evidence ? '<p class="skill__evidence">' + esc(s.evidence) + '</p>' : '');
+        return '<li class="skill">' + head + '<p class="skill__note">' + esc(s.note) + '</p>' + works + '</li>';
       }).join('') + '</ul></section>';
   }).join('');
 
