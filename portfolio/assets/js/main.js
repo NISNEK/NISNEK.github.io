@@ -712,4 +712,15 @@
      ========================================================= */
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
   routeFromHash();
+
+  // #works などで開いたとき、作品一覧などを描画し終えてから該当セクションへ移動し直す
+  // （描画前にブラウザが移動すると、位置が上にずれるため）
+  var initialHash = location.hash;
+  function jumpToSection() {
+    if (!/^#(about|works|skills|contact)$/.test(initialHash) || location.hash !== initialHash) return;
+    var target = document.querySelector(initialHash);
+    if (target) target.scrollIntoView({ behavior: 'auto' });
+  }
+  requestAnimationFrame(jumpToSection);
+  window.addEventListener('load', jumpToSection);
 })();
