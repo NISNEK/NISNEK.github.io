@@ -482,10 +482,7 @@
       '</div></li>';
   }).join('');
   $('#hobby-total').textContent = String(D.HOBBIES.length).padStart(2, '0');
-  $('#hobby-groups').innerHTML = D.HOBBY_GROUPS.map(function (g) {
-    return '<div class="hobby-group"><dt>' + esc(g.label) + '</dt><dd><ul class="hobbies__chips">' +
-      g.items.map(function (t) { return '<li class="tag tag--hobby">' + esc(t) + '</li>'; }).join('') + '</ul></dd></div>';
-  }).join('');
+  $('#hobbies-chips').innerHTML = D.HOBBY_TAGS.map(function (t) { return '<li class="tag tag--hobby">' + esc(t) + '</li>'; }).join('');
   $('#hobbies-grid').addEventListener('click', function (e) {
     var b = e.target.closest('[data-hobby]');
     if (b) openLightbox(hobbyGallery, Number(b.getAttribute('data-hobby')));
@@ -600,10 +597,9 @@
       if (n < 10) return '内容は10文字以上で入力してください（現在 ' + n + ' 文字）。';
       if (v.length > 1000) return '内容は1000文字以内で入力してください。';
       return '';
-    },
-    agree: function () { return $('#f-agree').checked ? '' : '同意のチェックが必要です。'; }
+    }
   };
-  var fieldIds = { name: 'f-name', email: 'f-email', topic: 'f-topic', message: 'f-message', agree: 'f-agree' };
+  var fieldIds = { name: 'f-name', email: 'f-email', topic: 'f-topic', message: 'f-message' };
 
   function validateField(name) {
     var input = form.elements[name];
@@ -613,7 +609,7 @@
     var field = errEl.closest('.field');
     errEl.textContent = error;
     field.classList.toggle('is-invalid', !!error);
-    field.classList.toggle('is-valid', !error && name !== 'agree' && name !== 'topic');
+    field.classList.toggle('is-valid', !error && name !== 'topic');
     var targets = name === 'topic' ? $$('input[name="topic"]', form) : [form.elements[name]];
     targets.forEach(function (t) { t.setAttribute('aria-invalid', String(!!error)); });
     return error;
@@ -627,7 +623,6 @@
     el.addEventListener('input', function () { if (touched[n]) validateField(n); });
   });
   $$('input[name="topic"]', form).forEach(function (r) { r.addEventListener('change', function () { validateField('topic'); }); });
-  $('#f-agree').addEventListener('change', function () { validateField('agree'); });
   msg.addEventListener('input', function () {
     count.textContent = msg.value.length;
     count.parentNode.classList.toggle('is-over', msg.value.length > 1000);

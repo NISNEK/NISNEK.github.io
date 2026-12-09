@@ -378,10 +378,6 @@ body.is-locked { overflow: hidden; }
 /* その他の好きなこと */
 .hobbies__more { margin-top: 48px; padding-top: 28px; border-top: 1px dashed var(--line-strong); display: grid; gap: 16px; }
 .hobbies__more-label { font-size: 14px; font-weight: 700; color: var(--muted); }
-.hobby-groups { display: grid; gap: 14px 32px; }
-@media (min-width: 760px) { .hobby-groups { grid-template-columns: repeat(2, 1fr); } }
-.hobby-group { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; align-items: center; }
-.hobby-group dt { font-size: 13px; font-weight: 700; color: var(--accent); }
 .hobbies__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag--hobby { font-family: var(--ff-ja); font-size: 13px; padding: 6px 12px; border-radius: 999px; color: var(--ink-2); }
 
@@ -522,10 +518,8 @@ button.skill__btn .skill__used::after { content: " →"; }
 .form-result__done p { color: var(--ink-2); font-size: 14px; }
 
 /* Footer */
-.footer { padding: clamp(80px, 12vw, 160px) 0 40px; background: var(--ink); color: var(--paper); transition: background-color 0.4s; }
-.footer__big { font-size: clamp(32px, 6vw, 88px); font-weight: 900; line-height: 1.25; letter-spacing: 0.01em; }
-.footer__big em { font-style: normal; color: var(--accent); }
-.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.footer { padding: 56px 0 40px; background: var(--ink); color: var(--paper); transition: background-color 0.4s; }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-top: 0; }
 [data-theme="dark"] .footer__row { border-color: rgba(0, 0, 0, 0.2); }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer__nav a { text-decoration: none; font-size: 14px; opacity: 0.8; }

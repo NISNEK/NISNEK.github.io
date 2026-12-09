@@ -301,15 +301,10 @@
     facts: [{ k: '経験', v: '約3年' }, { k: '資格', v: 'バリスタ' }, { k: '役割', v: 'トレーナー・SSV' }]
   };
 
-  /** そのほかの好きなこと（ゆるいグループ分け） */
-  var HOBBY_GROUPS = [
-    { label: 'つくる', items: ['動画制作', '美術', 'Webデザイン', '料理'] },
-    { label: '味わう', items: ['映画鑑賞', '読書', 'ゲーム'] },
-    { label: '出かける', items: ['水族館', '車', '買い物'] },
-    { label: 'こだわる', items: ['ガジェット', '時計', '掃除'] }
-  ];
+  /** そのほかの好きなこと */
+  var HOBBY_TAGS = ['動画制作', '美術', 'Webデザイン', '料理', '映画鑑賞', '読書', 'ゲーム', '水族館', '車', '買い物', 'ガジェット', '時計', '掃除'];
 
-  window.FS_DATA = { SITE: SITE, CATEGORIES: CATEGORIES, WORKS: WORKS, SKILLS: SKILLS, TIMELINE: TIMELINE, HOBBIES: HOBBIES, HOBBY_FEATURE: HOBBY_FEATURE, HOBBY_GROUPS: HOBBY_GROUPS };
+  window.FS_DATA = { SITE: SITE, CATEGORIES: CATEGORIES, WORKS: WORKS, SKILLS: SKILLS, TIMELINE: TIMELINE, HOBBIES: HOBBIES, HOBBY_FEATURE: HOBBY_FEATURE, HOBBY_TAGS: HOBBY_TAGS };
 })();
 
 /* 画像サイズ（レイアウトのずれ防止用・tools で自動生成） */
