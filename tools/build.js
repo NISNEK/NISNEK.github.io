@@ -53,7 +53,7 @@ const caseLinks = p => `
   : `<a class="tlink" href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}${arrow}${newTab(l.url)}</a>`).join("")}</p>
         ${p.note ? `<p class="case__note">※${esc(p.note)}</p>` : ""}`;
 const caseHead = (p, i) => `
-        <p class="case__no"><span>${pad(i + 1)}</span>${esc(p.year)}</p>
+        <p class="case__no"><span>${pad(i + 1)}</span>${esc(p.year)}<em class="kind">${esc(p.kind)}</em></p>
         <h3 class="case__title" id="case-${p.id}">${esc(p.title)}</h3>
         <p class="case__type">${esc(p.type)}</p>
         ${p.badge ? `<p class="case__badge">${esc(p.badge)}</p>` : ""}`;
@@ -99,21 +99,21 @@ const cases = D.picks.map((p, i) => {
 }).join("\n");
 
 const others = D.others.map((o, i) => `
-        <li class="rv"><a class="idx" href="${esc(o.url)}"${ext(o.url)}>
+        <li class="rv" style="--i:${i}"><a class="idx" href="${esc(o.url)}"${ext(o.url)}>
           <span class="idx__no">${pad(i + 4)}</span>
           <span class="idx__thumb"><img src="${img(o.id + "-thumb.webp")}" width="720" height="450" alt="${esc(o.alt)}" loading="lazy" decoding="async"></span>
-          <span class="idx__main"><span class="idx__title">${esc(o.title)}</span><span class="idx__type">${esc(o.type)}</span><span class="idx__text">${esc(o.text)}</span></span>
+          <span class="idx__main"><span class="idx__title">${esc(o.title)}</span><span class="idx__type">${esc(o.type)}<em class="kind">個人制作</em></span><span class="idx__text">${esc(o.text)}</span></span>
           <span class="idx__stack">${esc(o.stack)}</span>
           <span class="idx__year">${esc(o.year)}</span>
           <span class="idx__go">デモ${arrow}${newTab(o.url)}</span>
         </a></li>`).join("");
 
 const jobWorks = D.jobWorks.map(w => `
-          <li><p class="jw__org">${esc(w.org)}</p><h4 class="jw__t">${esc(w.title)}</h4><p class="jw__d">${esc(w.text)}</p>${w.url ? `<a class="tlink" href="${esc(w.url)}">${esc(w.urlLabel)}${arrow}</a>` : ""}</li>`).join("");
+          <li class="rv"><p class="jw__org"><em class="kind kind--job">実務</em>${esc(w.org)}</p><h4 class="jw__t">${esc(w.title)}</h4><p class="jw__d">${esc(w.text)}</p>${w.url ? `<a class="tlink" href="${esc(w.url)}">${esc(w.urlLabel)}${arrow}</a>` : ""}</li>`).join("");
 
 const A = D.personalApp;
 const steps = D.steps.map((s, i) => `
-          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true">${ICON[s.icon]}</svg><span class="step__n">${pad(i + 1)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
+          <li class="rv" style="--i:${i}"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true">${ICON[s.icon]}</svg><span class="step__n">${pad(i + 1)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
 
 const jobs = D.jobs.map(j => `
           <li class="job rv">
@@ -130,7 +130,7 @@ const awards = D.awards.map(a => `<li><span class="row__y">${esc(a.date)}</span>
 
 const lvTag = s => s.split("・").map(l => `<span class="lv lv--${{ "実務": "job", "個人制作": "own" }[l]}">${esc(l)}</span>`).join("");
 const skills = D.skills.map((g, i) => `
-          <li class="sk rv">
+          <li class="sk rv" style="--i:${i}">
             <p class="sk__no">${pad(i + 1)}</p>
             <h3 class="sk__en">${esc(g.en)}</h3>
             <p class="sk__ja">${esc(g.group)}</p>
@@ -159,8 +159,8 @@ const html = `<!DOCTYPE html>
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F6F2EA">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2A4A'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23CF4510'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F5F1EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323211F'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23CF4510'/%3E%3C/svg%3E">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,8 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="hd">
+  <header class="hd" id="hd">
+    <span class="hd__progress" aria-hidden="true"></span>
     <a href="#top" class="hd__logo">KENSHIN KAWAGOE<i aria-hidden="true"></i><span class="sr">（ページの先頭へ）</span></a>
     <nav class="hd__nav" id="nav" aria-label="メニュー">
       <a href="#about"><b>01</b>About</a>
@@ -206,7 +207,7 @@ const html = `<!DOCTYPE html>
 
     <!-- ============ ABOUT ============ -->
     <section class="sec" id="about" aria-labelledby="h-about">
-      <h2 class="sec__label" id="h-about"><b>01</b>About<small>自己紹介</small></h2>
+      <h2 class="sec__label" id="h-about"><b>01</b>About<small>どんな人か</small></h2>
       <div class="sec__body">
         <p class="about__lead rv">${esc(P.intro[0])}</p>
         <div class="about__row rv">
@@ -222,15 +223,16 @@ const html = `<!DOCTYPE html>
           </div>
         </div>
         <ol class="str">${D.strengths.map((s, i) => `
-          <li class="rv"><span class="str__n">${pad(i + 1)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}
+          <li class="rv" style="--i:${i}"><span class="str__n">${pad(i + 1)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}
         </ol>
       </div>
+      <a class="next" href="#works"><span class="next__k">Next</span><span class="next__en">Works</span><span class="next__ja">つくってきたもの</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- ============ WORKS ============ -->
     <section class="works" id="works" aria-labelledby="h-works">
       <div class="works__head">
-        <h2 class="sec__label" id="h-works"><b>02</b>Works<small>制作実績</small></h2>
+        <h2 class="sec__label" id="h-works"><b>02</b>Works<small>つくってきたもの</small></h2>
         <p class="works__lead">デザインから実装まで手がけた Webサイト・Webアプリケーション。どの作品も、実際に操作できるデモを公開しています。</p>
       </div>
 ${cases}
@@ -249,7 +251,7 @@ ${cases}
           <div>
             <h3 class="sub-h">Personal<small>個人開発</small></h3>
             <div class="pa">
-              <p class="jw__org">${esc(A.type)}・${esc(A.year)}</p>
+              <p class="jw__org"><em class="kind">個人開発</em>${esc(A.type)}・${esc(A.year)}</p>
               <h4 class="jw__t">${esc(A.title)}</h4>
               <p class="jw__d">${esc(A.text)}</p>
               <a class="tlink" href="${esc(A.url)}"${ext(A.url)}>App Store で見る${arrow}${newTab(A.url)}</a>
@@ -257,22 +259,24 @@ ${cases}
           </div>
         </div>
       </div>
+      <a class="next" href="#process"><span class="next__k">Next</span><span class="next__en">Process</span><span class="next__ja">どう進めるか</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- ============ PROCESS ============ -->
     <section class="sec sec--dark" id="process" aria-labelledby="h-process">
-      <h2 class="sec__label" id="h-process"><b>03</b>Process<small>仕事の進め方</small></h2>
+      <h2 class="sec__label" id="h-process"><b>03</b>Process<small>どう進めるか</small></h2>
       <div class="sec__body">
         <p class="big rv">作って終わり、<br>にしない。</p>
         <p class="process__lead rv">見た目だけでなく、使う人にとっての分かりやすさと、公開後の改善まで考えて進めます。</p>
         <ol class="steps">${steps}
         </ol>
       </div>
+      <a class="next" href="#career"><span class="next__k">Next</span><span class="next__en">Career</span><span class="next__ja">どこで身につけたか</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- ============ CAREER ============ -->
     <section class="sec" id="career" aria-labelledby="h-career">
-      <h2 class="sec__label" id="h-career"><b>04</b>Career<small>経歴</small></h2>
+      <h2 class="sec__label" id="h-career"><b>04</b>Career<small>どこで身につけたか</small></h2>
       <div class="sec__body">
         <h3 class="sub-h">職務経歴<small>実務</small></h3>
         <p class="note">${esc(D.careerNote)}</p>
@@ -284,16 +288,18 @@ ${cases}
           <div><h3 class="sub-h">学歴</h3><ul class="rows">${rows(D.education, "y", "t")}</ul></div>
         </div>
       </div>
+      <a class="next" href="#skills"><span class="next__k">Next</span><span class="next__en">Skills</span><span class="next__ja">何ができるか</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- ============ SKILLS ============ -->
     <section class="sec" id="skills" aria-labelledby="h-skills">
-      <h2 class="sec__label" id="h-skills"><b>05</b>Skills<small>対応できる業務と技術</small></h2>
+      <h2 class="sec__label" id="h-skills"><b>05</b>Skills<small>何ができるか</small></h2>
       <div class="sec__body">
         <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li></ul>
         <ol class="skills">${skills}
         </ol>
       </div>
+      <a class="next" href="#contact"><span class="next__k">Next</span><span class="next__en">Contact</span><span class="next__ja">お気軽にご連絡ください</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- ============ CONTACT ============ -->

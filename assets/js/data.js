@@ -35,7 +35,7 @@ window.DATA = {
      layout：wide（横長の大画面）／split（文章と画像を左右に）／mosaic（画像を組み合わせ） ---------- */
   picks: [
     {
-      id: "park", layout: "wide",
+      id: "park", layout: "wide", kind: "個人制作",
       title: "大高緑地", type: "公園の公式サイト（公開サイト＋管理画面）", year: "2026",
       badge: "Webコンペ 金賞（最優秀賞）のデザインを発展",
       role: "デザイン／設計・実装",
@@ -57,7 +57,7 @@ window.DATA = {
       note: "公開中のデモは静的版です。管理画面はサーバー版で動作します。",
     },
     {
-      id: "lueur", layout: "split",
+      id: "lueur", layout: "split", kind: "個人制作",
       title: "Maison Lueur", type: "美容室の予約・受付管理システム", year: "2026",
       role: "業務設計／UIデザイン／実装／テスト",
       purpose: "予約から来店後のカルテ記録まで、美容室の業務の流れをそのまま画面にする。",
@@ -78,7 +78,7 @@ window.DATA = {
       note: "管理画面は、ログイン画面に表示しているデモ用アカウントで試せます。",
     },
     {
-      id: "tekoba", layout: "mosaic",
+      id: "tekoba", layout: "mosaic", kind: "個人制作",
       title: "TEKOBA DIY", type: "DIY 支援 Web サービス", year: "2026",
       role: "企画／UIデザイン／実装",
       purpose: "DIY を始めたい人が、作品選びから材料の買い出し、制作、完成まで迷わず進めるようにする。",
