@@ -348,7 +348,7 @@ ol,ul{list-style:none}
 }
 @media (max-width:560px){
   .hd__logo{font-size:15px}
-  .hero__meta span:nth-child(2){display:none}
+
   .stack>div{grid-template-columns:1fr;gap:6px}
   .job{grid-template-columns:1fr;padding:22px}
   .job__ill{width:84px}
@@ -470,3 +470,13 @@ ol,ul{list-style:none}
   .contact__mail{font-size:6.4vw;letter-spacing:-.02em;word-break:normal}
   .contact__title{font-size:7.6vw}
 }
+
+/* 最終改善 */
+.hero__eyebrow{font-family:var(--en);font-weight:700;font-size:clamp(13px,1.1vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.pick__res h4:not(:first-child){margin-top:16px}
+.tl__t{font-weight:700}
+.tl__d{font-size:13px;color:var(--sub);margin-top:2px}
+.sk__task{margin-top:14px;padding:12px 14px;background:var(--bg2);font-size:13.5px;line-height:1.8;transition:background .45s,color .45s}
+.sk__task b{display:block;font-size:12px;color:var(--accent-ink);letter-spacing:.08em;margin-bottom:2px}
+.sk:hover .sk__task{background:rgba(246,242,234,.1)}
+.sk:hover .sk__task b{color:#FFB08A}

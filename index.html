@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>川越 謙臣｜Webデザイナー・フロントエンドエンジニア ポートフォリオ</title>
-  <meta name="description" content="川越謙臣（かわごえ けんしん）のポートフォリオ。Webデザインとフロントエンド開発を中心に、React・TypeScript の Web アプリから HTML・CSS・JavaScript の Web サイトまで、企画から公開後の改善まで担当しています。">
+  <meta name="description" content="川越謙臣（かわごえ けんしん）のポートフォリオ。Webデザインとフロントエンド開発を中心に、React・TypeScript の Webアプリから HTML・CSS・JavaScript の Webサイトまで、企画から公開後の改善まで担当しています。">
   <link rel="canonical" href="https://nisnek.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KENSHIN KAWAGOE Portfolio">
@@ -45,13 +45,14 @@
   <main id="main">
     <!-- HERO：最初の数秒で「何ができる人か」を伝える -->
     <section class="hero" id="top">
-      <div class="hero__meta"><span>Portfolio 2026</span><span id="heroRole"></span><span>Gifu, Japan</span></div>
+      <div class="hero__meta"><span>Portfolio 2026</span><span>Gifu, Japan</span></div>
       <h1 class="hero__name"><span class="sr">川越 謙臣 </span>
         <span class="ln" aria-hidden="true"><span>Kenshin</span></span>
         <span class="ln" aria-hidden="true"><span>Kawagoe<i class="dot"></i></span></span>
       </h1>
       <div class="hero__row">
         <div class="hero__copy">
+          <p class="hero__eyebrow" id="eyebrow"></p>
           <p class="hero__catch" id="catch"></p>
           <p class="hero__sub" id="lead"></p>
           <dl class="hero__pts" id="heroPts"></dl>
@@ -94,7 +95,7 @@
         <div id="picks"></div>
 
         <div class="more">
-          <h3 class="more__h">その他の Web サイト・Web アプリ<small>いずれも個人制作です。作品名からデモを開けます。</small></h3>
+          <h3 class="more__h">その他の Webサイト・Webアプリ<small>いずれも個人制作です。作品名からデモを開けます。</small></h3>
           <ul class="ww" id="webWorks"></ul>
 
           <h3 class="more__h">実務での制作・取り組み<small>株式会社mela・株式会社エイジェックでの業務から。</small></h3>
@@ -121,11 +122,13 @@
 
     <!-- CAREER -->
     <section class="sec" id="career">
-      <h2 class="sec__label"><b>04</b>Career<small>職務経歴・受賞・学歴</small></h2>
+      <h2 class="sec__label"><b>04</b>Career<small>職務経歴・個人開発・受賞・学歴</small></h2>
       <div class="sec__body">
         <h3 class="h3 h3--first">職務経歴（実務）</h3>
         <p class="note" id="careerNote"></p>
         <ol class="jobs" id="jobs"></ol>
+        <h3 class="h3">個人開発</h3>
+        <ol class="tl tl--pd" id="personal"></ol>
         <h3 class="h3">受賞</h3>
         <div class="awards" id="awards"></div>
         <h3 class="h3">学歴</h3>
@@ -138,15 +141,16 @@
       <h2 class="sec__label"><b>05</b>Skills<small>技術とできること</small></h2>
       <div class="sec__body">
         <div class="skl__hd">
-          <p class="skl__title">デザインから実装、<br><em>運用</em>まで。</p>
+          <p class="skl__title">デザインから実装、<br>公開後の<em>改善</em>まで。</p>
           <div><svg class="scene skl__ill" viewBox="0 0 300 200" aria-hidden="true" id="sklIll"></svg>
-          <p class="skl__lead">技術名だけでなく、それぞれで何ができるか、どこで使ってきたかを書いています。</p>
+          <p class="skl__lead">対応できる業務ごとに、使っている技術と、それを実務・個人制作・学校のどこで使ったかをまとめています。</p>
           <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li><li><span class="lv lv--sch">学校</span>専門学校の課題・コンペで使用</li></ul></div>
         </div>
       </div>
       <div class="skl__marq" aria-hidden="true"><div id="sklMarq"></div></div>
       <div class="sec__body">
         <ol class="skl__grid" id="skillsBox"></ol>
+        <p class="certs" id="skillsOther"></p>
       </div>
     </section>
 

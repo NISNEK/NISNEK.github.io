@@ -64,7 +64,7 @@
 
   /* ---------- hero ---------- */
   $("#photo").src = P.photo;
-  $("#heroRole").textContent = P.role;
+  $("#eyebrow").textContent = P.eyebrow;
   $("#catch").innerHTML = esc(P.catch).replace("\n", "<br>");
   $("#lead").textContent = P.lead;
   $("#heroPts").innerHTML = P.points.map(p => `<div><dt>${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join("");
@@ -103,9 +103,8 @@
       </div>
       <div class="pick__detail">
         <div><h4>デザインの工夫</h4><ul class="dots">${li(p.design)}</ul></div>
-        <div><h4>実装の工夫</h4><ul class="dots">${li(p.impl)}</ul></div>
-        <div class="pick__res"><h4>実現したこと</h4><p>${esc(p.result)}</p>
-          <h4>使用技術</h4><p class="pick__stack">${chips(p.stack)}</p>
+        <div><h4>機能と仕組み</h4><ul class="dots">${li(p.impl)}</ul></div>
+        <div class="pick__res"><h4>使用技術</h4><p class="pick__stack">${chips(p.stack)}</p>
           ${p.note ? `<p class="pick__note">※${esc(p.note)}</p>` : ""}</div>
       </div>
     </article>`;
@@ -157,9 +156,10 @@
         <p class="job__r">${esc(j.role)}</p>
         <ul>${li(j.points)}</ul>
         ${j.use ? `<p class="job__u"><span>使用</span>${j.use.map(u => `<em>${esc(u)}</em>`).join("")}</p>` : ""}
-        <p class="job__g"><b>身についたこと</b>${esc(j.gain)}</p>
+        <p class="job__g"><b>今の制作に活きていること</b>${esc(j.gain)}</p>
       </div>
     </li>`).join("");
+  $("#personal").innerHTML = D.personal.map(e => `<li><time>${esc(e.y)}</time><div><p class="tl__t">${esc(e.t)}</p><p class="tl__d">${esc(e.d)}</p></div></li>`).join("");
   $("#awards").innerHTML = D.awards.map(a => `
     <div class="aw-card rv${a.gold ? " aw-card--gold" : ""}"><span class="aw-card__r"><b>${esc(a.rank)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span>
     <div><p class="aw-card__d">${esc(a.date)}</p><p class="aw-card__t">${esc(a.title)}</p>${a.note ? `<p class="aw-card__n">${esc(a.note)}</p>` : ""}</div></div>`).join("");
@@ -170,9 +170,11 @@
   $("#skillsBox").innerHTML = D.skills.map((g, i) => `
     <li class="sk rv"><div class="sk__top">${icon(g.icon)}<span class="sk__n">${pad(i + 1)}</span></div>
       <p class="sk__en">${esc(g.en)}</p><h3>${esc(g.group)}</h3>
+      <p class="sk__task"><b>対応できる業務</b>${esc(g.task)}</p>
       <dl class="sk__list">${g.items.map(t => `<div><dt>${esc(t.name)}${t.lv.map(l => `<span class="lv lv--${lvCls[l]}">${esc(l)}</span>`).join("")}</dt><dd>${esc(t.can)}</dd></div>`).join("")}</dl></li>`).join("");
   const all = D.skills.flatMap(g => g.items).map(t => `<span>${esc(t.name)}</span><i>✳︎</i>`).join("");
   $("#sklMarq").innerHTML = all + all;
+  $("#skillsOther").textContent = D.skillsOther;
 
   /* ---------- contact ---------- */
   const C = D.contact, mail = C.email, href = `mailto:${mail}?subject=${encodeURIComponent(C.subject)}`;
