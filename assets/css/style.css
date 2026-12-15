@@ -280,7 +280,8 @@ ol,ul{list-style:none}
 }
 @media (max-width:640px){
   .hero{padding-top:88px}
-  .hero__name{font-size:15vw}
+  .hero__name{font-size:13.4vw}
+  .hero__eyebrow{font-size:12px;letter-spacing:.08em}
   .hv--a{width:86%}
   .hv--b{width:52%}
   .hv--c{width:20%;right:2%}
