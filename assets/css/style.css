@@ -68,7 +68,7 @@ ol,ul{list-style:none}
 .hero__meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--en);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:10px}
 .hero__name{font-family:var(--en);font-weight:800;font-stretch:115%;font-size:clamp(56px,min(10.4vw,15.5svh),190px);line-height:.86;letter-spacing:-.035em;margin:clamp(16px,2.4svh,40px) 0;text-transform:uppercase}
 .hero__name .ln{display:block;overflow:hidden;padding-bottom:.04em}
-.hero__name .ln>span{display:inline-block;animation:rise .7s var(--ease) both}
+.hero__name .ln>span{display:inline-block}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 .hero__name .ln:nth-child(3){text-align:right}
 .hero__name .ln:nth-child(3)>span{animation-delay:.08s}
