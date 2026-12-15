@@ -115,7 +115,7 @@ window.DATA = {
       url: "https://nisnek.github.io/portfolio/works/kasane/index.html", alt: "KASANE のトップ。「Layers of Quiet.」のコピーとモデルの写真" },
     { id: "harunoki", title: "ハルノキ", type: "コーヒー店の公式サイト", stack: "HTML / CSS / JavaScript", year: "2026",
       text: "メニュー・今日の営業・混み具合と豆の通販を1ページに。縦書きのコピーと深い緑で落ち着いた時間を表現。",
-      url: "https://nisnek.github.io/portfolio/works/harunoki/index.html", alt: "ハルノキのトップ。深い緑の背景に縦書きのコピー" },
+      url: "https://nisnek.github.io/portfolio/works/harunoki/index.html", alt: "ハルノキのトップ。木造の店内の写真に縦書きのコピー「ゆっくり淹れて、ゆっくり飲む。」" },
   ],
 
   /* ---------- 実務での制作 ---------- */
