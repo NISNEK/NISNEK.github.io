@@ -23,10 +23,11 @@ const newTab = u => /^https?:/.test(u) ? '<span class="sr">（新しいタブで
 const arrow = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* 画像：PC 画面は 760w / 1440w、スマートフォン画面は 520w */
+const img = f => `assets/img/shots/${f}?v=${ver("assets/img/shots/" + f)}`;
 const pc = (name, alt, sizes, { eager = false, cls = "" } = {}) =>
-  `<img class="${cls}" src="assets/img/shots/${name}-760.webp" srcset="assets/img/shots/${name}-760.webp 760w, assets/img/shots/${name}-1440.webp 1440w" sizes="${sizes}" width="1440" height="900" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img class="${cls}" src="${img(name + "-760.webp")}" srcset="${img(name + "-760.webp")} 760w, ${img(name + "-1440.webp")} 1440w" sizes="${sizes}" width="1440" height="900" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const phone = (name, alt, { eager = false } = {}) =>
-  `<img src="assets/img/shots/${name}-520.webp" width="520" height="1125" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy"'} decoding="async">`;
+  `<img src="${img(name + "-520.webp")}" width="520" height="1125" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy"'} decoding="async">`;
 
 /* 仕事の進め方のアイコン（自作の線画） */
 const SW = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -100,7 +101,7 @@ const cases = D.picks.map((p, i) => {
 const others = D.others.map((o, i) => `
         <li class="rv"><a class="idx" href="${esc(o.url)}"${ext(o.url)}>
           <span class="idx__no">${pad(i + 4)}</span>
-          <span class="idx__thumb"><img src="assets/img/shots/${o.id}-thumb.webp" width="720" height="450" alt="${esc(o.alt)}" loading="lazy" decoding="async"></span>
+          <span class="idx__thumb"><img src="${img(o.id + "-thumb.webp")}" width="720" height="450" alt="${esc(o.alt)}" loading="lazy" decoding="async"></span>
           <span class="idx__main"><span class="idx__title">${esc(o.title)}</span><span class="idx__type">${esc(o.type)}</span><span class="idx__text">${esc(o.text)}</span></span>
           <span class="idx__stack">${esc(o.stack)}</span>
           <span class="idx__year">${esc(o.year)}</span>
