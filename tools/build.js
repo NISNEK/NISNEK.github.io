@@ -10,6 +10,7 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
+const ver = f => require("crypto").createHash("md5").update(fs.readFileSync(path.join(root, f))).digest("hex").slice(0, 8);
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "assets/js/data.js"), "utf8"), ctx);
 const D = ctx.window.DATA, P = D.profile, S = D.site;
@@ -165,7 +166,7 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/shots/lueur-01-760.webp" type="image/webp">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=${ver("assets/css/style.css")}">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -310,7 +311,7 @@ ${cases}
     </section>
   </main>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=${ver("assets/js/main.js")}" defer></script>
 </body>
 </html>
 `;
