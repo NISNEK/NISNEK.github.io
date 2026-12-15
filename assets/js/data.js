@@ -182,7 +182,7 @@ window.DATA = {
   skills: [
     { en: "Web Design", group: "Webデザイン",
       task: "サイトのコンセプト設計、配色・書体・レイアウト、PC・スマートフォンの画面デザイン、グラフィック制作",
-      items: [["Web・UI デザイン", "個人制作"], ["レスポンシブデザイン", "個人制作"], ["Photoshop / Illustrator", "実務"]] },
+      items: [["Web・UI デザイン", "実務"], ["Figma", "実務"], ["レスポンシブデザイン", "個人制作"], ["Photoshop / Illustrator", "実務"]] },
     { en: "Frontend", group: "フロントエンド開発",
       task: "デザインをもとにしたコーディング、絞り込み・検索・カート・入力チェックなどの画面機能",
       items: [["HTML / CSS", "実務"], ["JavaScript", "実務"], ["jQuery", "個人制作"]] },
@@ -191,7 +191,7 @@ window.DATA = {
       items: [["React / TypeScript", "個人制作"], ["Tailwind CSS", "個人制作"], ["Node.js / SQLite", "個人制作"], ["Playwright", "個人制作"]] },
     { en: "Operation", group: "運用・改善",
       task: "Webサイトの更新と数値に基づく改善、システムの監視・定常運用と障害時の一次対応、作業の効率化",
-      items: [["Webサイトの更新・改善", "実務"], ["システム運用・保守", "実務"], ["生成AI の活用", "実務・個人制作"], ["Git / GitHub", "個人制作"]] },
+      items: [["Webサイトの更新・改善", "実務"], ["システム運用・保守", "実務"], ["生成AI の活用", "実務・個人制作"], ["Git / GitHub（チーム開発）", "実務"]] },
   ],
 
   contact: {
