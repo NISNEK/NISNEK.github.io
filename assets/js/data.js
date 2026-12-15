@@ -12,7 +12,7 @@ window.DATA = {
 
   profile: {
     nameJa: "川越 謙臣", nameKana: "かわごえ けんしん", nameEn: "Kenshin Kawagoe",
-    photo: "assets/img/portrait.jpg",
+    photo: "assets/img/portrait-320.webp",
     base: "岐阜県",
     goal: "Webデザイナー／フロントエンドエンジニア",
     likes: "コーヒー・旅行・ランニング・料理",

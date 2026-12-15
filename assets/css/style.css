@@ -217,8 +217,8 @@ ol,ul{list-style:none}
 
 /* ---------- contact（朱色） ---------- */
 .contact{background:var(--accent);color:#fff;padding:clamp(80px,10vw,150px) var(--pad) 32px}
-.contact .sec__label b{color:#fff;opacity:.85}
-.contact .sec__label small{color:rgba(255,255,255,.85)}
+.contact .sec__label b{color:#fff}
+.contact .sec__label small{color:#fff}
 .contact__title{font-size:clamp(32px,4.6vw,64px);font-weight:700;line-height:1.3;margin-top:clamp(32px,4vw,56px)}
 .contact__txt{margin-top:16px;font-size:15px}
 .contact__mail{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(24px,3vw,40px);padding:12px 0 18px;border-bottom:2px solid #fff;font-family:var(--en);font-weight:800;font-size:clamp(28px,6.2vw,100px);letter-spacing:-.035em;line-height:1.1}
@@ -427,6 +427,7 @@ ol,ul{list-style:none}
    ========================================================= */
 @media (prefers-reduced-motion:no-preference){
   @keyframes up{from{opacity:0;transform:translateY(22px)}}
+  @keyframes rise{from{transform:translateY(14px)}}
   @keyframes fade{from{opacity:0}}
   @keyframes nameIn{from{clip-path:inset(-10% -10% 100% -10%);transform:translateY(28%)}to{clip-path:inset(-10%);transform:none}}
   @keyframes shotIn{from{opacity:0;transform:translateY(36px) scale(.98)}}
@@ -436,8 +437,8 @@ ol,ul{list-style:none}
   .hero__name .ln{animation:nameIn 1s var(--ease) backwards}
   .hero__name .ln+.ln{animation-delay:.09s}
   .hero__eyebrow{animation:up .8s .28s var(--ease) backwards}
-  .hero__catch{animation:up .8s .36s var(--ease) backwards}
-  .hero__lead{animation:up .8s .44s var(--ease) backwards}
+  .hero__catch{animation:rise .8s var(--ease) backwards}
+  .hero__lead{animation:rise .8s var(--ease) backwards}
   .hero__tags{animation:up .8s .5s var(--ease) backwards}
   .hero__btns{animation:up .8s .58s var(--ease) backwards}
   .hv--a{animation:shotIn 1.1s .38s var(--ease) backwards}

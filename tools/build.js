@@ -54,6 +54,7 @@ const ICON = {
   loop: `<path ${SW} d="M62 32A24 24 0 0 0 18 30"/><path ${SW} d="M18 48a24 24 0 0 0 44 2"/><path ${SW} d="M62 18v14H48M18 62V48h14"/>`,
 };
 
+const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap";
 /* ---------- 全ページ共通：head・ヘッダー・スクリプト ---------- */
 const head = ({ base, title, desc, url, type = "website", ld, preload }) => `<!DOCTYPE html>
 <html lang="ja">
@@ -81,7 +82,9 @@ const head = ({ base, title, desc, url, type = "website", ld, preload }) => `<!D
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="${FONTS}">
+  <link href="${FONTS}" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="${FONTS}" rel="stylesheet"></noscript>
   ${preload ? `<link rel="preload" as="image" ${preload} type="image/webp" fetchpriority="high">` : ""}
   <link rel="stylesheet" href="${asset(base, "assets/css/style.css")}">
 </head>`;
@@ -243,7 +246,7 @@ const home = head({ base: B, title: S.title, desc: S.description, url: S.url, ld
       <div class="sec__body">
         <p class="about__lead rv">${esc(P.intro[0])}</p>
         <div class="about__row rv">
-          <img class="about__photo" src="${asset(B, P.photo)}" width="720" height="720" alt="${esc(P.nameJa)}の写真" loading="lazy" decoding="async">
+          <img class="about__photo" src="${asset(B, P.photo)}" width="320" height="320" alt="${esc(P.nameJa)}の写真" loading="lazy" decoding="async">
           <div>
             <p class="about__p">${esc(P.intro[1])}</p>
             <dl class="facts">

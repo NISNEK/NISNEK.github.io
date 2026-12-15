@@ -24,9 +24,11 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" imagesrcset="assets/img/shots/lueur-01-760.webp?v=ab88b129 760w, assets/img/shots/lueur-01-1440.webp?v=202a487c 1440w" imagesizes="(max-width: 900px) 80vw, 40vw" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=5dc274a1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20c80745">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -71,7 +73,7 @@
       <div class="sec__body">
         <p class="about__lead rv">Webデザインを軸に、Webサイト・Webアプリケーションを制作しています。見た目を整えるだけでなく、「使う人が迷わず目的を果たせるか」を基準に、画面の設計から実装、動作確認までを自分で進めてきました。</p>
         <div class="about__row rv">
-          <img class="about__photo" src="assets/img/portrait.jpg?v=a003f3c7" width="720" height="720" alt="川越 謙臣の写真" loading="lazy" decoding="async">
+          <img class="about__photo" src="assets/img/portrait-320.webp?v=77b22773" width="320" height="320" alt="川越 謙臣の写真" loading="lazy" decoding="async">
           <div>
             <p class="about__p">株式会社melaではWebサイトの更新・改善とデザイン制作を、その後はシステムの運用・保守を担当しました。数値を見て改善する視点と、手順を確かめる慎重さは、今の制作の土台になっています。</p>
             <dl class="facts">
