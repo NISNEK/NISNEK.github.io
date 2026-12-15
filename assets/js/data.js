@@ -52,7 +52,6 @@ window.DATA = {
       },
       links: [
         { label: "デモを見る", url: "https://nisnek.github.io/portfolio/works/park/index.html", main: true },
-        { label: "受賞時のサイト（2023）", url: "https://nisnek.github.io/works/odaka/index.html" },
         { label: "ソースコード", url: "https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/park" },
       ],
       note: "公開中のデモは静的版です。管理画面はサーバー版で動作します。",

@@ -34,6 +34,5 @@ assets/js/main.js
 assets/css/style.css
 assets/img/
 tools/build.js
-works/odaka/        ← 2023年の受賞時の観光サイト
 portfolio/works/    ← 各作品のデモ
 ```
