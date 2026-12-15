@@ -185,7 +185,7 @@ window.DATA = {
       items: [["Web・UI デザイン", "個人制作"], ["レスポンシブデザイン", "個人制作"], ["Photoshop / Illustrator", "実務"]] },
     { en: "Frontend", group: "フロントエンド開発",
       task: "デザインをもとにしたコーディング、絞り込み・検索・カート・入力チェックなどの画面機能",
-      items: [["HTML / CSS", "個人制作"], ["JavaScript", "個人制作"], ["jQuery", "個人制作"]] },
+      items: [["HTML / CSS", "実務"], ["JavaScript", "実務"], ["jQuery", "個人制作"]] },
     { en: "Web Application", group: "Webアプリケーション制作",
       task: "業務の流れを整理した画面設計、状態管理を含むアプリの実装、管理画面とデータベース、自動テスト",
       items: [["React / TypeScript", "個人制作"], ["Tailwind CSS", "個人制作"], ["Node.js / SQLite", "個人制作"], ["Playwright", "個人制作"]] },
