@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>川越 謙臣｜Webデザイナー・フロントエンドエンジニア ポートフォリオ</title>
-  <meta name="description" content="川越謙臣（かわごえ けんしん）のポートフォリオ。Webデザインとフロントエンド開発を中心に、React・TypeScript の Webアプリから HTML・CSS・JavaScript の Webサイトまで、企画から公開後の改善まで担当しています。">
+  <meta name="description" content="川越謙臣（かわごえ けんしん）のポートフォリオ。Webデザインを軸に、フロントエンドの実装まで担当します。Webサイト・Webアプリケーションの制作実績、職務経歴、スキルを掲載しています。">
   <link rel="canonical" href="https://nisnek.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KENSHIN KAWAGOE Portfolio">
   <meta property="og:title" content="川越 謙臣｜Webデザイナー・フロントエンドエンジニア ポートフォリオ">
-  <meta property="og:description" content="Webデザインとフロントエンド開発。企画・設計からデザイン、実装、公開後の改善まで。">
+  <meta property="og:description" content="Web Design / Frontend Development。デザインと技術の両面から、課題を解決する。">
   <meta property="og:url" content="https://nisnek.github.io/">
   <meta property="og:image" content="https://nisnek.github.io/assets/img/ogp.png">
   <meta property="og:image:width" content="1200">
@@ -18,161 +18,335 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F6F2EA">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B2A4A'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23CF4510'/%3E%3C/svg%3E">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"川越 謙臣","alternateName":"Kenshin Kawagoe","jobTitle":"Webデザイナー / フロントエンドエンジニア","url":"https://nisnek.github.io/","email":"mailto:nisnek0508@gmail.com","sameAs":["https://github.com/NISNEK"],"knowsAbout":["Webデザイン","HTML","CSS","JavaScript","TypeScript","React","UI/UXデザイン"]}
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"川越 謙臣","alternateName":"Kenshin Kawagoe","jobTitle":"Webデザイナー / フロントエンドエンジニア","url":"https://nisnek.github.io/","sameAs":["https://github.com/NISNEK"],"knowsAbout":["Webデザイン","UI/UXデザイン","HTML","CSS","JavaScript","TypeScript","React"]}</script>
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/shots/lueur-01-760.webp" type="image/webp">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="hd">
-    <a href="#top" class="hd__logo" aria-label="KENSHIN KAWAGOE（ページの先頭へ）">KENSHIN KAWAGOE<i></i></a>
+    <a href="#top" class="hd__logo">KENSHIN KAWAGOE<i aria-hidden="true"></i><span class="sr">（ページの先頭へ）</span></a>
     <nav class="hd__nav" id="nav" aria-label="メニュー">
       <a href="#about"><b>01</b>About</a>
       <a href="#works"><b>02</b>Works</a>
-      <a href="#how"><b>03</b>Process</a>
+      <a href="#process"><b>03</b>Process</a>
       <a href="#career"><b>04</b>Career</a>
       <a href="#skills"><b>05</b>Skills</a>
       <a href="#contact" class="hd__cta">Contact</a>
     </nav>
-    <button class="hd__btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <button class="hd__btn" id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </header>
 
-  <noscript><p class="nojs">このサイトの表示には JavaScript を有効にしてください。ご連絡は nisnek0508@gmail.com までお願いします。</p></noscript>
   <main id="main">
-    <!-- HERO：最初の数秒で「何ができる人か」を伝える -->
-    <section class="hero" id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-label="はじめに">
       <div class="hero__meta"><span>Portfolio 2026</span><span>Gifu, Japan</span></div>
-      <h1 class="hero__name"><span class="sr">川越 謙臣 </span>
-        <span class="ln" aria-hidden="true"><span>Kenshin</span></span>
-        <span class="ln" aria-hidden="true"><span>Kawagoe<i class="dot"></i></span></span>
-      </h1>
+      <h1 class="hero__name"><span class="sr">川越 謙臣　</span><span class="ln" aria-hidden="true">Kenshin</span><span class="ln" aria-hidden="true">Kawagoe<i class="dot"></i></span></h1>
       <div class="hero__row">
         <div class="hero__copy">
-          <p class="hero__eyebrow" id="eyebrow"></p>
-          <p class="hero__catch" id="catch"></p>
-          <p class="hero__sub" id="lead"></p>
-          <dl class="hero__pts" id="heroPts"></dl>
-          <div class="hero__btns">
-            <a href="#works" class="btn btn--main">作品を見る<i>↓</i></a>
-            <a href="#contact" class="btn">連絡する<i>→</i></a>
+          <p class="hero__eyebrow">Web Design / Frontend Development</p>
+          <p class="hero__catch">デザインと技術の両面から、<br>課題を解決する。</p>
+          <p class="hero__lead">使う人が迷わない画面を設計し、自分の手で実装まで仕上げます。企画・設計から公開後の改善まで担当します。</p>
+          <p class="hero__btns"><a href="#works" class="btn btn--main">作品を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#contact" class="tlink">連絡する<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="hero__visual" aria-label="代表作の画面">
+          <a class="hv hv--a" href="#case-lueur"><img class="" src="assets/img/shots/lueur-01-760.webp" srcset="assets/img/shots/lueur-01-760.webp 760w, assets/img/shots/lueur-01-1440.webp 1440w" sizes="(max-width: 900px) 80vw, 40vw" width="1440" height="900" alt="Maison Lueur のトップ画面" fetchpriority="high" decoding="async"><span class="hv__cap">Maison Lueur</span></a>
+          <a class="hv hv--b" href="#case-tekoba"><img class="" src="assets/img/shots/tekoba-02-760.webp" srcset="assets/img/shots/tekoba-02-760.webp 760w, assets/img/shots/tekoba-02-1440.webp 1440w" sizes="(max-width: 900px) 50vw, 24vw" width="1440" height="900" alt="TEKOBA の木取り図メーカー" fetchpriority="high" decoding="async"><span class="hv__cap">TEKOBA DIY</span></a>
+          <a class="hv hv--c" href="#case-park"><img src="assets/img/shots/park-06-520.webp" width="520" height="1125" alt="大高緑地のスマートフォン画面"  decoding="async"><span class="hv__cap">大高緑地</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="sec" id="about" aria-labelledby="h-about">
+      <h2 class="sec__label" id="h-about"><b>01</b>About<small>自己紹介</small></h2>
+      <div class="sec__body">
+        <p class="about__lead rv">Webデザインを軸に、Webサイト・Webアプリケーションを制作しています。見た目を整えるだけでなく、「使う人が迷わず目的を果たせるか」を基準に、画面の設計から実装、動作確認までを自分で進めてきました。</p>
+        <div class="about__row rv">
+          <img class="about__photo" src="assets/img/portrait.jpg" width="720" height="720" alt="川越 謙臣の写真" loading="lazy" decoding="async">
+          <div>
+            <p class="about__p">株式会社melaではWebサイトの更新・改善とデザイン制作を、その後はシステムの運用・保守を担当しました。数値を見て改善する視点と、手順を確かめる慎重さは、今の制作の土台になっています。</p>
+            <dl class="facts">
+              <div><dt>名前</dt><dd>川越 謙臣（かわごえ けんしん）</dd></div>
+              <div><dt>拠点</dt><dd>岐阜県</dd></div>
+              <div><dt>目指す職種</dt><dd>Webデザイナー／フロントエンドエンジニア</dd></div>
+              <div><dt>好きなこと</dt><dd>コーヒー・旅行・ランニング・料理</dd></div>
+            </dl>
           </div>
         </div>
-        <svg class="hero__ill" viewBox="0 0 320 260" aria-hidden="true" id="heroIll"></svg>
+        <ol class="str">
+          <li class="rv"><span class="str__n">01</span><h3>デザインから実装まで</h3><p>配色・書体・レイアウトを決め、React・TypeScript や JavaScript で動く画面に仕上げます。</p></li>
+          <li class="rv"><span class="str__n">02</span><h3>使う人の手順から考える</h3><p>予約を段階に分ける、選べない理由を示す、エラーには直し方を書く。迷う場所を先に考えます。</p></li>
+          <li class="rv"><span class="str__n">03</span><h3>公開後まで責任を持つ</h3><p>自動テストで動作を確かめてから公開し、公開後も手直しを続けます。</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="sec" id="about">
-      <h2 class="sec__label"><b>01</b>About<small>自己紹介</small></h2>
-      <div class="sec__body">
-        <div class="intro" id="intro"></div>
-        <div class="me">
-          <figure class="me__photo">
-            <svg class="deco deco--ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 7"/></svg>
-            <img id="photo" alt="川越 謙臣の写真" width="720" height="720">
-            <svg class="deco deco--spark" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4v16M30 40v16M4 30h16M40 30h16M12 12l9 9M39 39l9 9M48 12l-9 9M21 39l-9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-          </figure>
-          <dl class="facts" id="facts"></dl>
+    <!-- ============ WORKS ============ -->
+    <section class="works" id="works" aria-labelledby="h-works">
+      <div class="works__head">
+        <h2 class="sec__label" id="h-works"><b>02</b>Works<small>制作実績</small></h2>
+        <p class="works__lead">デザインから実装まで手がけた Webサイト・Webアプリケーション。どの作品も、実際に操作できるデモを公開しています。</p>
+      </div>
+
+    <article class="case case--wide rv" aria-labelledby="case-park">
+      <div class="case__visual">
+        <a class="shot shot--main" href="https://nisnek.github.io/portfolio/works/park/index.html" target="_blank" rel="noopener" aria-label="大高緑地 のデモを開く（新しいタブ）"><img class="" src="assets/img/shots/park-01-760.webp" srcset="assets/img/shots/park-01-760.webp 760w, assets/img/shots/park-01-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 92vw" width="1440" height="900" alt="大高緑地 公式サイトのトップ。竹林を見上げた写真に「大高緑地」のタイトル" loading="lazy" decoding="async"></a>
+        <figure class="shot shot--phone"><img src="assets/img/shots/park-06-520.webp" width="520" height="1125" alt="スマートフォンでの園内マップのページ" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="case__body">
+        <div class="case__headcol">
+        <p class="case__no"><span>01</span>2023 → 2026</p>
+        <h3 class="case__title" id="case-park">大高緑地</h3>
+        <p class="case__type">公園の公式サイト（公開サイト＋管理画面）</p>
+        <p class="case__badge">Webコンペ 金賞（最優秀賞）のデザインを発展</p>
+        <p class="case__links"><a class="btn btn--main" href="https://nisnek.github.io/portfolio/works/park/index.html" target="_blank" rel="noopener">デモを見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a><a class="tlink" href="https://nisnek.github.io/works/odaka/index.html" target="_blank" rel="noopener">受賞時のサイト（2023）<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a><a class="tlink" href="https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/park" target="_blank" rel="noopener">ソースコード<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a></p>
+        <p class="case__note">※公開中のデモは静的版です。管理画面はサーバー版で動作します。</p>
         </div>
-        <h3 class="h3">わたしの強み</h3>
-        <ol class="str" id="str"></ol>
+        
+        <dl class="case__meta">
+          <div><dt>目的</dt><dd>学生時代に金賞を受賞した観光サイトを、実際の公園で運用できる公式サイトにする。</dd></div>
+          <div><dt>担当</dt><dd>デザイン（2023）／設計・実装（2026）</dd></div>
+          <div><dt>デザイン</dt><dd>受賞時のデザイン（ローディング演出・縦書きのリード）を引き継ぎ、施設を種類で絞り込める構成に。</dd></div>
+          <div><dt>実装</dt><dd>管理画面から施設やイベントを更新できる仕組みを Node.js と SQLite で実装。ログインや CSRF 対策も。</dd></div>
+          <div><dt>技術</dt><dd class="case__stack">Node.js<i>/</i>SQLite<i>/</i>HTML<i>/</i>CSS<i>/</i>JavaScript<i>/</i>jQuery</dd></div>
+        </dl>
       </div>
-    </section>
+    </article>
 
-    <!-- WORKS -->
-    <section class="sec sec--wide" id="works">
-      <h2 class="sec__label"><b>02</b>Works<small>制作実績</small></h2>
-      <div class="sec__body">
-        <div class="wk">
-          <p class="wk__kicker">Selected Works <span>— 代表作</span></p>
-          <p class="wk__title">代表作<em>3</em>点。</p>
-          <p class="wk__lead">Webサイトと業務システム、Webサービス。目的・課題・担当範囲・工夫した点とあわせて紹介します。どの作品も、実際に操作できるデモを公開しています。</p>
+    <article class="case case--split rv" aria-labelledby="case-lueur">
+      <div class="case__body">
+        <p class="case__no"><span>02</span>2026</p>
+        <h3 class="case__title" id="case-lueur">Maison Lueur</h3>
+        <p class="case__type">美容室の予約・受付管理システム</p>
+        
+        <dl class="case__meta">
+          <div><dt>目的</dt><dd>予約から来店後のカルテ記録まで、美容室の業務の流れをそのまま画面にする。</dd></div>
+          <div><dt>担当</dt><dd>業務設計／UIデザイン／実装／テスト</dd></div>
+          <div><dt>デザイン</dt><dd>予約済み・休業日・スタッフの休みを表示し分け、選べない理由が分かる予約カレンダー。</dd></div>
+          <div><dt>実装</dt><dd>予約枠の判定を1つの関数に集約し、予約画面と管理画面で同じ判定を使う構成。ルールは自動テストで確認。</dd></div>
+          <div><dt>技術</dt><dd class="case__stack">React<i>/</i>TypeScript<i>/</i>Tailwind CSS<i>/</i>esbuild</dd></div>
+        </dl>
+        <p class="case__links"><a class="btn btn--main" href="https://nisnek.github.io/portfolio/works/lueur/index.html" target="_blank" rel="noopener">デモを見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a><a class="tlink" href="https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/lueur" target="_blank" rel="noopener">ソースコード<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a></p>
+        <p class="case__note">※管理画面は、ログイン画面に表示しているデモ用アカウントで試せます。</p>
+      </div>
+      <div class="case__visual">
+        <a class="shot shot--main" href="https://nisnek.github.io/portfolio/works/lueur/index.html" target="_blank" rel="noopener" aria-label="Maison Lueur のデモを開く（新しいタブ）"><img class="" src="assets/img/shots/lueur-01-760.webp" srcset="assets/img/shots/lueur-01-760.webp 760w, assets/img/shots/lueur-01-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 70vw" width="1440" height="900" alt="Maison Lueur のお客様向けトップ。「光をまとう、私だけの髪へ。」のコピーとサロンの写真" loading="lazy" decoding="async"></a>
+        <figure class="shot shot--sub"><img class="" src="assets/img/shots/lueur-04-760.webp" srcset="assets/img/shots/lueur-04-760.webp 760w, assets/img/shots/lueur-04-1440.webp 1440w" sizes="(max-width: 900px) 70vw, 36vw" width="1440" height="900" alt="スタッフ向け管理画面のダッシュボード" loading="lazy" decoding="async"></figure>
+        <figure class="shot shot--phone"><img src="assets/img/shots/lueur-08-520.webp" width="520" height="1125" alt="スマートフォンでの Web 予約。メニューを選ぶ画面" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+
+    <article class="case case--mosaic rv" aria-labelledby="case-tekoba">
+      <div class="case__visual">
+        <a class="shot shot--main" href="https://nisnek.github.io/portfolio/works/tekoba/index.html" target="_blank" rel="noopener" aria-label="TEKOBA DIY のデモを開く（新しいタブ）"><img class="" src="assets/img/shots/tekoba-02-760.webp" srcset="assets/img/shots/tekoba-02-760.webp 760w, assets/img/shots/tekoba-02-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 70vw" width="1440" height="900" alt="木取り図メーカー。3つの配置パターンを費用・本数・使用率で比較する画面" loading="lazy" decoding="async"></a>
+        <figure class="shot shot--phone"><img src="assets/img/shots/tekoba-06-520.webp" width="520" height="1125" alt="スマートフォンでの木取り図メーカー" loading="lazy" decoding="async"></figure>
+        <figure class="shot shot--sub"><img class="" src="assets/img/shots/tekoba-01-760.webp" srcset="assets/img/shots/tekoba-01-760.webp 760w, assets/img/shots/tekoba-01-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 34vw" width="1440" height="900" alt="TEKOBA のトップ。「つくる時間を、暮らしの楽しみに。」のコピーと木工の写真" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="case__body">
+        <div class="case__headcol">
+        <p class="case__no"><span>03</span>2026</p>
+        <h3 class="case__title" id="case-tekoba">TEKOBA DIY</h3>
+        <p class="case__type">DIY 支援 Web サービス</p>
+        
+        <p class="case__links"><a class="btn btn--main" href="https://nisnek.github.io/portfolio/works/tekoba/index.html" target="_blank" rel="noopener">デモを見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a><a class="tlink" href="https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/tekoba" target="_blank" rel="noopener">ソースコード<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a></p>
+        
         </div>
-        <div id="picks"></div>
+        
+        <dl class="case__meta">
+          <div><dt>目的</dt><dd>DIY を始めたい人が、作品選びから材料の買い出し、制作、完成まで迷わず進めるようにする。</dd></div>
+          <div><dt>担当</dt><dd>企画／UIデザイン／実装</dd></div>
+          <div><dt>デザイン</dt><dd>「選ぶ → 決める → 買う → 作る → 記録する」の流れを各ページに示し、次の行動へ迷わず進める構成。</dd></div>
+          <div><dt>実装</dt><dd>寸法から木材の本数と費用を計算し、3つの配置パターンを比べられる木取り図メーカー。図は SVG で描画。</dd></div>
+          <div><dt>技術</dt><dd class="case__stack">HTML<i>/</i>CSS<i>/</i>JavaScript<i>/</i>SVG</dd></div>
+        </dl>
+      </div>
+    </article>
 
-        <div class="more">
-          <h3 class="more__h">その他の Webサイト・Webアプリ<small>いずれも個人制作です。作品名からデモを開けます。</small></h3>
-          <ul class="ww" id="webWorks"></ul>
+      <div class="works__more">
+        <h3 class="sub-h">Other Works<small>その他の Web 作品（個人制作）</small></h3>
+        <ul class="idx-list">
+        <li class="rv"><a class="idx" href="https://nisnek.github.io/portfolio/works/tasklane/index.html" target="_blank" rel="noopener">
+          <span class="idx__no">04</span>
+          <span class="idx__thumb"><img src="assets/img/shots/tasklane-thumb.webp" width="720" height="450" alt="Tasklane のダッシュボード" loading="lazy" decoding="async"></span>
+          <span class="idx__main"><span class="idx__title">Tasklane</span><span class="idx__type">タスク管理アプリ</span><span class="idx__text">ダッシュボード・ボード・カレンダーを1つに。削除しても「元に戻す」で戻せる安心感にこだわりました。</span></span>
+          <span class="idx__stack">React / TypeScript</span>
+          <span class="idx__year">2026</span>
+          <span class="idx__go">デモ<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></span>
+        </a></li>
+        <li class="rv"><a class="idx" href="https://nisnek.github.io/portfolio/works/lumina/index.html" target="_blank" rel="noopener">
+          <span class="idx__no">05</span>
+          <span class="idx__thumb"><img src="assets/img/shots/lumina-thumb.webp" width="720" height="450" alt="LUMINA CINEMAS のトップ。映画館の客席の写真" loading="lazy" decoding="async"></span>
+          <span class="idx__main"><span class="idx__title">LUMINA CINEMAS</span><span class="idx__type">映画館の公式サイト</span><span class="idx__text">作品選びから座席指定まで6ステップで進むチケット購入。映写の光をモチーフにした配色。</span></span>
+          <span class="idx__stack">HTML / CSS / JavaScript</span>
+          <span class="idx__year">2026</span>
+          <span class="idx__go">デモ<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></span>
+        </a></li>
+        <li class="rv"><a class="idx" href="https://nisnek.github.io/portfolio/works/royal/index.html" target="_blank" rel="noopener">
+          <span class="idx__no">06</span>
+          <span class="idx__thumb"><img src="assets/img/shots/royal-thumb.webp" width="720" height="450" alt="THE ROYAL のトップ。ホテルのロビーの写真と空室検索" loading="lazy" decoding="async"></span>
+          <span class="idx__main"><span class="idx__title">THE ROYAL</span><span class="idx__type">ホテルの公式サイト</span><span class="idx__text">学校課題のサイトを、空室検索から予約・キャンセルまで操作できるサイトに作り直しました。</span></span>
+          <span class="idx__stack">HTML / CSS / JavaScript</span>
+          <span class="idx__year">2026</span>
+          <span class="idx__go">デモ<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></span>
+        </a></li>
+        <li class="rv"><a class="idx" href="https://nisnek.github.io/portfolio/works/kasane/index.html" target="_blank" rel="noopener">
+          <span class="idx__no">07</span>
+          <span class="idx__thumb"><img src="assets/img/shots/kasane-thumb.webp" width="720" height="450" alt="KASANE のトップ。「Layers of Quiet.」のコピーとモデルの写真" loading="lazy" decoding="async"></span>
+          <span class="idx__main"><span class="idx__title">KASANE</span><span class="idx__type">アパレルの EC サイト</span><span class="idx__text">写真と余白で世界観を見せるページと、操作性を優先する一覧・購入手続きで強弱を切り替えました。</span></span>
+          <span class="idx__stack">HTML / CSS / JavaScript</span>
+          <span class="idx__year">2026</span>
+          <span class="idx__go">デモ<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></span>
+        </a></li>
+        <li class="rv"><a class="idx" href="https://nisnek.github.io/portfolio/works/harunoki/index.html" target="_blank" rel="noopener">
+          <span class="idx__no">08</span>
+          <span class="idx__thumb"><img src="assets/img/shots/harunoki-thumb.webp" width="720" height="450" alt="ハルノキのトップ。深い緑の背景に縦書きのコピー" loading="lazy" decoding="async"></span>
+          <span class="idx__main"><span class="idx__title">ハルノキ</span><span class="idx__type">コーヒー店の公式サイト</span><span class="idx__text">メニュー・今日の営業・混み具合と豆の通販を1ページに。縦書きのコピーと深い緑で落ち着いた時間を表現。</span></span>
+          <span class="idx__stack">HTML / CSS / JavaScript</span>
+          <span class="idx__year">2026</span>
+          <span class="idx__go">デモ<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></span>
+        </a></li>
+        </ul>
 
-          <h3 class="more__h">実務での制作・取り組み<small>株式会社mela・株式会社エイジェックでの業務から。</small></h3>
-          <ul class="ot" id="jobWorks"></ul>
-
-          <h3 class="more__h">個人開発：iPhone ゲーム</h3>
-          <div id="mx"></div>
+        <div class="works__cols">
+          <div>
+            <h3 class="sub-h">At Work<small>実務での制作</small></h3>
+            <ul class="jw">
+          <li><p class="jw__org">株式会社mela</p><h4 class="jw__t">Webサイトの更新・改善</h4><p class="jw__d">コンテンツの企画・更新と、アクセス数などの数値に基づく改善。インタビュー記事の取材・制作も担当。</p></li>
+          <li><p class="jw__org">株式会社mela</p><h4 class="jw__t">ロゴ・店頭ポスター・キービジュアル</h4><p class="jw__d">Photoshop・Illustrator でのデザイン制作と、提案資料の作成補助。</p><a class="tlink" href="assets/img/works/kakigori-full.jpg">制作例：かき氷の店頭看板<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><p class="jw__org">株式会社エイジェック</p><h4 class="jw__t">生成AIを活用した業務改善ツール</h4><p class="jw__d">システム運用・保守の現場で、繰り返し作業の手間に気づき、自主的に企画・制作。</p></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-h">Personal<small>個人開発</small></h3>
+            <div class="pa">
+              <p class="jw__org">iPhone 向けオンラインゲーム・2026</p>
+              <h4 class="jw__t">MAKURIX</h4>
+              <p class="jw__d">オンラインゲームを個人で企画・制作し、App Store で公開しました。自分で考えたものを、実際に人が使えるサービスとして形にした経験です。</p>
+              <a class="tlink" href="https://apps.apple.com/jp/app/makurix-3d%E7%AB%B6%E8%BC%AA%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0/id6830153708" target="_blank" rel="noopener">App Store で見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">（新しいタブで開きます）</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- HOW I WORK -->
-    <section class="sec sec--dark" id="how">
-      <h2 class="sec__label"><b>03</b>Process<small>仕事の進め方</small></h2>
+    <!-- ============ PROCESS ============ -->
+    <section class="sec sec--dark" id="process" aria-labelledby="h-process">
+      <h2 class="sec__label" id="h-process"><b>03</b>Process<small>仕事の進め方</small></h2>
       <div class="sec__body">
-        <div class="how__hd">
-          <div><p class="big">作って終わり、<br>にしない。</p>
-            <p class="how__lead">見た目だけでなく、使う人にとっての分かりやすさと、公開後の改善まで考えて進めます。</p></div>
-          <svg class="scene how__ill" viewBox="0 0 300 200" aria-hidden="true" id="howIll"></svg>
+        <p class="big rv">作って終わり、<br>にしない。</p>
+        <p class="process__lead rv">見た目だけでなく、使う人にとっての分かりやすさと、公開後の改善まで考えて進めます。</p>
+        <ol class="steps">
+          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" cx="34" cy="34" r="18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M47 47l18 18"/></svg><span class="step__n">01</span><h3>課題・目的を理解する</h3><p>誰が、何のために使うのかを最初に決めます。Maison Lueur では、店舗業務の流れを書き出すところから始めました。</p></li>
+          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M40 22c-8-5-18-6-28-5v44c10-1 20 0 28 5 8-5 18-6 28-5V17c-10-1-20 0-28 5z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M40 22v44"/></svg><span class="step__n">02</span><h3>情報を整理し、設計する</h3><p>ページ構成と画面の流れ、データの形を決めます。TEKOBA は利用者の行動の順に全15ページを組み立てました。</p></li>
+          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" x="8" y="14" width="64" height="48" rx="6"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M30 34l-8 8 8 8M50 34l8 8-8 8M43 30l-6 24"/></svg><span class="step__n">03</span><h3>デザイン・実装</h3><p>配色・書体・余白のルールを先に決め、その意図を崩さずに実装します。</p></li>
+          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" x="14" y="10" width="50" height="62" rx="6"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M24 30l5 5 9-10M24 52l5 5 9-10M46 32h8M46 54h8"/></svg><span class="step__n">04</span><h3>動作を確かめる</h3><p>エラーや空の状態まで確認します。Tasklane では 39 項目の E2E テストを書きました。</p></li>
+          <li class="rv"><svg class="step__ico" viewBox="0 0 80 80" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M62 32A24 24 0 0 0 18 30"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M18 48a24 24 0 0 0 44 2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M62 18v14H48M18 62V48h14"/></svg><span class="step__n">05</span><h3>公開・改善</h3><p>GitHub Pages で公開し、気づいた点を直し続けます。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CAREER ============ -->
+    <section class="sec" id="career" aria-labelledby="h-career">
+      <h2 class="sec__label" id="h-career"><b>04</b>Career<small>経歴</small></h2>
+      <div class="sec__body">
+        <h3 class="sub-h">職務経歴<small>実務</small></h3>
+        <p class="note">経験社数 3社 ／ システム運用・保守 1年2か月・Web運用・デザイン 1年10か月・接客・販売 2年8か月（期間は一部重複）</p>
+        <ol class="jobs">
+          <li class="job rv">
+            <p class="job__period">2025.08 — 2026.09<span>正社員</span></p>
+            <div class="job__main">
+              <h4 class="job__co">株式会社エイジェック</h4>
+              <p class="job__role">システム運用・保守（NTTドコモソリューションズ株式会社に常駐）</p>
+              <ul class="job__pts"><li>社内システムの稼働監視・定常運用、夜間のシステム更新</li><li>障害時の一次対応と、関係者への報告・情報共有</li><li>生成AIを活用した業務改善ツールを自主的に制作</li></ul>
+              <p class="job__gain"><b>今の制作に活きていること</b>手順を確かめる慎重さは、公開前の動作確認や自動テストを書く習慣に活きています。</p>
+            </div>
+          </li>
+          <li class="job rv">
+            <p class="job__period">2023.10 — 2025.07<span>アルバイト → インターン → 契約社員</span></p>
+            <div class="job__main">
+              <h4 class="job__co">株式会社mela</h4>
+              <p class="job__role">Web運用・マーケティング・デザイン</p>
+              <ul class="job__pts"><li>クライアントの Webサイトのコンテンツ企画・更新と、数値に基づく改善</li><li>インタビュー記事の取材・制作</li><li>ロゴ・店頭ポスターなどのデザイン制作、提案資料の作成補助</li></ul>
+              <p class="job__gain"><b>今の制作に活きていること</b>見た目だけでなく「使われて成果につながるか」を基準に画面を考えるようになりました。</p>
+            </div>
+          </li>
+          <li class="job rv">
+            <p class="job__period">2022.05 — 2024.12<span>パート・アルバイト</span></p>
+            <div class="job__main">
+              <h4 class="job__co">スターバックス コーヒー ジャパン株式会社</h4>
+              <p class="job__role">リザーブストアでの接客・販売、トレーナー、時間帯責任者（SSV）</p>
+              <ul class="job__pts"><li>コーヒーの専門知識を活かした商品提案</li><li>トレーナーとして新人の育成</li><li>SSV としてスタッフの配置と店舗運営を担当</li></ul>
+              <p class="job__gain"><b>今の制作に活きていること</b>お客様がどこで迷うかを先に考える経験が、手順を段階に分ける画面設計に活きています。</p>
+            </div>
+          </li>
+        </ol>
+        <div class="career__cols">
+          <div><h3 class="sub-h">個人開発</h3><ul class="rows"><li><span class="row__y">2026</span><span class="row__t">Webアプリケーション・Webサイト 8点を制作し、GitHub Pages で公開</span></li><li><span class="row__y">2026.11</span><span class="row__t">オンラインゲーム MAKURIX を個人で制作し、App Store で公開</span></li></ul></div>
+          <div><h3 class="sub-h">受賞</h3><ul class="rows"><li><span class="row__y">2024.03</span><span class="row__t"><b class="award__rank">金賞（最優秀賞）</b>三大都市（名古屋・大阪・東京）合同大会 Webコンペティション<small>大高緑地の観光サイトで受賞</small></span></li><li><span class="row__y">2023.12</span><span class="row__t"><b class="award__rank">銅賞</b>学内大会 チーム開発プロジェクト</span></li></ul></div>
+          <div><h3 class="sub-h">学歴</h3><ul class="rows"><li><span class="row__y">2022.03</span><span class="row__t">享栄高等学校 卒業</span></li><li><span class="row__y">2022.04</span><span class="row__t">HAL名古屋 基本情報処理学科 入学</span></li><li><span class="row__y">2024.11</span><span class="row__t">同校 中途退学（Web・マーケティングの実務に専念するため）</span></li></ul></div>
         </div>
-        <ol class="steps" id="steps"></ol>
       </div>
     </section>
 
-    <!-- CAREER -->
-    <section class="sec" id="career">
-      <h2 class="sec__label"><b>04</b>Career<small>職務経歴・個人開発・受賞・学歴</small></h2>
+    <!-- ============ SKILLS ============ -->
+    <section class="sec" id="skills" aria-labelledby="h-skills">
+      <h2 class="sec__label" id="h-skills"><b>05</b>Skills<small>対応できる業務と技術</small></h2>
       <div class="sec__body">
-        <h3 class="h3 h3--first">職務経歴（実務）</h3>
-        <p class="note" id="careerNote"></p>
-        <ol class="jobs" id="jobs"></ol>
-        <h3 class="h3">個人開発</h3>
-        <ol class="tl tl--pd" id="personal"></ol>
-        <h3 class="h3">受賞</h3>
-        <div class="awards" id="awards"></div>
-        <h3 class="h3">学歴</h3>
-        <ol class="tl" id="edu"></ol>
+        <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li><li><span class="lv lv--sch">学校</span>専門学校の課題・コンペで使用</li></ul>
+        <ol class="skills">
+          <li class="sk rv">
+            <p class="sk__no">01</p>
+            <h3 class="sk__en">Web Design</h3>
+            <p class="sk__ja">Webデザイン</p>
+            <p class="sk__task">サイトのコンセプト設計、配色・書体・レイアウト、PC・スマートフォンの画面デザイン、グラフィック制作</p>
+            <ul class="sk__items"><li><span>Web・UI デザイン</span><span class="sk__lv"><span class="lv lv--own">個人制作</span><span class="lv lv--sch">学校</span></span></li><li><span>レスポンシブデザイン</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li><li><span>Photoshop / Illustrator</span><span class="sk__lv"><span class="lv lv--job">実務</span></span></li></ul>
+          </li>
+          <li class="sk rv">
+            <p class="sk__no">02</p>
+            <h3 class="sk__en">Frontend</h3>
+            <p class="sk__ja">フロントエンド開発</p>
+            <p class="sk__task">デザインをもとにしたコーディング、絞り込み・検索・カート・入力チェックなどの画面機能</p>
+            <ul class="sk__items"><li><span>HTML / CSS</span><span class="sk__lv"><span class="lv lv--own">個人制作</span><span class="lv lv--sch">学校</span></span></li><li><span>JavaScript</span><span class="sk__lv"><span class="lv lv--own">個人制作</span><span class="lv lv--sch">学校</span></span></li><li><span>jQuery</span><span class="sk__lv"><span class="lv lv--sch">学校</span></span></li></ul>
+          </li>
+          <li class="sk rv">
+            <p class="sk__no">03</p>
+            <h3 class="sk__en">Web Application</h3>
+            <p class="sk__ja">Webアプリケーション制作</p>
+            <p class="sk__task">業務の流れを整理した画面設計、状態管理を含むアプリの実装、管理画面とデータベース、自動テスト</p>
+            <ul class="sk__items"><li><span>React / TypeScript</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li><li><span>Tailwind CSS</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li><li><span>Node.js / SQLite</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li><li><span>Playwright</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li></ul>
+          </li>
+          <li class="sk rv">
+            <p class="sk__no">04</p>
+            <h3 class="sk__en">Operation</h3>
+            <p class="sk__ja">運用・改善</p>
+            <p class="sk__task">Webサイトの更新と数値に基づく改善、システムの監視・定常運用と障害時の一次対応、作業の効率化</p>
+            <ul class="sk__items"><li><span>Webサイトの更新・改善</span><span class="sk__lv"><span class="lv lv--job">実務</span></span></li><li><span>システム運用・保守</span><span class="sk__lv"><span class="lv lv--job">実務</span></span></li><li><span>生成AI の活用</span><span class="sk__lv"><span class="lv lv--job">実務</span><span class="lv lv--own">個人制作</span></span></li><li><span>Git / GitHub</span><span class="sk__lv"><span class="lv lv--own">個人制作</span></span></li></ul>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="sec sec--wide skl" id="skills">
-      <h2 class="sec__label"><b>05</b>Skills<small>技術とできること</small></h2>
-      <div class="sec__body">
-        <div class="skl__hd">
-          <p class="skl__title">デザインから実装、<br>公開後の<em>改善</em>まで。</p>
-          <div><svg class="scene skl__ill" viewBox="0 0 300 200" aria-hidden="true" id="sklIll"></svg>
-          <p class="skl__lead">対応できる業務ごとに、使っている技術と、それを実務・個人制作・学校のどこで使ったかをまとめています。</p>
-          <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li><li><span class="lv lv--sch">学校</span>専門学校の課題・コンペで使用</li></ul></div>
-        </div>
-      </div>
-      <div class="skl__marq" aria-hidden="true"><div id="sklMarq"></div></div>
-      <div class="sec__body">
-        <ol class="skl__grid" id="skillsBox"></ol>
-        <p class="certs" id="skillsOther"></p>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <svg class="contact__ill" viewBox="0 0 400 200" aria-hidden="true"><path d="M10 170 C 90 170, 110 60, 200 90 S 300 150, 340 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(330 22) rotate(-20)"><path d="M0 18 L52 0 L34 46 L24 28 Z" fill="#fff"/><path d="M24 28 L52 0" stroke="#B93A0A" stroke-width="2"/><path d="M24 28 L22 42 L30 34" fill="#fff" opacity=".7"/></g></svg>
-      <h2 class="sec__label"><b>06</b>Contact<small>お問い合わせ</small></h2>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="h-contact">
+      <h2 class="sec__label" id="h-contact"><b>06</b>Contact<small>お問い合わせ</small></h2>
       <p class="contact__title">一緒に、<br>なにかつくりませんか。</p>
-      <p class="contact__txt">次のようなご連絡を、メールでお待ちしています。</p>
-      <ul class="contact__purpose" id="purposes"></ul>
-      <a class="contact__mail" id="mail"><span id="mailTxt"></span><i>→</i></a>
-      <div class="contact__sub">
-        <a class="cbtn" id="mail2">メールを送る</a>
-        <button class="cbtn" id="copy" type="button">アドレスをコピー</button>
-        <a class="cbtn" id="gh" target="_blank" rel="noopener">GitHub ↗</a>
+      <p class="contact__txt">採用に関するご連絡・カジュアル面談のご依頼・Web制作のご相談など、メールでお気軽にご連絡ください。</p>
+      <a class="contact__mail" href="mailto:nisnek0508@gmail.com?subject=%E3%80%90%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%82%92%E8%A6%8B%E3%81%A6%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B"><span>nisnek0508@gmail.com</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="contact__sub">
+        <a class="cbtn" href="mailto:nisnek0508@gmail.com?subject=%E3%80%90%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%82%92%E8%A6%8B%E3%81%A6%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールを送る</a>
+        <button class="cbtn" id="copy" type="button" data-email="nisnek0508@gmail.com" hidden>アドレスをコピー</button>
+        <a class="cbtn" href="https://github.com/NISNEK" target="_blank" rel="noopener">GitHub<span class="sr">（新しいタブで開きます）</span></a>
         <span class="contact__msg" id="copyMsg" role="status" aria-live="polite"></span>
-      </div>
-      <footer class="ft"><span>© <span id="yr"></span> Kenshin Kawagoe</span><span>Built with HTML / CSS / JavaScript</span><a href="#top">Top ↑</a></footer>
+      </p>
+      <footer class="ft"><span>© 2026 Kenshin Kawagoe</span><span>Designed &amp; built with HTML / CSS / JavaScript</span><a href="#top">Top ↑</a></footer>
     </section>
   </main>
 
-  <script src="assets/js/data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
