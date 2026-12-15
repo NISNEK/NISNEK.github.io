@@ -1,133 +1,204 @@
 /* =========================================================
-   Kenshin Kawagoe — Portfolio
-   掲載内容はすべてこのファイルで編集できます
-   （履歴書・職務経歴書の内容をもとに作成）
+   KENSHIN KAWAGOE — Portfolio
+   掲載内容はすべてこのファイルで編集できます。
+   内容は職務経歴書と、各作品の README・説明資料から確認できた事実だけを載せています。
    ========================================================= */
 window.DATA = {
   profile: {
     nameJa: "川越 謙臣", nameKana: "かわごえ けんしん", nameEn: "Kenshin Kawagoe",
-    role: "Engineer / Designer / App Developer",
+    role: "Web Designer / Front-end Developer",
     photo: "assets/img/portrait.jpg",
     birth: "2003-05-08", // 年齢は自動計算
     from: "広島県", base: "岐阜県",
     likes: ["コーヒー", "旅行", "ランニング", "料理"],
-    catch: "課題を見つけて、\n自分の手で形にする。",
-    goal: "AIや自動化の技術で、企業の業務効率化と課題解決に貢献できる DXエンジニア を目指しています。",
-    // 職務要約より
-    intro: "接客・店舗運営、Web運用・マーケティング、システム運用・保守と、異なる分野で実務経験を積んできました。どの仕事でも大切にしてきたのは、与えられた業務をこなすだけでなく、その目的や課題を理解し、自ら考えてより良い結果につなげることです。",
+    goal: "Webデザイナー／フロントエンドエンジニア",
+    catch: "Webデザインと、\nフロントエンド開発。",
+    lead: "企画・設計からデザイン、実装、公開後の改善まで一貫して担当します。React・TypeScript の Web アプリから、HTML・CSS・JavaScript の Web サイトまで制作しています。",
+    // ファーストビューの要点（採用担当者が最初に知りたいこと）
+    points: [
+      { k: "実務", v: "Webサイトの運用・改善とデザイン制作／システム運用・保守" },
+      { k: "制作", v: "Webアプリ・Webサイト 8点（React・TypeScript／HTML・CSS・JavaScript）" },
+      { k: "受賞", v: "三大都市合同 Webコンペ 金賞（最優秀賞）" },
+    ],
+    intro: [
+      "Webデザインとフロントエンド開発を中心に、Webサイト・Webアプリケーションを制作しています。見た目を整えるだけでなく、「使う人が迷わず目的を果たせるか」を軸に、画面の設計から実装、動作確認までを自分で進めてきました。",
+      "株式会社melaでは、クライアントのWebサイトの更新・改善と、ロゴや店頭ポスターのデザインを担当しました。アクセス数を見ながら更新内容を考えるなかで、デザインは使われて成果につながってはじめて意味があると実感しています。その後のシステム運用・保守の仕事では、手順を一つずつ確かめる慎重さと、異常があればすぐに事実を整理して共有する姿勢を身につけました。",
+      "個人では、予約管理システムやタスク管理アプリ、iPhone ゲームなどを、企画から公開まで自分で進めています。",
+    ],
   },
 
-  news: { date: "2026.11.11", text: "個人開発アプリ MAKURIX を App Store で公開しました", url: "https://apps.apple.com/jp/app/makurix-3d%E7%AB%B6%E8%BC%AA%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0/id6830153708" },
-
-  /* ---------- 強み（自己PRより） ---------- */
+  /* ---------- 強み ---------- */
   strengths: [
-    { icon: "spark", title: "課題を見つけ、形にする", text: "目の前の課題に自分は何ができるかを考え、必要な技術は自ら学び、実際に動くものになるまでやり切ります。" },
-    { icon: "people", title: "相手と事業の視点で考える", text: "接客・Web運用の経験から、技術の導入そのものではなく「使う人が何に困っているか」から考えます。" },
-    { icon: "flag", title: "最後まで責任を持つ", text: "完成させて終わりにせず、届けて、公開後も改善を続ける。任された仕事は最後までやり遂げます。" },
+    { icon: "spark", title: "デザインと実装を行き来できる", text: "配色・書体・レイアウトの設計から、React・TypeScript や JavaScript での実装までを担当。デザインの意図を崩さずに、動く画面に落とし込めます。" },
+    { icon: "people", title: "使う人の手順から画面を考える", text: "予約を段階に分ける、選べない枠には理由を表示する、エラーには直し方まで書く。接客の現場で身につけた「相手がどこで迷うか」を先に考える視点を、画面設計に活かしています。" },
+    { icon: "flag", title: "品質と運用まで考える", text: "自動テストで動作を確かめてから公開し、公開後も手直しを続けます。システム運用・保守の経験から、安定して使い続けられることを重視しています。" },
   ],
 
-  /* ---------- 代表作 ---------- */
+  /* ---------- 代表作（3点） ----------
+     目的・課題・担当・使用技術・工夫・実現したことを、作品の説明資料から確認できる範囲で記載 */
   picks: [
     {
-      tag: "個人開発", featured: true, badge: "App Store 配信中",
-      title: "MAKURIX",
-      sub: "iOS向け 3Dオンライン競輪レースゲーム",
-      text: "「自分のアイデアを、本当に誰かが遊べるサービスとして世の中に届けたい」。その一心で、企画・設計から3Dレースとオンライン対戦の実装、テスト、App Storeでの公開まで、すべて一人でやり切りました。初めて扱う技術にも何度もぶつかりましたが、そのたびに調べ、試し、検証を重ねて乗り越えています。公開後もユーザーの声をもとに改善を続け、公式サイトも自分で制作・運用しています。",
-      image: "https://makurix.app/assets/img/ogp.jpg?v=20261110", // 公式サイトのOGP画像
-      imageLink: "https://makurix.app/",
-      lang: [
-        { k: "ゲーム本体（iOSアプリ）", v: ["Unity", "C#"] },
-        { k: "公式サイト makurix.app", v: ["HTML", "CSS", "JavaScript"] },
-        { k: "リリース・運営", v: ["App Store Connect", "SNS運用", "動画制作"] },
-      ],
+      title: "大高緑地", titleJa: "公園の公式サイト（公開サイト＋管理画面）",
+      kind: "個人制作", award: "金賞（最優秀賞）のデザインを発展", year: "2023 → 2026",
+      image: "assets/img/works/park", alt: "大高緑地 公式サイトのトップページ。竹林を見上げた写真に「大高緑地」のタイトル",
+      role: "デザイン（2023）／設計・実装（2026）",
+      purpose: "学生時代に金賞を受賞した観光サイトのデザインを引き継ぎ、実際の公園で運用できる公式サイトにする。",
+      problem: "静的なサイトのままでは、施設やイベントの情報を更新するたびに HTML を直接書き換える必要があった。",
+      design: ["受賞時のデザイン（ローディング演出・縦書きのリード・施設スライダー）を引き継ぎ", "施設案内は種類で絞り込め、園内マップ・イベント・お知らせへ迷わず移動できる構成"],
+      impl: ["外部パッケージを使わず、Node.js 組み込みの SQLite だけで動く管理画面（ログイン・画像アップロード・お問い合わせ管理）", "パスワードのハッシュ化、CSRF 対策、出力のエスケープ、SQL のプレースホルダ、画像の形式チェック", "公開ページから管理操作までを確認する自動テスト"],
+      result: "HTML を書き換えなくても、管理画面から施設・イベント・お知らせを更新できるようにしました。",
+      stack: ["Node.js", "SQLite", "HTML", "CSS", "JavaScript", "jQuery"],
       links: [
-        { label: "App Storeで見る", url: "https://apps.apple.com/jp/app/makurix-3d%E7%AB%B6%E8%BC%AA%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0/id6830153708", main: true },
-        { label: "公式サイトを見る", url: "https://makurix.app/" },
+        { label: "デモを見る", url: "https://nisnek.github.io/portfolio/works/park/index.html", main: true },
+        { label: "受賞時のサイト（2023）", url: "https://nisnek.github.io/works/odaka/index.html" },
+        { label: "ソースコード", url: "https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/park", code: true },
       ],
+      note: "公開中のデモは静的版です。管理画面はサーバー版（Node.js）で動作します。",
     },
     {
-      tag: "Web", award: "金賞（最優秀賞）",
-      title: "大高緑地 観光Webサイト",
-      sub: "三大都市（名古屋・大阪・東京）合同 Webコンペ　金賞＝最優秀賞",
-      text: "「四季によって姿を変える」公園の魅力を、写真の羅列ではなく体験として伝えるサイト。オープニング演出とスクロールアニメーションで訪れる前のワクワク感を演出し、施設情報はカードで整理して迷わない導線にしました。",
-      image: "assets/img/works/odaka-site.jpg",
-      imageLink: "works/odaka/index.html",
-      lang: [{ k: "使用言語", v: ["HTML", "CSS", "JavaScript", "jQuery"] }],
-      links: [{ label: "サイトを見る", url: "works/odaka/index.html", main: true }],
+      title: "Maison Lueur", titleJa: "美容室の予約・受付管理システム",
+      kind: "個人制作", year: "2026",
+      image: "assets/img/works/lueur", alt: "Maison Lueur のお客様向けトップページ。「光をまとう、私だけの髪へ。」のコピーとサロンの写真",
+      role: "業務設計／UIデザイン／実装／テスト",
+      purpose: "「予約 → 確認・確定 → 変更・キャンセル → 来店 → カルテ記録」という美容室の業務の流れを、そのまま画面にする。",
+      problem: "日付・時間・スタッフ・営業時間・メニューの所要時間が絡む予約枠を、重複なく正しく判定すること。",
+      design: ["予約内容を常に表示し、スマートフォンでは「次へ」ボタンを画面下に固定", "予約済み・休業日・スタッフの休みを表示し分け、選べない理由が分かるカレンダー", "入力エラーは項目の直下に、直し方まで書いて表示"],
+      impl: ["予約枠の判定を1つの関数に集約し、予約サイト・管理画面・確定直前の再チェックがすべて同じ判定を通る構成", "予約の重なりを区間の交差で判定し、長時間メニューの途中の枠も確実に予約不可に", "予約ルール 20 項目と追加機能 48 項目の自動テスト"],
+      result: "お客様は空き状況を見ながら5ステップで予約でき、スタッフは予約と顧客情報を1つの管理画面で扱えます。",
+      stack: ["React", "TypeScript", "Tailwind CSS", "esbuild", "D3"],
+      links: [
+        { label: "デモを見る", url: "https://nisnek.github.io/portfolio/works/lueur/index.html", main: true },
+        { label: "ソースコード", url: "https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/lueur", code: true },
+      ],
+      note: "管理画面は、ログイン画面に表示しているデモ用アカウントで試せます。",
     },
     {
-      tag: "デザイン", contain: true,
-      title: "かき氷 店頭看板",
-      sub: "飲食店の販促ツール（株式会社mela）",
-      text: "通りがかった人が一瞬で「食べたい」と思う看板に。シズル感のある写真を大きく使い、「夏限定」の帯で季節感と限定感を演出。価格も一目で分かる情報設計にしました。",
-      image: "assets/img/works/kakigori.jpg",
-      imageLink: "assets/img/works/kakigori-full.jpg",
-      lang: [{ k: "使用ツール", v: ["Photoshop", "Illustrator"] }],
-      links: [{ label: "原寸で見る", url: "assets/img/works/kakigori-full.jpg", main: true }],
+      title: "TEKOBA DIY", titleJa: "DIY 支援 Web サービス",
+      kind: "個人制作", year: "2026",
+      image: "assets/img/works/tekoba", alt: "TEKOBA のトップページ。「つくる時間を、暮らしの楽しみに。」のコピーと木工の写真",
+      role: "企画／UIデザイン／実装",
+      purpose: "DIY を始めたい人が「作品選び → 寸法・材料 → 買い出し → 制作 → 完成」まで迷わず進めるようにする。",
+      problem: "レシピを読むだけでは買い物や作業の段取りにつながらず、計算ツールもばらばらに使うことになりがちなこと。",
+      design: ["「選ぶ → 決める → 買う → 作る → 記録する」の流れを各ページに表示し、次に必要なページへ必ず移動できる構成", "空の状態・入力エラー・保存完了・削除の取り消しなど、操作の結果が分かる表示を全機能でそろえた"],
+      impl: ["木取り図メーカー：切りしろを考慮して3つの配置パターンを計算し、費用・本数・使用率で比較", "フレームワークを使わず、木取り図は SVG を JavaScript で生成し、Canvas で画像として保存", "寸法・買い物・工程の保存データを1か所の計算から共有し、どのページでも材料費と進み具合が一致"],
+      result: "全15ページ・22作品。作品探しから完成記録まで、ひと続きで使えるサービスにしました。",
+      stack: ["HTML", "CSS", "JavaScript", "SVG", "localStorage"],
+      links: [
+        { label: "デモを見る", url: "https://nisnek.github.io/portfolio/works/tekoba/index.html", main: true },
+        { label: "ソースコード", url: "https://github.com/NISNEK/NISNEK.github.io/tree/main/portfolio/works/tekoba", code: true },
+      ],
     },
   ],
 
-  /* ---------- ほかの作品（厳選。feat: true は大きく表示）
-     use: 使用ツール / text: 取り組み ---------- */
-  others: [
-    { cat: "業務改善", feat: true, title: "生成AIによる業務効率化ツール", sub: "システム運用・保守の現場で自主的に企画・制作",
-      use: ["生成AI", "プロンプト設計", "Excel", "PowerPoint", "Word", "業務フロー整理"],
-      text: "毎日くり返される手作業と、人によってやり方が違う確認作業。それを「仕方ない」で終わらせたくありませんでした。業務フローをすべて書き出して課題を洗い出し、生成AIとOfficeツールを組み合わせて、手順そのものを仕組みに置き換えるツールを自主的に企画・制作。業務時間外にも新しい技術を学び、現場で試しては直すを何度も重ね、作業の手間と属人化を減らすことに挑みました。「決められた業務をこなす」から「業務そのものを良くする」へ。今のわたしの軸になった取り組みです。" },
-    { cat: "Web", title: "クライアントサイトの運用・改善", sub: "株式会社mela", use: ["WordPress", "アクセス解析", "コンテンツ企画", "取材・執筆"],
-      text: "作って終わりにせず、アクセス数やユーザーの反応から改善点を洗い出し、次の施策へ。社内インタビュー記事は取材から執筆まで担当し、相手の想いを読み手に届く言葉にすることにこだわりました。" },
-    { cat: "Design", title: "Be ブランドキービジュアル", sub: "株式会社mela", use: ["Photoshop", "Illustrator"],
-      text: "「なりたいを叶える」というブランドの想いを一目で。モノクロ写真にブランドモチーフを花びらのように散らし、凛とした強さとやわらかさを両立させました。" },
-    { cat: "Design", title: "企業ビジョンマップ", sub: "株式会社mela", use: ["Illustrator"],
-      text: "会社のビジョンと価値観を、1枚で伝わるかたちに。読む順番まで設計し、初めて見る人でも迷わず理解できるようにしました。" },
-    { cat: "Design", title: "行動指針ビジュアル", sub: "株式会社mela", use: ["Illustrator", "Photoshop"],
-      text: "毎日目に入る場所に掲示されるからこそ、記憶に残る力強さを。質感のある背景と大きな文字で仕上げました。" },
+  /* ---------- その他の作品：Webサイト・Webアプリ（個人制作） ---------- */
+  webWorks: [
+    { title: "Tasklane", sub: "タスク・プロジェクト管理アプリ", stack: ["React", "TypeScript", "Tailwind CSS", "Playwright"],
+      text: "ダッシュボード・ボード・カレンダー・分析を1つにまとめたタスク管理アプリ。削除しても「元に戻す」で戻せます。Playwright で E2E テスト 39 項目。",
+      url: "https://nisnek.github.io/portfolio/works/tasklane/index.html" },
+    { title: "LUMINA CINEMAS", sub: "映画館の公式サイト", stack: ["HTML", "CSS", "JavaScript", "SVG"],
+      text: "作品 → 上映日 → 上映回 → 座席 → 券種 → 確認の6ステップで進むチケット購入と、7日分の上映スケジュール。",
+      url: "https://nisnek.github.io/portfolio/works/lumina/index.html" },
+    { title: "THE ROYAL", sub: "ホテルの公式サイト", stack: ["HTML", "CSS", "JavaScript"],
+      text: "見た目中心だった学校課題のサイトを、空室検索から予約・確認・キャンセルまで操作できるサイトに作り直しました。",
+      url: "https://nisnek.github.io/portfolio/works/royal/index.html" },
+    { title: "KASANE", sub: "アパレルブランドの EC サイト", stack: ["HTML", "CSS", "JavaScript"],
+      text: "写真と余白で世界観を伝えるページと、操作しやすさを優先する一覧・購入手続きで、デザインの強弱を切り替えました。",
+      url: "https://nisnek.github.io/portfolio/works/kasane/index.html" },
+    { title: "ハルノキ", sub: "コーヒー店の公式サイト", stack: ["HTML", "CSS", "JavaScript", "Python"],
+      text: "メニュー・今日の営業・混み具合と豆の通販を1ページに。写真のクレジット管理などを Python で自動化しました。",
+      url: "https://nisnek.github.io/portfolio/works/harunoki/index.html" },
   ],
+
+  /* ---------- 実務での制作・取り組み ---------- */
+  jobWorks: [
+    { feat: true, cat: "業務改善", title: "生成AIを活用した業務改善ツール", sub: "株式会社エイジェック（システム運用・保守）", use: ["生成AI", "Excel", "PowerPoint"],
+      text: "社内システムの運用・保守で、毎日の繰り返し作業に手間がかかっていることに気づき、生成AIを活用した業務改善ツールを自主的に制作しました。頼まれる前に、気づいた課題を自分で形にした経験で、今の制作の姿勢につながっています。" },
+    { cat: "Web", title: "クライアントサイトの更新・改善", sub: "株式会社mela", use: ["WordPress", "アクセス解析"],
+      text: "Webサイトのコンテンツ企画・更新と、アクセス数などの数値に基づく改善。社内メンバーへのインタビュー記事の取材・制作も担当しました。" },
+    { cat: "Design", title: "かき氷の店頭看板", sub: "株式会社mela", use: ["Photoshop", "Illustrator"], url: "assets/img/works/kakigori-full.jpg", urlLabel: "看板を見る",
+      text: "通りがかった人に一目で伝わるよう、商品写真を大きく使い、季節限定であることと価格がすぐ分かる構成にしました。" },
+    { cat: "Design", title: "ロゴ・ポスター・社内ビジュアル", sub: "株式会社mela", use: ["Photoshop", "Illustrator"],
+      text: "ブランドのキービジュアル、会社のビジョンマップ、行動指針のポスターなどのデザイン制作と、提案資料の作成補助を担当しました。" },
+  ],
+
+  /* ---------- 個人開発：iOS ゲーム ---------- */
+  makurix: {
+    title: "MAKURIX", sub: "iOS 向け 3D オンライン対戦レースゲーム（2026年11月 App Store 公開）",
+    text: "企画・開発から、App Store への申請・公開、公開後のアップデートまでを一人で担当しました。公式サイトも HTML・CSS・JavaScript で制作しています。",
+    image: "https://makurix.app/assets/img/ogp.jpg?v=20261110",
+    stack: [{ k: "ゲーム", v: ["Unity", "C#"] }, { k: "公式サイト", v: ["HTML", "CSS", "JavaScript"] }],
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/jp/app/makurix-3d%E7%AB%B6%E8%BC%AA%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0/id6830153708", main: true },
+      { label: "公式サイト", url: "https://makurix.app/" },
+    ],
+  },
 
   /* ---------- 仕事の進め方 ---------- */
   steps: [
-    { icon: "search", t: "見つける", d: "現場の不便や非効率に目を向け、何が課題かを言葉にする。" },
-    { icon: "book", t: "学ぶ", d: "必要な技術は自分で調べ、試しながら身につける。" },
-    { icon: "code", t: "つくる", d: "設計して、実際に動くもの・使えるものとして形にする。" },
-    { icon: "plane", t: "届ける", d: "使う人の手元まで届けて、はじめて完成と考える。" },
-    { icon: "loop", t: "改善する", d: "反応や数値を見て、公開後も良くし続ける。" },
+    { icon: "search", t: "課題・目的を理解する", d: "誰が、何のために使うのかを最初に決めます。Maison Lueur では、予約から来店後のカルテ記録までの店舗業務の流れを書き出すところから始めました。" },
+    { icon: "book", t: "情報を整理し、設計する", d: "ページ構成と画面の流れ、データの形を決めます。TEKOBA では「選ぶ → 決める → 買う → 作る → 記録する」の流れに沿って全15ページを組み立てました。" },
+    { icon: "code", t: "デザイン・実装", d: "配色・書体・余白のルールを先に決め、デザインの意図を崩さずに実装します。PC とスマートフォンでは操作方法まで切り替えます。" },
+    { icon: "check", t: "動作を確かめる", d: "入力エラーや空の状態など、うまくいかない場合の表示まで確認します。Tasklane では Playwright で 39 項目の E2E テストを書きました。" },
+    { icon: "loop", t: "公開・改善", d: "GitHub Pages で公開し、気づいた点を直し続けます。運用・保守の経験から、公開後も安定して使えることを重視しています。" },
   ],
 
   /* ---------- 職務経歴（職務経歴書より・新しい順） ---------- */
+  careerNote: "実務経験：システム運用・保守 1年2か月／Web運用・デザイン 1年10か月／接客・販売 2年8か月（期間は一部重複）",
   jobs: [
     {
       icon: "server", period: "2025.08 — 2026.09", company: "株式会社エイジェック", type: "正社員",
-      role: "社内システム運用・保守（NTTドコモソリューションズ常駐）",
-      points: ["稼働監視・定常運用、夜間のシステム更新", "遠隔地拠点でのシステム検証、障害時の一次対応", "生成AIとOfficeツールで業務効率化ツールを自主的に企画・制作し、手作業と属人化の削減に挑戦"],
-      use: ["生成AI", "プロンプト設計", "Excel", "PowerPoint", "Word"],
-      gain: "手順を守る正確さと、現場の課題を技術で解決する主体性。",
+      role: "システム運用・保守（NTTドコモソリューションズ株式会社に常駐）",
+      points: ["社内システムの稼働監視・定常運用、夜間のシステム更新、遠隔地拠点での検証", "障害発生時の一次対応と、関係者への報告・情報共有", "繰り返し作業の課題を見つけ、生成AIを活用した業務改善ツールを自主的に制作"],
+      use: ["生成AI", "Excel", "PowerPoint"],
+      gain: "手順を一つずつ確かめる慎重さと、異常が起きたときに事実を整理してすぐ共有する力。",
     },
     {
       icon: "browser", period: "2023.10 — 2025.07", company: "株式会社mela", type: "アルバイト → インターン → 契約社員",
       role: "Web運用・マーケティング・デザイン",
-      points: ["クライアントサイトの運用、数値に基づく改善", "社内インタビュー記事の取材・制作", "ロゴ・店頭ポスターのデザイン、提案資料の作成補助"],
-      use: ["WordPress", "Photoshop", "Illustrator", "PowerPoint", "アクセス解析"],
-      gain: "制作物の先にある、事業の目的と課題から考える視点。",
+      points: ["クライアントの Web サイトのコンテンツ企画・更新と、アクセス数などの数値に基づく改善", "社内メンバーへのインタビュー記事の取材・制作", "ロゴ・店頭ポスターなどのデザイン制作、提案資料の作成補助"],
+      use: ["WordPress", "Photoshop", "Illustrator", "アクセス解析"],
+      gain: "デザインは使われて成果につながってはじめて意味がある、という視点。相手の話を聞いて伝わる形にまとめる力。",
     },
     {
-      icon: "cup", period: "2022.05 — 2024.12", company: "スターバックス コーヒー ジャパン", type: "パート・アルバイト",
-      role: "リザーブストアでの接客・販売",
-      points: ["専用抽出機器の社内資格を取得", "トレーナーとして新人パートナーを育成", "SSV（時間帯責任者）としてチームを統括"],
-      gain: "相手の立場で考え、伝え方を工夫する力。",
+      icon: "cup", period: "2022.05 — 2024.12", company: "スターバックス コーヒー ジャパン株式会社", type: "パート・アルバイト",
+      role: "リザーブストアでの接客・販売、トレーナー、時間帯責任者（SSV）",
+      points: ["専門性の高いコーヒーの知識を活かした商品提案", "トレーナーとして新人の育成", "SSV としてスタッフの配置・休憩・役割分担を判断し、店舗運営とトラブルに対応"],
+      gain: "相手の状況を見て先に動く姿勢。使う人がどこで迷うかを先に考える、画面設計の土台になっています。",
     },
   ],
 
-  /* ---------- スキル（活かせる経験・知識より） ---------- */
+  /* ---------- スキル
+     lv: 実務＝仕事で使用 / 個人制作＝個人の制作・開発で使用 / 学校＝専門学校の課題・コンペで使用 ---------- */
   skills: [
-    { en: "AI & Automation", group: "AI・業務効率化", icon: "spark", note: "現場で自主的に企画・制作", items: ["生成AIの業務活用", "プロンプト設計", "Excel", "PowerPoint", "Word", "業務改善ツール制作", "業務フロー整理", "課題抽出・改善策の検討"] },
-    { en: "Development", group: "開発", icon: "code", note: "iOSアプリを1人でリリース", items: ["Unity", "C#", "HTML", "CSS", "JavaScript", "jQuery", "WordPress", "App Store リリース"] },
-    { en: "Operation", group: "システム運用・保守", icon: "server", note: "実務 1年以上", items: ["稼働監視・定常運用", "夜間システム更新", "システム検証", "障害一次対応", "報告・情報共有"] },
-    { en: "Web & Marketing", group: "Web・マーケティング", icon: "browser", note: "実務 約2年", items: ["サイト運用・改善", "アクセス解析", "記事の取材・執筆", "提案資料の作成補助", "SNS・動画の企画"] },
-    { en: "Design", group: "デザイン", icon: "pen", note: "Webコンペ 金賞（最優秀賞）", items: ["Photoshop", "Illustrator", "ロゴ・ポスター", "Webデザイン", "情報設計"] },
-    { en: "Communication", group: "コミュニケーション", icon: "people", note: "接客 約3年", items: ["接客・顧客対応", "新人育成（トレーナー）", "時間帯責任者（SSV）", "インタビュー"] },
+    { en: "Front-end", group: "フロントエンド", icon: "code", items: [
+      { name: "HTML / CSS", lv: ["個人制作", "学校"], can: "PC・スマートフォン両対応のレイアウトと、座席表や予約カレンダーのように状態がひと目で分かる UI を作れます。" },
+      { name: "JavaScript", lv: ["個人制作", "学校"], can: "フレームワークなしで、データからの画面描画・絞り込み・カート・入力チェック・ブラウザへの保存を実装できます。" },
+      { name: "TypeScript", lv: ["個人制作"], can: "strict モードで型を定義し、予約の重複判定や集計のような間違えられない処理を実装できます。" },
+      { name: "React", lv: ["個人制作"], can: "画面を部品に分けて設計し、状態管理を含むアプリ（予約システム・タスク管理）を作れます。" },
+      { name: "Tailwind CSS", lv: ["個人制作"], can: "色・余白・書体をデザイントークンとして決め、画面全体の見た目を統一できます。" },
+      { name: "jQuery", lv: ["学校"], can: "金賞を受賞した観光サイトのスライダーや演出で使用しました。" },
+    ] },
+    { en: "Design", group: "デザイン", icon: "pen", items: [
+      { name: "Web・UI デザイン", lv: ["個人制作", "学校"], can: "作品ごとにコンセプトを決め、配色・書体・レイアウトを一貫させます。予約や購入は段階に分け、迷わない手順を設計します。" },
+      { name: "Photoshop / Illustrator", lv: ["実務"], can: "ロゴ・店頭ポスター・キービジュアルなどを制作しました（株式会社mela）。" },
+    ] },
+    { en: "Back-end & Tools", group: "バックエンド・ツール", icon: "spark", items: [
+      { name: "Node.js / SQLite", lv: ["個人制作"], can: "管理画面とデータベースを構築し、パスワードのハッシュ化や CSRF 対策も実装しました。" },
+      { name: "Git / GitHub", lv: ["個人制作"], can: "ソースを管理し、このポートフォリオと全作品のデモを GitHub Pages で公開しています。" },
+      { name: "Playwright", lv: ["個人制作"], can: "登録・編集・削除などの操作を自動で確かめる E2E テストを書いています。" },
+      { name: "Python", lv: ["個人制作"], can: "写真のクレジットや画像の一括生成など、更新作業を自動化するツールを作りました。" },
+      { name: "Unity / C#", lv: ["個人制作"], can: "iPhone ゲーム MAKURIX（3D レース・オンライン対戦）を開発し、App Store で公開しました。" },
+    ] },
+    { en: "Operation & Web", group: "運用・改善", icon: "server", items: [
+      { name: "システム運用・保守", lv: ["実務"], can: "稼働監視・定常運用、夜間のシステム更新、障害時の一次対応と報告を担当しました。" },
+      { name: "Webサイトの更新・改善", lv: ["実務"], can: "コンテンツの企画・更新と、アクセス数などの数値に基づく改善を担当しました。" },
+      { name: "生成AIの業務活用", lv: ["実務", "個人制作"], can: "業務改善ツールの制作や、調査・問題の切り分けに活用しています。" },
+      { name: "接客・新人育成", lv: ["実務"], can: "トレーナーとして新人を育成し、時間帯責任者として店舗運営を担当しました。" },
+    ] },
   ],
 
   awards: [
-    { rank: "金賞", sub: "最優秀賞", date: "2024.03", title: "三大都市（名古屋・大阪・東京）合同大会 Webコンペティション", gold: true },
+    { rank: "金賞", sub: "最優秀賞", date: "2024.03", title: "三大都市（名古屋・大阪・東京）合同大会 Webコンペティション", note: "大高緑地の観光サイトで受賞。このデザインを引き継いで公式サイトに発展させました。", gold: true },
     { rank: "銅賞", sub: "", date: "2023.12", title: "学内大会 チーム開発プロジェクト" },
   ],
 
@@ -137,5 +208,10 @@ window.DATA = {
     { y: "2024.11", t: "同校 中途退学（Web・マーケティングの実務に専念するため）" },
   ],
 
-  contact: { email: "nisnek0508@gmail.com" },
+  contact: {
+    email: "nisnek0508@gmail.com",
+    subject: "【ポートフォリオを見て】お問い合わせ",
+    purposes: ["採用に関するご連絡", "カジュアル面談のご依頼", "Web制作のご相談"],
+    github: "https://github.com/NISNEK",
+  },
 };

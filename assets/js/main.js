@@ -23,6 +23,7 @@
     server: `${blob(48, 44)}<rect ${S} x="14" y="10" width="52" height="18" rx="4"/><rect ${S} x="14" y="32" width="52" height="18" rx="4"/><path ${S} d="M22 19h0M30 19h0M22 41h0M30 41h0M46 19h12M46 41h12M40 50v12M24 66h32"/>`,
     browser: `${blob(50, 46)}<rect ${S} x="8" y="12" width="64" height="50" rx="6"/><path ${S} d="M8 22h64M14 17h0M20 17h0"/><path ${S} d="M18 52l12-12 8 7 14-15 10 8"/>`,
     pen: `${blob(44, 44)}<path ${S} d="M54 10l16 16-36 36H18V46z"/><path ${S} d="M46 18l16 16"/><path ${S} d="M18 62l-8 8"/>`,
+    check: `${blob(40, 44)}<rect ${S} x="12" y="10" width="50" height="62" rx="6"/><path ${S} d="M24 10v-2h26v2"/><path ${S} d="M22 30l5 5 9-10M22 52l5 5 9-10M44 32h10M44 54h10"/>`,
     cup: `${blob(38, 46)}<path ${S} d="M14 32h42v14a18 18 0 0 1-18 18h-6a18 18 0 0 1-18-18z"/><path ${S} d="M56 36h4a8 8 0 0 1 0 16h-5"/><path ${S} d="M26 22c-3-4 3-6 0-10M36 22c-3-4 3-6 0-10M46 22c-3-4 3-6 0-10M10 70h52"/>`,
   };
   /* 大きめのシーンイラスト */
@@ -65,58 +66,88 @@
   $("#photo").src = P.photo;
   $("#heroRole").textContent = P.role;
   $("#catch").innerHTML = esc(P.catch).replace("\n", "<br>");
-  $("#goal").innerHTML = esc(P.goal).replace("DXエンジニア", "<b>DXエンジニア</b>");
-  $("#news").href = D.news.url; $("#newsTxt").textContent = `${D.news.date}　${D.news.text}`;
+  $("#lead").textContent = P.lead;
+  $("#heroPts").innerHTML = P.points.map(p => `<div><dt>${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join("");
 
   /* ---------- about ---------- */
-  $("#intro").textContent = P.intro;
+  $("#intro").innerHTML = P.intro.map((t, i) => `<p class="${i ? "intro__p" : "lead"}">${esc(t)}</p>`).join("");
   $("#facts").innerHTML = [
-    ["Name", `${P.nameJa}<small>${P.nameKana}</small>`], ["Birth", `${P.birth.replace(/-/g, ".")}<small>${age(P.birth)}歳</small>`], ["From / Base", `${P.from} ／ ${P.base}`],
-    ["Likes", P.likes.join("・")], ["Goal", "DXエンジニア"],
+    ["Name", `${esc(P.nameJa)}<small>${esc(P.nameKana)}</small>`], ["Birth", `${P.birth.replace(/-/g, ".")}<small>${age(P.birth)}歳</small>`],
+    ["From / Base", `${esc(P.from)} ／ ${esc(P.base)}`], ["Likes", P.likes.map(esc).join("・")], ["目指す職種", esc(P.goal)],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("#str").innerHTML = D.strengths.map((s, i) => `<li class="rv">${icon(s.icon)}<span class="n">${pad(i + 1)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("");
 
-  /* ---------- works ---------- */
-  const O = D.others;
-
-  const visual = p => p.featured ? `
-      <a class="pick__img mxv" href="${esc(p.imageLink)}"${ext(p.imageLink)} data-fallback="${esc(p.title)}" aria-label="${esc(p.title)} 公式サイトを見る">
-        <img class="mxv__bg" src="${esc(p.image)}" alt="">
-        <span class="mxv__logo"><img src="${esc(p.image)}" alt="${esc(p.title)}"></span>
-        ${p.badge ? `<span class="mxv__badge"><i></i>${esc(p.badge)}</span>` : ""}
-      </a>` : `
-      <a class="pick__img${p.contain ? " contain" : ""}" href="${esc(p.imageLink)}"${ext(p.imageLink)} data-fallback="${esc(p.title)}" aria-label="${esc(p.title)}を見る">
-        <img src="${esc(p.image)}" alt="${esc(p.title)}">
-        ${p.award ? `<span class="seal"><b>金賞</b><small>最優秀賞</small></span>` : ""}
-      </a>`;
-  $("#picks").innerHTML = D.picks.map((p, i) => `
-    <article class="pick rv${p.featured ? " pick--feat" : ""}${i === 2 ? " pick--rev" : ""}">
+  /* ---------- works：代表作 ---------- */
+  const chips = a => a.map(v => `<span class="chip">${esc(v)}</span>`).join("");
+  const li = a => a.map(t => `<li>${esc(t)}</li>`).join("");
+  const btnTag = l => `<a class="btn${l.main ? " btn--main" : ""}${l.code ? " btn--code" : ""}" href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}<i>↗</i></a>`;
+  $("#picks").innerHTML = D.picks.map((p, i) => {
+    const demo = p.links.find(l => l.main);
+    return `
+    <article class="pick rv${i % 2 ? " pick--rev" : ""}" aria-labelledby="pk${i}">
       <span class="pick__big" aria-hidden="true">${pad(i + 1)}</span>
-      ${visual(p)}
+      <a class="pick__img" href="${esc(demo.url)}"${ext(demo.url)} aria-label="${esc(p.title)} のデモを開く（新しいタブ）">
+        <img src="${esc(p.image)}-800.webp" srcset="${esc(p.image)}-800.webp 800w, ${esc(p.image)}-1280.webp 1280w" sizes="(max-width: 1024px) 92vw, 52vw" width="1280" height="800" alt="${esc(p.alt)}" loading="lazy" decoding="async">
+        ${p.award ? `<span class="seal"><b>金賞</b><small>最優秀賞</small></span>` : ""}
+      </a>
       <div class="pick__body">
-        <p class="pick__no">${pad(i + 1)} / ${pad(D.picks.length)}<span class="tag">${esc(p.tag)}</span>${p.award ? `<span class="aw aw--gold">${esc(p.award)}</span>` : ""}${p.featured ? `<span class="aw">企画〜リリースまで 1人</span>` : ""}</p>
-        <h3>${esc(p.title)}</h3>
-        <p class="pick__sub">${esc(p.sub)}</p>
-        <p class="pick__text">${esc(p.text)}</p>
-        <div class="pick__side">
-          <dl class="stack">${p.lang.map(g => `<div><dt>${esc(g.k)}</dt><dd>${g.v.map(v => `<span class="chip">${esc(v)}</span>`).join("")}</dd></div>`).join("")}</dl>
-          <div class="btns">${p.links.map(l => `<a class="btn${l.main ? " btn--main" : ""}" href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}<i>↗</i></a>`).join("")}</div>
-        </div>
+        <p class="pick__no">${pad(i + 1)} / ${pad(D.picks.length)}<span class="tag">${esc(p.kind)}</span><span class="tag tag--y">${esc(p.year)}</span>${p.award ? `<span class="aw aw--gold">${esc(p.award)}</span>` : ""}</p>
+        <h3 id="pk${i}">${esc(p.title)}</h3>
+        <p class="pick__sub">${esc(p.titleJa)}</p>
+        <dl class="case">
+          <div><dt>担当</dt><dd>${esc(p.role)}</dd></div>
+          <div><dt>目的</dt><dd>${esc(p.purpose)}</dd></div>
+          <div><dt>課題</dt><dd>${esc(p.problem)}</dd></div>
+        </dl>
+        <div class="btns">${p.links.map(btnTag).join("")}</div>
       </div>
-    </article>`).join("");
-  document.querySelectorAll(".pick__img img").forEach(img => img.addEventListener("error", () => img.closest(".pick__img").classList.add("noimg")));
+      <div class="pick__detail">
+        <div><h4>デザインの工夫</h4><ul class="dots">${li(p.design)}</ul></div>
+        <div><h4>実装の工夫</h4><ul class="dots">${li(p.impl)}</ul></div>
+        <div class="pick__res"><h4>実現したこと</h4><p>${esc(p.result)}</p>
+          <h4>使用技術</h4><p class="pick__stack">${chips(p.stack)}</p>
+          ${p.note ? `<p class="pick__note">※${esc(p.note)}</p>` : ""}</div>
+      </div>
+    </article>`;
+  }).join("");
 
-  $("#list").innerHTML = O.map(o => `
+  /* ---------- works：その他 ---------- */
+  $("#webWorks").innerHTML = D.webWorks.map(w => `
+    <li class="rv"><a class="ww__a" href="${esc(w.url)}"${ext(w.url)}>
+      <span class="ww__t"><b>${esc(w.title)}</b><small>${esc(w.sub)}</small></span>
+      <span class="ww__d">${esc(w.text)}</span>
+      <span class="ww__s">${w.stack.map(v => `<em>${esc(v)}</em>`).join("")}</span>
+      <span class="ww__go">デモを開く ↗</span></a></li>`).join("");
+  $("#jobWorks").innerHTML = D.jobWorks.map(o => `
     <li class="rv${o.feat ? " ot--feat" : ""}">${o.feat ? scene("auto", "ot__ill") : ""}<p class="ot__h"><i>${esc(o.cat)}</i><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></p>
       <p class="ot__t">${esc(o.text)}</p>
-      <p class="ot__u"><span>使用</span>${o.use.map(u => `<em>${esc(u)}</em>`).join("")}</p></li>`).join("");
+      <p class="ot__u"><span>使用</span>${o.use.map(u => `<em>${esc(u)}</em>`).join("")}</p>
+      ${o.url ? `<p class="ot__l"><a href="${esc(o.url)}"${ext(o.url)}>${esc(o.urlLabel)} ↗</a></p>` : ""}</li>`).join("");
+  const M = D.makurix;
+  $("#mx").innerHTML = `
+    <div class="mx rv">
+      <a class="pick__img mxv" href="${esc(M.links[1].url)}"${ext(M.links[1].url)} data-fallback="${esc(M.title)}" aria-label="MAKURIX 公式サイトを開く（新しいタブ）">
+        <img class="mxv__bg" src="${esc(M.image)}" alt="" loading="lazy">
+        <span class="mxv__logo"><img src="${esc(M.image)}" alt="MAKURIX" loading="lazy"></span>
+        <span class="mxv__badge"><i></i>App Store 配信中</span>
+      </a>
+      <div class="mx__body">
+        <p class="pick__no"><span class="tag">個人開発</span></p>
+        <h4 class="mx__t">${esc(M.title)}</h4><p class="pick__sub">${esc(M.sub)}</p>
+        <p class="mx__d">${esc(M.text)}</p>
+        <dl class="stack">${M.stack.map(g => `<div><dt>${esc(g.k)}</dt><dd>${chips(g.v)}</dd></div>`).join("")}</dl>
+        <div class="btns">${M.links.map(btnTag).join("")}</div>
+      </div>
+    </div>`;
+  document.querySelectorAll(".mxv img").forEach(img => img.addEventListener("error", () => img.closest(".pick__img").classList.add("noimg")));
 
-  /* ---------- how I work ---------- */
+  /* ---------- process ---------- */
   $("#howIll").innerHTML = SCENE.path;
   $("#sklIll").innerHTML = SCENE.tools;
   $("#steps").innerHTML = D.steps.map((s, i) => `<li class="rv">${icon(s.icon)}<span class="n">${pad(i + 1)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
 
   /* ---------- career ---------- */
+  $("#careerNote").textContent = D.careerNote;
   $("#jobs").innerHTML = D.jobs.map(j => `
     <li class="job rv">
       <div class="job__ill">${icon(j.icon)}</div>
@@ -124,31 +155,35 @@
         <p class="job__p">${esc(j.period)}<span>${esc(j.type)}</span></p>
         <h3>${esc(j.company)}</h3>
         <p class="job__r">${esc(j.role)}</p>
-        <ul>${j.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+        <ul>${li(j.points)}</ul>
         ${j.use ? `<p class="job__u"><span>使用</span>${j.use.map(u => `<em>${esc(u)}</em>`).join("")}</p>` : ""}
-        <p class="job__g"><b>得たもの</b>${esc(j.gain)}</p>
+        <p class="job__g"><b>身についたこと</b>${esc(j.gain)}</p>
       </div>
     </li>`).join("");
   $("#awards").innerHTML = D.awards.map(a => `
     <div class="aw-card rv${a.gold ? " aw-card--gold" : ""}"><span class="aw-card__r"><b>${esc(a.rank)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span>
-    <div><p class="aw-card__d">${esc(a.date)}</p><p class="aw-card__t">${esc(a.title)}</p></div></div>`).join("");
+    <div><p class="aw-card__d">${esc(a.date)}</p><p class="aw-card__t">${esc(a.title)}</p>${a.note ? `<p class="aw-card__n">${esc(a.note)}</p>` : ""}</div></div>`).join("");
   $("#edu").innerHTML = D.education.map(e => `<li><time>${esc(e.y)}</time><p>${esc(e.t)}</p></li>`).join("");
 
   /* ---------- skills ---------- */
+  const lvCls = { "実務": "job", "個人制作": "own", "学校": "sch" };
   $("#skillsBox").innerHTML = D.skills.map((g, i) => `
     <li class="sk rv"><div class="sk__top">${icon(g.icon)}<span class="sk__n">${pad(i + 1)}</span></div>
-      <p class="sk__en">${esc(g.en)}</p><h3>${esc(g.group)}</h3><p class="sk__note">${esc(g.note)}</p>
-      <ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
-  const all = D.skills.flatMap(g => g.items).map(t => `<span>${esc(t)}</span><i>✳︎</i>`).join("");
+      <p class="sk__en">${esc(g.en)}</p><h3>${esc(g.group)}</h3>
+      <dl class="sk__list">${g.items.map(t => `<div><dt>${esc(t.name)}${t.lv.map(l => `<span class="lv lv--${lvCls[l]}">${esc(l)}</span>`).join("")}</dt><dd>${esc(t.can)}</dd></div>`).join("")}</dl></li>`).join("");
+  const all = D.skills.flatMap(g => g.items).map(t => `<span>${esc(t.name)}</span><i>✳︎</i>`).join("");
   $("#sklMarq").innerHTML = all + all;
 
   /* ---------- contact ---------- */
-  const mail = D.contact.email;
-  $("#mail").href = `mailto:${mail}`; $("#mailTxt").textContent = mail;
-  $("#copy").addEventListener("click", async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(mail); b.textContent = "コピーしました ✓"; } catch { b.textContent = mail; }
-    setTimeout(() => (b.textContent = "アドレスをコピー"), 2000);
+  const C = D.contact, mail = C.email, href = `mailto:${mail}?subject=${encodeURIComponent(C.subject)}`;
+  $("#mail").href = href; $("#mail2").href = href; $("#mailTxt").textContent = mail;
+  $("#gh").href = C.github;
+  $("#purposes").innerHTML = C.purposes.map(t => `<li>${esc(t)}</li>`).join("");
+  $("#copy").addEventListener("click", async () => {
+    const msg = $("#copyMsg");
+    try { await navigator.clipboard.writeText(mail); msg.textContent = "メールアドレスをコピーしました"; }
+    catch { msg.textContent = `コピーできませんでした：${mail}`; }
+    setTimeout(() => (msg.textContent = ""), 3000);
   });
   $("#yr").textContent = new Date().getFullYear();
 
@@ -161,7 +196,7 @@
 
   /* ---------- reveal / nav / count-up ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".rv, .lead, .facts").forEach(el => { el.classList.add("rv"); io.observe(el); });
+  document.querySelectorAll(".rv, .intro, .facts").forEach(el => { el.classList.add("rv"); io.observe(el); });
   const links = [...document.querySelectorAll("#nav a")];
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
