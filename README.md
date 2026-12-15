@@ -45,3 +45,9 @@ assets/img/
 tools/build.js
 portfolio/works/    ← 各作品のデモ
 ```
+
+## ページ構成（2026.12 更新）
+- `index.html` … 1ページ構成のトップ（About / Works / Process / Career / Skills / Contact）
+- `case/park/` `case/lueur/` `case/tekoba/` … 代表作の詳細ページ（背景と目的・課題・デザインの意図・主な機能・実装のポイント・画面一覧）
+- どちらも `node tools/build.js` で `assets/js/data.js` から生成します（`sitemap.xml` `robots.txt` も同時に生成）
+- 作品の種類は「実務」「個人制作」「チーム制作」を色と線で区別。凡例には、掲載している作品に該当する種類だけを表示します
