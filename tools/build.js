@@ -128,7 +128,7 @@ const jobs = D.jobs.map(j => `
 const rows = (a, k1, k2) => a.map(e => `<li><span class="row__y">${esc(e[k1])}</span><span class="row__t">${esc(e[k2])}</span></li>`).join("");
 const awards = D.awards.map(a => `<li><span class="row__y">${esc(a.date)}</span><span class="row__t"><b class="award__rank">${esc(a.rank)}</b>${esc(a.title)}${a.note ? `<small>${esc(a.note)}</small>` : ""}</span></li>`).join("");
 
-const lvTag = s => s.split("・").map(l => `<span class="lv lv--${{ "実務": "job", "個人制作": "own", "学校": "sch" }[l]}">${esc(l)}</span>`).join("");
+const lvTag = s => s.split("・").map(l => `<span class="lv lv--${{ "実務": "job", "個人制作": "own" }[l]}">${esc(l)}</span>`).join("");
 const skills = D.skills.map((g, i) => `
           <li class="sk rv">
             <p class="sk__no">${pad(i + 1)}</p>
@@ -290,7 +290,7 @@ ${cases}
     <section class="sec" id="skills" aria-labelledby="h-skills">
       <h2 class="sec__label" id="h-skills"><b>05</b>Skills<small>対応できる業務と技術</small></h2>
       <div class="sec__body">
-        <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li><li><span class="lv lv--sch">学校</span>専門学校の課題・コンペで使用</li></ul>
+        <ul class="lv-legend" aria-label="表示の見かた"><li><span class="lv lv--job">実務</span>仕事で使用</li><li><span class="lv lv--own">個人制作</span>個人の制作・開発で使用</li></ul>
         <ol class="skills">${skills}
         </ol>
       </div>

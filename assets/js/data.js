@@ -36,10 +36,10 @@ window.DATA = {
   picks: [
     {
       id: "park", layout: "wide",
-      title: "大高緑地", type: "公園の公式サイト（公開サイト＋管理画面）", year: "2023 → 2026",
+      title: "大高緑地", type: "公園の公式サイト（公開サイト＋管理画面）", year: "2026",
       badge: "Webコンペ 金賞（最優秀賞）のデザインを発展",
-      role: "デザイン（2023）／設計・実装（2026）",
-      purpose: "学生時代に金賞を受賞した観光サイトを、実際の公園で運用できる公式サイトにする。",
+      role: "デザイン／設計・実装",
+      purpose: "金賞を受賞した観光サイトのデザインをもとに、実際の公園で運用できる公式サイトにする。",
       points: [
         { k: "デザイン", v: "受賞時のデザイン（ローディング演出・縦書きのリード）を引き継ぎ、施設を種類で絞り込める構成に。" },
         { k: "実装", v: "管理画面から施設やイベントを更新できる仕組みを Node.js と SQLite で実装。ログインや CSRF 対策も。" },
@@ -108,7 +108,7 @@ window.DATA = {
       text: "作品選びから座席指定まで6ステップで進むチケット購入。映写の光をモチーフにした配色。",
       url: "https://nisnek.github.io/portfolio/works/lumina/index.html", alt: "LUMINA CINEMAS のトップ。映画館の客席の写真" },
     { id: "royal", title: "THE ROYAL", type: "ホテルの公式サイト", stack: "HTML / CSS / JavaScript", year: "2026",
-      text: "学校課題のサイトを、空室検索から予約・キャンセルまで操作できるサイトに作り直しました。",
+      text: "空室検索から予約・確認・キャンセルまで、実際に操作できるホテルの公式サイト。",
       url: "https://nisnek.github.io/portfolio/works/royal/index.html", alt: "THE ROYAL のトップ。ホテルのロビーの写真と空室検索" },
     { id: "kasane", title: "KASANE", type: "アパレルの EC サイト", stack: "HTML / CSS / JavaScript", year: "2026",
       text: "写真と余白で世界観を見せるページと、操作性を優先する一覧・購入手続きで強弱を切り替えました。",
@@ -178,14 +178,14 @@ window.DATA = {
   ],
 
   /* ---------- スキル（対応できる業務ごと）
-     lv：実務／個人制作／学校 ---------- */
+     lv：実務／個人制作 ---------- */
   skills: [
     { en: "Web Design", group: "Webデザイン",
       task: "サイトのコンセプト設計、配色・書体・レイアウト、PC・スマートフォンの画面デザイン、グラフィック制作",
-      items: [["Web・UI デザイン", "個人制作・学校"], ["レスポンシブデザイン", "個人制作"], ["Photoshop / Illustrator", "実務"]] },
+      items: [["Web・UI デザイン", "個人制作"], ["レスポンシブデザイン", "個人制作"], ["Photoshop / Illustrator", "実務"]] },
     { en: "Frontend", group: "フロントエンド開発",
       task: "デザインをもとにしたコーディング、絞り込み・検索・カート・入力チェックなどの画面機能",
-      items: [["HTML / CSS", "個人制作・学校"], ["JavaScript", "個人制作・学校"], ["jQuery", "学校"]] },
+      items: [["HTML / CSS", "個人制作"], ["JavaScript", "個人制作"], ["jQuery", "個人制作"]] },
     { en: "Web Application", group: "Webアプリケーション制作",
       task: "業務の流れを整理した画面設計、状態管理を含むアプリの実装、管理画面とデータベース、自動テスト",
       items: [["React / TypeScript", "個人制作"], ["Tailwind CSS", "個人制作"], ["Node.js / SQLite", "個人制作"], ["Playwright", "個人制作"]] },

@@ -221,7 +221,6 @@ ol,ul{list-style:none}
 .lv{display:inline-block;font-size:12px;font-weight:700;line-height:1.6;padding:0 7px;border-radius:3px;white-space:nowrap}
 .lv--job{background:var(--ink);color:#fff}
 .lv--own{background:var(--accent-ink);color:#fff}
-.lv--sch{box-shadow:inset 0 0 0 1px var(--ink)}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .sk{padding:24px clamp(14px,1.6vw,24px) 28px;border-bottom:1px solid var(--hair)}
 .sk+.sk{border-left:1px solid var(--hair)}
