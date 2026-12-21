@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tasklane — チームのタスクとプロジェクトをひとつの画面で管理するWebアプリ" />
+    <meta name="theme-color" content="#0d7a6f" />
+    <title>Tasklane</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // テーマのちらつきを防ぐため、描画前に保存済みテーマを適用する
+      (function () {
+        try {
+          var raw = localStorage.getItem('tasklane:data');
+          var theme = raw ? (JSON.parse(raw).state.settings || {}).theme : 'system';
+          var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/app.css" />
+    <script defer src="./assets/app.js" onerror="window.__tasklaneLoadError = true"></script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- アプリが起動すると React がこの中身を置き換える -->
+      <p id="boot-message" style="margin: 40vh auto 0; text-align: center; font: 14px/1.7 system-ui, sans-serif; color: #69706b">
+        読み込み中…
+      </p>
+    </div>
+    <script>
+      // スクリプトを読み込めなかった場合は、白い画面のままにせず理由を表示する
+      window.addEventListener('load', function () {
+        if (!window.__tasklaneLoadError) return;
+        var el = document.getElementById('boot-message');
+        if (el) el.innerHTML = 'アプリのファイル（assets/app.js）を読み込めませんでした。<br />ビルド済みの <strong>dist/index.html</strong> を開くか、<code>npm run build</code> を実行してください。';
+      });
+    </script>
+    <noscript>Tasklane を利用するには JavaScript を有効にしてください。</noscript>
+  </body>
+</html>

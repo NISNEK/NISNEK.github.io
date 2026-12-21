@@ -1,0 +1,26 @@
+﻿このフォルダの写真は Unsplash（https://unsplash.com/ja）から入手したものです。
+Unsplash ライセンスにより、商用・非商用を問わず無料で利用できます（クレジット表記は任意）。
+サイトのフッターに「一部の写真：Unsplash」と表記しています。
+
+ファイル名　　　　　使用箇所　　　　　　　　　元画像
+
+babygolf.jpg      ベビーゴルフ場               https://images.unsplash.com/photo-1763002032476-511cab02e34c
+tennis.jpg        テニスコート                https://images.unsplash.com/photo-1499510318569-1a3d67dc3976
+baseball.jpg      野球場                   https://images.unsplash.com/photo-1635961177725-0d8f3f42383c
+ggolf.jpg         グラウンドゴルフ場             https://images.unsplash.com/photo-1593617589445-a9cb66fbae15
+tamokuteki.jpg    多目的広場                 https://images.unsplash.com/photo-1778500386897-30149f22a39f
+kenko.jpg         健康広場                  https://images.unsplash.com/photo-1779449607606-e5edcdab979e
+office.jpg        管理事務所                 https://images.unsplash.com/photo-1706253676200-3ca5bbd89f38
+rest.jpg          無料休憩所                 https://images.unsplash.com/photo-1694544068010-3fb33fafb0a5
+restcenter.jpg    休憩センター                https://images.unsplash.com/photo-1590750456182-4e35e99ca8ae
+shop.jpg          売店（2か所）               https://images.unsplash.com/photo-1783420373432-fafdb1bb4b52
+toilet.jpg        トイレ（10か所）             https://images.unsplash.com/photo-1763463158922-f2a70d5a063b
+parking.jpg       駐車場（11か所）             https://images.unsplash.com/photo-1593280405106-e438ebe93f5b
+kite.jpg          凧あげ大会（イベント・お知らせ）      https://images.unsplash.com/photo-1554234742-92481f1e2e9a
+bird.jpg          野鳥観察会（イベント・お知らせ）      https://images.unsplash.com/photo-1659468259764-1c2d5a5e07f5
+plum.jpg          花梅まつり                 https://images.unsplash.com/photo-1522748906645-95d8adfd52c7
+yoga.jpg          ヨガ教室                  https://images.unsplash.com/photo-1758797315487-b3b225dff7d8
+autumnwalk.jpg    紅葉ガイドウォーク             https://images.unsplash.com/photo-1724344526531-5168ab8b034b
+festival.jpg      区民まつり（イベント・お知らせ）      https://images.unsplash.com/photo-1670886999211-574d7caecce4
+winter.jpg        年末年始のお知らせ             https://images.unsplash.com/photo-1673810707267-d545677d5891
+family_walk.jpg   竹林ウォーク                https://images.unsplash.com/photo-1606474226448-4aa808468efc

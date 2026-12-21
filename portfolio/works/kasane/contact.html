@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — KASANE</title>
+  <meta name="description" content="KASANEへのお問い合わせ">
+  <meta name="theme-color" content="#f5f1ea">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <main id="main">
+    <section class="page-hero container ">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+      <p class="eyebrow">Contact</p>
+      <h1 class="display">Contact</h1>
+      
+    </section>
+    <section class="container contact-layout">
+      <aside class="contact-aside">
+        <p>商品・ご注文・お直しに関するご相談など、お気軽にお問い合わせください。通常2営業日以内にご返信いたします。</p>
+        <p style="margin-top:1em">お問い合わせの前に、<a href="faq.html" style="text-decoration:underline;text-underline-offset:3px">よくあるご質問</a>もあわせてご確認ください。</p>
+        <dl>
+          <div><dt>Customer Support</dt><dd>平日 10:00 – 17:00（土日祝・年末年始を除く）</dd></div>
+          <div><dt>Press / Wholesale</dt><dd>お問い合わせ種別「プレス・卸売」を選択してください。</dd></div>
+          <div><dt>Repair</dt><dd>KASANE製品のお直し・修理を承ります（一部有償）。</dd></div>
+        </dl>
+      </aside>
+      <div id="contactRoot">
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field full"><label for="cName">お名前<span class="req">必須</span></label><input id="cName" name="name" autocomplete="name" maxlength="50" placeholder="例）山田 花子"><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label for="cEmail">メールアドレス<span class="req">必須</span></label><input id="cEmail" name="email" type="email" autocomplete="email" placeholder="例）hanako@example.com"><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label for="cEmail2">メールアドレス（確認用）<span class="req">必須</span></label><input id="cEmail2" name="email2" type="email" autocomplete="off"><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label for="cOrder">ご注文番号<span class="opt-l">任意</span></label><input id="cOrder" name="order" placeholder="例）KS-20261208-0001"><p class="hint">ご注文に関するお問い合わせの場合はご記入ください。</p><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label for="cType">お問い合わせ種別<span class="req">必須</span></label>
+              <div class="select"><select id="cType" name="type">
+                <option value="">選択してください</option>
+                <option>商品について</option><option>ご注文・お支払いについて</option><option>配送について</option><option>返品・交換について</option><option>お直し・修理について</option><option>プレス・卸売</option><option>その他</option>
+              </select></div><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label for="cMsg">お問い合わせ内容<span class="req">必須</span></label><textarea id="cMsg" name="message" maxlength="1000" placeholder="10文字以上でご記入ください"></textarea><p class="counter"><span id="cCount">0</span> / 1000</p><p class="err" aria-live="polite"></p></div>
+            <div class="field full"><label class="agree"><input type="checkbox" id="cAgree"> <span><a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意する</span></label><p class="err" aria-live="polite"></p></div>
+          </div>
+          <div class="form-actions" style="margin-top:28px"><button class="btn btn-dark" type="submit" style="min-width:240px">送信する</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上映作品一覧｜ルミナシネマズ港灯</title>
+  <meta name="description" content="ルミナシネマズ港灯の上映中・公開予定・上映終了の作品一覧。ジャンルやキーワードで絞り込み、公開日や上映時間で並び替えできます。">
+  <meta name="theme-color" content="#17121f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ルミナシネマズ港灯">
+  <meta property="og:title" content="上映作品一覧｜ルミナシネマズ港灯">
+  <meta property="og:description" content="ルミナシネマズ港灯の上映中・公開予定・上映終了の作品一覧。ジャンルやキーワードで絞り込み、公開日や上映時間で並び替えできます。">
+  <meta property="og:image" content="assets/images/hero/hero-auditorium.jpg">
+  <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+    <div class="page-head"><div class="wrap">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">上映作品</li></ol></nav>
+      <h1>上映作品</h1>
+      <p>ハートを付けた作品は「お気に入り」タブにまとまります。</p>
+    </div></div>
+    <div class="wrap" style="padding-block:36px 80px">
+      <div class="tabs" role="tablist" aria-label="上映状況" id="status-tabs"></div>
+      <form class="toolbar" id="filter-form" role="search" onsubmit="return false">
+        <div class="toolbar-row">
+          <div class="search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <label class="sr-only" for="q">キーワード</label><input class="input" id="q" type="search" placeholder="作品名・原題・監督・出演者で検索" autocomplete="off"></div>
+          <div class="field" style="flex:0 0 auto"><label class="sr-only" for="sort">並び替え</label>
+            <select class="input" id="sort">
+              <option value="release-desc">日本公開日が新しい順</option>
+              <option value="release-asc">日本公開日が古い順</option>
+              <option value="start">当館の上映開始順</option>
+              <option value="title">タイトル順（五十音）</option>
+              <option value="runtime-asc">上映時間が短い順</option>
+              <option value="runtime-desc">上映時間が長い順</option>
+            </select></div>
+        </div>
+        <div><span class="sr-only" id="genre-label">ジャンル</span><div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div></div>
+      </form>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="movie-grid is-large" id="movie-grid"><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>読み込んでいます</div></div>
+    </div>
+
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <noscript><p class="wrap notice warn">このサイトの上映スケジュールやチケット購入などの機能はJavaScriptを使用しています。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+  <script src="assets/js/data/site.js"></script>
+  <script src="assets/js/data/movies.js"></script>
+  <script src="assets/js/data/movie-images.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/pages/movies.js"></script>
+</body>
+</html>
