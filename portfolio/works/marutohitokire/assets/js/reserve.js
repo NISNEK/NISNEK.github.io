@@ -18,7 +18,7 @@
   function drawCakes() {
     $("[data-cakes]").innerHTML = M.D.cakes.map(function (c) {
       var f = M.firstPickup(c), low = Math.min.apply(null, Object.keys(c.prices).map(function (k) { return c.prices[k]; }));
-      return '<button type="button" data-id="' + c.id + '" aria-pressed="' + (st.id === c.id) + '"' + (c.soldout || !f ? " disabled" : "") + ' style="--tint:' + c.tint + '"><img src="assets/img/w-' + c.id + '-420.webp" alt="" width="420" height="420"><b>' + M.esc(c.name) + "</b><span>" + M.yen(low) + "から</span><small>" + (c.soldout ? "受付をお休みしています" : f ? M.day(f) + "から受け取れます" : "受付していません") + "</small></button>";
+      return '<button type="button" data-id="' + c.id + '" aria-pressed="' + (st.id === c.id) + '"' + (c.soldout || !f ? " disabled" : "") + '><img src="assets/img/w-' + c.id + '-420.webp" alt="" width="420" height="420"><b>' + M.esc(c.name) + "</b><span>" + M.yen(low) + "から</span><small>" + (c.soldout ? "受付をお休みしています" : f ? M.day(f) + "から受け取れます" : "受付していません") + "</small></button>";
     }).join("");
   }
   function drawSizes() {
@@ -37,7 +37,8 @@
   function drawTimes() {
     var s = $("#time"), o = ['<option value="">時間を選んでください</option>'];
     s.disabled = !st.date; if (!st.date) { s.innerHTML = '<option value="">先に日を選んでください</option>'; return; }
-    for (var m = 11 * 60; m <= 18 * 60; m += 30) { var v = Math.floor(m / 60) + ":" + M.pad(m % 60); o.push("<option" + (st.time === v ? " selected" : "") + ">" + v + "</option>"); }
+    var a = M.D.shop.pickup.map(function (t) { return t.split(":")[0] * 60 + +t.split(":")[1]; });
+    for (var m = a[0]; m <= a[1]; m += 30) { var v = Math.floor(m / 60) + ":" + M.pad(m % 60); o.push("<option" + (st.time === v ? " selected" : "") + ">" + v + "</option>"); }
     s.innerHTML = o.join("");
   }
   function total() { return st.id && st.go ? cake().prices[st.go] : 0; }
@@ -52,8 +53,8 @@
     var p = []; if (st.id) p.push(cake().name); if (st.go) p.push(st.go + "号"); if (st.date) p.push(M.day(st.date, true) + (st.time ? " " + st.time : ""));
     $("[data-sum]").innerHTML = p.map(function (x) { return "<span>" + M.esc(x) + "</span>"; }).join("／") || "まだ選ばれていません";
     $("[data-total]").textContent = M.yen(total());
-    var ph = $("[data-sum-ph]"), key = st.id + "-" + st.go;
-    if (st.id && ph.dataset.key !== key) { ph.dataset.key = key; ph.innerHTML = '<div class="pie"></div>'; M.cut(ph.firstChild, "assets/img/w-" + st.id + ".webp", st.go ? size(st.go).max : 1, { gap: st.go ? 2.4 : 0 }); ph.style.setProperty("--scale", st.go ? size(st.go).cm / 21 : 0.75); }
+    var ph = $("[data-sum-ph]"), key = st.id;
+    if (st.id && ph.dataset.key !== key) { ph.dataset.key = key; ph.innerHTML = '<img src="assets/img/w-' + st.id + '-420.webp" alt="" width="420" height="420">'; }
   }
   function check() {
     var bad = null, f = $("[data-form]").elements;

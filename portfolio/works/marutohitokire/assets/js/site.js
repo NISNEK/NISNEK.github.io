@@ -1,9 +1,9 @@
 /* まるとひときれ：全ページ共通
    ・データは data.js（data/shop.json から作成）。管理画面での変更は、このブラウザの中だけに保存して上書きする
-   ・営業日の計算、季節の切り替え、切り分かれるケーキ、営業カレンダー */
+   ・営業日の計算、季節のケーキ、営業カレンダー、横に動く一覧、現れる動き */
 (function () {
   "use strict";
-  var KEY = "marutohitokire-admin", RKEY = "marutohitokire-reservations";
+  var KEY = "marutohitokire2-admin", RKEY = "marutohitokire2-reservations";
   var D = JSON.parse(JSON.stringify(window.MH_DATA));
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -75,29 +75,8 @@
     return D.seasons.filter(function (s) { return s.from <= s.to ? md >= s.from && md <= s.to : md >= s.from || md <= s.to; })[0];
   }
 
-  /* ---------- 切り分かれるケーキ ----------
-     同じ写真を人数ぶん重ね、扇形に切り抜いて外へ少しずらす。pull を指定した1切れだけ大きく引き出せる */
-  function wedge(a0, a1) {
-    var p = ["50% 50%"], steps = Math.max(1, Math.ceil((a1 - a0) / 12));
-    for (var i = 0; i <= steps; i++) { var a = (a0 + (a1 - a0) * i / steps) * Math.PI / 180; p.push((50 + 72 * Math.cos(a)).toFixed(2) + "% " + (50 + 72 * Math.sin(a)).toFixed(2) + "%"); }
-    return "polygon(" + p.join(",") + ")";
-  }
-  function cut(el, src, n, opt) {
-    opt = opt || {};
-    var gap = opt.gap == null ? 2.2 : opt.gap, from = opt.from == null ? -90 : opt.from, html = "";
-    /* 1切れだけ引き出すときは「1切れ」と「残り」の2枚で作る（細かく分けると継ぎ目が見える） */
-    var ang = opt.pull == null ? null : [[from, from + 360 / n], [from + 360 / n, from + 360]];
-    for (var i = 0; i < (ang ? 2 : n); i++) {
-      var a0 = ang ? ang[i][0] : from + 360 / n * i, a1 = ang ? ang[i][1] : a0 + 360 / n, m = (a0 + a1) / 2 * Math.PI / 180, g = ang && !i ? gap + (opt.far || 9) : gap;
-      html += '<img alt="" src="' + src + '" style="clip-path:' + wedge(a0, a1) + ";--x:" + (g * Math.cos(m)).toFixed(2) + "%;--y:" + (g * Math.sin(m)).toFixed(2) + '%"' + (ang && !i ? ' class="is-pull"' : "") + ">";
-    }
-    el.innerHTML = html;
-    if (reduce) el.classList.add("is-cut");
-    else { el.classList.remove("is-cut"); el.getBoundingClientRect(); requestAnimationFrame(function () { el.classList.add("is-cut"); }); setTimeout(function () { el.classList.add("is-cut"); }, 80); }
-  }
-
   var MH = window.MH = { D: D, A: A, KEY: KEY, RKEY: RKEY, load: load, save: save, apply: apply, iso: iso, parse: parse, add: add, yen: yen, esc: esc, day: day, WD: WD,
-    TODAY: TODAY, dayInfo: dayInfo, pickup: pickup, firstPickup: firstPickup, bookedOn: bookedOn, reservations: reservations, onSale: onSale, sizeFor: sizeFor, season: season, cut: cut, pad: pad };
+    TODAY: TODAY, dayInfo: dayInfo, pickup: pickup, firstPickup: firstPickup, bookedOn: bookedOn, reservations: reservations, onSale: onSale, sizeFor: sizeFor, season: season, pad: pad };
 
   /* ---------- 営業カレンダー ---------- */
   MH.calendar = function (y, m, cell) {
@@ -113,16 +92,13 @@
   function render() {
     apply();
     var s = D.shop, info = dayInfo(TODAY), hm = pad(NOW.getHours()) + ":" + pad(NOW.getMinutes()), se = season();
-    document.documentElement.dataset.season = se.id;
     /* 今日の営業 */
     var next = TODAY, t; do { next = add(next, 1); } while (dayInfo(next).closed);
     if (info.closed) t = "今日はお休みです。次は" + day(next, true) + "に開きます。";
     else if (hm < s.open) t = "今日は" + s.open + "に開きます。";
-    else if (hm < s.close) t = "営業中です。" + s.close + "まで。" + (hm < s.cafe[1] ? "" : "カフェは終わりました。");
+    else if (hm < s.close) t = "今日は" + s.close + "まで開いています。";
     else t = "今日の営業は終わりました。次は" + day(next, true) + "です。";
     $$("[data-today]").forEach(function (e) { e.textContent = t; });
-    var firsts = D.cakes.map(function (c) { return firstPickup(c); }).filter(Boolean).sort();
-    $$("[data-first]").forEach(function (e) { e.textContent = firsts[0] ? day(firsts[0], true) : "お電話で"; });
     /* お知らせ：管理画面の文、なければ年末年始の前後に自動で出す */
     var n = $("[data-notice]"), md = TODAY.slice(5), txt = A.notice && A.notice.on ? A.notice.text : (md >= "12-10" || md <= s.newYear[1]) ? "12月31日から1月4日まで、お休みします。" : "";
     if (n) { n.hidden = !txt; n.textContent = txt; }
@@ -131,10 +107,15 @@
       var c = [].concat(D.cakes, D.cuts, D.baked).filter(function (x) { return x.id === e.dataset.item; })[0];
       if (!c) return;
       $$("[data-price]", e).forEach(function (p) { p.textContent = yen(c.prices ? c.prices[p.dataset.price] || Math.min.apply(null, Object.keys(c.prices).map(function (k) { return c.prices[k]; })) : c.price); });
-      var st = $("[data-state]", e), off = c.soldout ? (c.prices ? "受付をお休みしています" : "売り切れました") : !onSale(c) ? monthsText(c.months) + "に販売します" : "";
+      var st = $("[data-state]", e), off = c.soldout ? (c.prices ? "受付をお休みしています" : "売り切れました") : !onSale(c) ? c.months[0] + "月から販売します" : "";
       e.classList.toggle("is-off", !!off);
       if (st) { if (off) st.textContent = off; else if (c.prices) { var f = firstPickup(c); st.textContent = f ? "いちばん早い受け取りは " + day(f, true) : ""; } else st.textContent = ""; }
       $$("[data-go]", e).forEach(function (a) { a.hidden = !!c.soldout; });
+    });
+    /* いま買えるケーキを先に並べる */
+    $$("[data-rail-list], [data-sort]").forEach(function (ul) {
+      var li = $$("li", ul), sale = li.filter(function (e) { return !e.classList.contains("is-off"); });
+      sale.concat(li.filter(function (e) { return e.classList.contains("is-off"); })).forEach(function (e) { ul.appendChild(e); });
     });
     /* 季節のケーキ */
     var sb = $("[data-season-block]");
@@ -143,8 +124,8 @@
       $("[data-s-title]", sb).textContent = se.title; $("[data-s-text]", sb).textContent = se.text;
       $("[data-s-name]", sb).textContent = c.name; $("[data-s-price]", sb).textContent = Object.keys(c.prices)[0] + "号 " + yen(c.prices[Object.keys(c.prices)[0]]) + "から";
       $("[data-s-link]", sb).href = "reserve.html?cake=" + c.id;
-      sb.style.setProperty("--tint", c.tint);
-      cut($("[data-s-cake]", sb), "assets/img/w-" + c.id + ".webp", 8, { gap: 0, pull: true, far: 13, from: -90 });
+      var im = $("[data-s-ph] img", sb), src = "assets/img/w-" + c.id + ".webp";
+      if (im.getAttribute("src").split("?")[0] !== src) { im.src = src; im.alt = c.name; }
     }
     /* 営業カレンダー */
     var cal = $("[data-cal]");
@@ -162,40 +143,29 @@
   /* 管理画面で変更したら、開いているページにもすぐ反映する */
   addEventListener("storage", function (e) { if (e.key === KEY || e.key === RKEY) { render(); document.dispatchEvent(new Event("mh:update")); } });
 
-  /* 一覧のケーキ：乗せる・選ぶと1切れ引き出される */
-  $$("[data-pull]").forEach(function (el) {
-    var im = $("img", el); cut(el, im.getAttribute("src"), 8, { gap: 0, pull: true, far: 12, from: -80 });
+  /* ---------- メニュー（スマートフォン） ---------- */
+  var menu = $("[data-menu]"), head = $("[data-head]");
+  if (menu) {
+    var toggle = function (on) { menu.setAttribute("aria-expanded", on); menu.textContent = on ? "閉じる" : "メニュー"; head.classList.toggle("is-open", on); };
+    menu.addEventListener("click", function () { toggle(menu.getAttribute("aria-expanded") !== "true"); });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("is-open")) { toggle(false); menu.focus(); } });
+    head.addEventListener("focusout", function (e) { if (e.relatedTarget && !head.contains(e.relatedTarget)) toggle(false); });
+  }
+
+  /* ---------- 横に動く一覧：マウスではつかんで動かせる。指とキーボードは標準のスクロール ---------- */
+  $$("[data-rail]").forEach(function (v) {
+    var x0 = null, l0 = 0;
+    v.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button || e.offsetY > v.clientHeight) return; x0 = e.clientX; l0 = v.scrollLeft; });
+    addEventListener("pointermove", function (e) { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 4) v.classList.add("is-drag"); v.scrollLeft = l0 - (e.clientX - x0); });
+    ["pointerup", "pointercancel", "blur"].forEach(function (t) { addEventListener(t, function () { x0 = null; v.classList.remove("is-drag"); }); });
+    v.addEventListener("dragstart", function (e) { e.preventDefault(); });
   });
 
-  /* ---------- トップ：人数でケーキを切る ---------- */
-  var hero = $("[data-hero]");
-  if (hero) {
-    var st = { n: 6, id: "berry" }, stage = $("[data-stage]", hero), num = $("[data-n]", hero), last = "";
-    var draw = function () {
-      var c = MH.D.cakes.filter(function (x) { return x.id === st.id; })[0], want = sizeFor(st.n), size = want, note = "";
-      if (!c.prices[want.go]) {
-        /* その大きさがないケーキは、作っている中でいちばん近い大きさを案内する */
-        var gos = Object.keys(c.prices).map(Number).sort(function (a, b) { return Math.abs(a - want.go) - Math.abs(b - want.go); });
-        size = D.sizes.filter(function (s) { return s.go === gos[0]; })[0];
-        note = size.go > want.go ? "このケーキは" + size.go + "号からです。" : "このケーキは" + size.go + "号までです。人数より小さめになります。";
-      }
-      num.textContent = st.n;
-      $("[data-minus]", hero).disabled = st.n <= 2; $("[data-plus]", hero).disabled = st.n >= 12;
-      $("[data-r-size]", hero).textContent = size.go + "号"; $("[data-r-cm]", hero).textContent = "直径" + size.cm + "cm";
-      $("[data-r-price]", hero).textContent = yen(c.prices[size.go]);
-      $("[data-r-name]", hero).textContent = c.name;
-      var f = firstPickup(c);
-      $("[data-r-note]", hero).textContent = c.soldout ? "いまは受付をお休みしています。" : note + (f ? (onSale(c) ? "いちばん早い受け取りは" : monthsText(c.months) + "の販売です。受け取りは") + day(f, true) + (onSale(c) ? "です。" : "から。") : "");
-      var go = $("[data-r-go]", hero); go.href = "reserve.html?cake=" + c.id + "&size=" + size.go; go.hidden = !!c.soldout;
-      stage.style.setProperty("--scale", size.cm / 21);
-      $("[data-cm]", hero).textContent = size.cm + "cm";
-      $$("[data-pick]", hero).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pick === st.id); });
-      var key = st.id + st.n; if (key !== last) cut($("[data-cake]", hero), "assets/img/w-" + st.id + ".webp", st.n, { gap: 2.2 }); last = key;
-    };
-    $("[data-minus]", hero).addEventListener("click", function () { st.n--; draw(); });
-    $("[data-plus]", hero).addEventListener("click", function () { st.n++; draw(); });
-    $$("[data-pick]", hero).forEach(function (b) { b.addEventListener("click", function () { st.id = b.dataset.pick; draw(); }); });
-    document.addEventListener("mh:update", function () { draw(); });
-    draw();
+  /* ---------- スクロールに合わせて、写真と文章が現れる ---------- */
+  var rv = $$(".rv");
+  if (reduce || !("IntersectionObserver" in window)) rv.forEach(function (e) { e.classList.add("is-in"); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
+    rv.forEach(function (e) { io.observe(e); });
   }
 })();
