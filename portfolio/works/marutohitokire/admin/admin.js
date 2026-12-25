@@ -37,7 +37,7 @@
       return "<h1>予約一覧</h1>" + (rs.length ? '<div class="seg" role="group" aria-label="絞り込み">' + [["next", "これから"], ["準備ずみ", "準備ずみ"], ["取消", "取消"], ["all", "すべて"]].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (filter === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" + (byDay(f) || "<p>あてはまる予約はありません。</p>") + (rs.some(function (r) { return r.sample; }) ? '<p><button type="button" class="b b--line" data-unsample>見本の予約を消す</button></p>' : "") : EMPTY);
     },
     items: function () {
-      return "<h1>商品</h1><p>売り切れにすると、サイトの表示が変わり、予約も止まります。</p>" + [["ホールケーキ", M.D.cakes], ["ひときれ", M.D.cuts], ["焼菓子", M.D.baked]].map(function (g) {
+      return "<h1>商品</h1><p>売り切れにすると、サイトの表示が変わり、予約も止まります。</p>" + [["オーダーケーキ", M.D.cakes], ["季節のケーキ", M.D.cuts], ["焼き菓子", M.D.baked]].map(function (g) {
         return "<h2>" + g[0] + '</h2><ul class="items">' + g[1].map(function (c) {
           var src = c.prices ? "w-" + c.id + "-420" : c.img, ps = c.prices ? Object.keys(c.prices).map(function (k) { return [k, k + "号", c.prices[k]]; }) : [["", "価格", c.price]];
           return '<li><img src="../assets/img/' + src + '.webp" alt="" width="56" height="56"><div><b>' + M.esc(c.name) + '</b><div class="ps">' + ps.map(function (p) { return "<label>" + p[1] + '<input type="number" inputmode="numeric" min="1" step="10" value="' + p[2] + '" data-pr="' + c.id + '" data-g="' + p[0] + '">円</label>'; }).join("") + '</div></div><label class="sw"><input type="checkbox" role="switch" data-so="' + c.id + '"' + (c.soldout ? "" : " checked") + "><span>" + (c.soldout ? (c.prices ? "受付休止" : "売り切れ") : "販売中") + "</span></label></li>";
@@ -53,7 +53,7 @@
     look: function () {
       var n = M.A.notice || { on: false, text: "" }, s = M.A.season || "";
       return '<h1>お知らせと季節</h1><h2>いちばん上のお知らせ</h2><p><label for="nt">文（40文字まで）</label><input id="nt" maxlength="40" value="' + M.esc(n.text) + '" placeholder="例）明日は、生地がなくなりしだい閉めます。"></p><p><button type="button" class="b" data-non>この文を出す</button>' + (n.on ? '<button type="button" class="b b--line" data-noff>お知らせを消す</button>' : "") + "</p><p><small>何も出していないとき、12月10日から1月4日は、年末年始のお休みが自動で出ます。</small></p>" +
-        '<h2>季節</h2><p>サイトの色と、トップで紹介するケーキが変わります。</p><div class="seg" role="group" aria-label="季節">' + [["", "日付で自動"]].concat(M.D.seasons.map(function (x) { return [x.id, x.name]; })).map(function (x) { return '<button type="button" data-se="' + x[0] + '" aria-pressed="' + (s === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+        '<h2>季節</h2><p>トップページで紹介する、季節のケーキが変わります。</p><div class="seg" role="group" aria-label="季節">' + [["", "日付で自動"]].concat(M.D.seasons.map(function (x) { return [x.id, x.name]; })).map(function (x) { return '<button type="button" data-se="' + x[0] + '" aria-pressed="' + (s === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
         '<h2>最初の状態に戻す</h2><p>価格・売り切れ・営業日・お知らせ・季節の変更を取り消します。予約は残ります。</p><p><button type="button" class="b b--line" data-reset>変更をすべて取り消す</button></p>';
     }
   };
