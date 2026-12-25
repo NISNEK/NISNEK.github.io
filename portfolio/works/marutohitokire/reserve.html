@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホールケーキの予約｜まるとひときれ</title>
+<meta name="description" content="ケーキと大きさ、受け取り日を選んで予約できます。お支払いは受け取りのときに店頭で。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ホールケーキの予約｜まるとひときれ"><meta property="og:description" content="ケーキと大きさ、受け取り日を選んで予約できます。お支払いは受け取りのときに店頭で。"><meta property="og:type" content="website">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Decol:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=b6c3c33f">
+<script src="assets/js/data.js?v=fa357e19" defer></script>
+<script src="assets/js/site.js?v=0152c2b8" defer></script>
+<script src="assets/js/reserve.js?v=19363a11" defer></script>
+<noscript><style>.ppl, .hero__picks { display: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<p class="notice" data-notice hidden></p>
+<header class="head">
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 21V4a17 17 0 1 0 14.7 25.5z"/><path d="M23 17V1a17 17 0 0 1 14 24z"/></svg><span>まるとひときれ</span></a>
+  <nav class="head__nav" aria-label="ページ"><a href="cakes.html">ホールケーキ</a><a href="cafe.html">カフェと焼菓子</a><a href="shop.html">お店のこと</a></nav>
+  
+</header>
+<main id="main">
+
+<div class="wrap rsv" data-rsv>
+  <header class="rsv__h"><h1>ホールケーキの予約</h1><p>お支払いは、受け取りのときに店頭で。</p><p class="demo">自主制作のサンプルです。最後まで試せますが、実際の予約にはなりません。お名前などは架空のもので試してください。</p></header>
+  <noscript><p>このページの予約は、JavaScriptが有効なときに使えます。お電話でも承ります。</p></noscript>
+  <ol class="steps" aria-label="予約の手順"><li data-ind="1">ケーキ</li><li data-ind="2">受け取り日</li><li data-ind="3">お名前</li><li data-ind="4">確認</li></ol>
+  <div class="rsv__m">
+    <section data-step="1"><h2 tabindex="-1">ケーキを選ぶ</h2><div class="rck" data-cakes></div>
+      <div data-opt hidden><h3>大きさ</h3><div class="rsz" data-sizes></div>
+      <h3><label for="msg">プレートの文字</label><small>無料・20文字まで・なくてもよい</small></h3><input id="msg" maxlength="20" placeholder="例）はなちゃん 5さいおめでとう">
+      <h3><label for="cnd">ろうそく</label><small>無料</small></h3><select id="cnd"><option value="0">いらない</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></section>
+    <section data-step="2" hidden><h2 tabindex="-1">受け取り日を選ぶ</h2><p data-lead></p><div class="cals" data-days></div><h3><label for="time">受け取り時間</label></h3><select id="time" disabled><option value="">先に日を選んでください</option></select></section>
+    <section data-step="3" hidden><h2 tabindex="-1">お名前と連絡先</h2><form data-form novalidate>
+      <p><label for="f-name">お名前</label><input id="f-name" name="name" autocomplete="off" required aria-describedby="e-name"><span class="err" id="e-name"></span></p>
+      <p><label for="f-tel">電話番号</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="off" required placeholder="000-0000-0000" aria-describedby="e-tel"><span class="err" id="e-tel"></span></p>
+      <p><label for="f-note">伝えておきたいこと<small>なくてもよい</small></label><textarea id="f-note" name="note" rows="3"></textarea></p></form></section>
+    <section data-step="4" hidden><h2 tabindex="-1">内容を確かめる</h2><dl class="facts facts--big" data-confirm></dl><p>取り消しは、受け取りの前日17時までにお電話でご連絡ください。</p></section>
+    <section data-step="5" hidden><h2 tabindex="-1">予約の流れは、ここまでです</h2><p class="demo">サンプルのため、お店への予約は行われていません。入力した内容は、このブラウザの中だけに保存されました。</p><p>予約番号 <b data-no></b></p><dl class="facts facts--big" data-done></dl><p class="done__go"><a class="btn" href="admin/index.html#list">管理画面で、この予約を見る</a><a class="link" href="index.html">トップへ戻る</a></p></section>
+  </div>
+  <aside class="rsum" aria-label="選んだ内容"><div class="rsum__ph" data-sum-ph></div><div class="rsum__t"><p data-sum>まだ選ばれていません</p><p class="rsum__y"><b data-total>0円</b><small>税込</small></p></div><p class="err" data-err role="alert"></p><div class="rsum__b"><button type="button" class="btn btn--line" data-back hidden>戻る</button><button type="button" class="btn btn--big" data-next>受け取り日へ</button></div></aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><p class="logo logo--foot"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 21V4a17 17 0 1 0 14.7 25.5z"/><path d="M23 17V1a17 17 0 0 1 14 24z"/></svg><span>まるとひときれ</span></p><p>ケーキとお茶の店</p></div>
+    <dl class="facts">
+      <div><dt>営業</dt><dd>10:00〜18:30　水曜定休</dd></div>
+      <div><dt>カフェ</dt><dd>11:00〜17:30</dd></div>
+      <div><dt>電話</dt><dd>000-000-0000</dd></div>
+      <div><dt>住所</dt><dd>愛知県ひときれ市まるの町1-2-3</dd></div>
+    </dl>
+    <p class="foot__note">くるっくstudioの自主制作サンプルです。店名・住所・電話番号・商品・価格は架空のもので、実際のご予約はできません。<a href="admin/index.html">お店用の管理画面を見る</a></p>
+  </div>
+</footer>
+</body>
+</html>
