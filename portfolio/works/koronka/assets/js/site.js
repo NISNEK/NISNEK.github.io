@@ -15,7 +15,9 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function day(k) { var d = parse(k); return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）"; }
   /* どこから見ても、日本時間で判定する */
-  var NOW = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })), TODAY = iso(NOW), HM = pad(NOW.getHours()) + ":" + pad(NOW.getMinutes());
+  var NOW, TODAY, HM;
+  function clock() { NOW = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })); TODAY = iso(NOW); HM = pad(NOW.getHours()) + ":" + pad(NOW.getMinutes()); }
+  clock(); document.documentElement.classList.add("js");
   var A, D, K = window.K = {};
 
   /* ---------- 管理画面の変更を重ねる ---------- */
@@ -72,17 +74,29 @@
     apply();
     var s = D.shop, i = dayInfo(TODAY), open = !i.closed && HM >= s.open && HM < s.close, t, se = season();
     if (i.closed) t = i.why === "休業" ? "12月31日〜1月4日は年末年始休業です" : i.why === "定休日" ? "本日は定休日です" : "本日は臨時休業です";
-    else t = HM < s.open ? "本日の営業は" + s.open + "からです" : open ? "ただいま営業中です " + s.close + "まで" : "本日の営業は終了しました";
+    else t = HM < s.open ? "本日の営業は" + s.open + "からです" : open ? "本日は" + s.close + "まで営業" : "本日の営業は終了しました";
     $$("[data-bar]").forEach(function (e) { e.textContent = t; });
-    $$("[data-now]").forEach(function (e) { e.textContent = open ? "ただいま営業中　" + s.close + "まで" : t; });
     $$("[data-dot]").forEach(function (e) { e.classList.toggle("is-off", !open); });
     /* 季節 */
-    document.documentElement.dataset.season = se.id;
-    $$("[data-s]").forEach(function (e) { e.textContent = se[e.dataset.s]; });
-    var hr = $(".hero__r img"), top = item(se.items[0]);
-    if (hr && hr.getAttribute("src").indexOf("/" + top.id + ".") < 0) { hr.removeAttribute("srcset"); hr.src = "assets/img/" + top.id + "-400.webp"; }
-    var sl = $("[data-sea-list]"), now = sl && $$("li", sl).map(function (e) { return e.dataset.item; }).join();
-    if (sl && now !== se.items.join()) sl.innerHTML = se.items.map(function (id) { var c = item(id); return '<li data-item="' + id + '"><a class="ring" href="' + (c.prices ? "decoration" : "menu") + ".html#" + id + '"><span class="ring__ph"><img src="assets/img/' + id + '-400.webp" width="400" height="400" alt=""></span><b class="ring__n">' + c.name.replace(/(の|と|チョコレート|フルーツ|ブルーベリー)(?=.)/g, "$1<wbr>") + '</b><span class="yen" data-price></span></a></li>'; }).join("");
+    var sea = $("[data-sea]");
+    if (sea) {
+      if (K.view) se = D.seasons.filter(function (s) { return s.id === K.view; })[0];
+      sea.style.setProperty("--bg", se.bg); sea.style.setProperty("--fg", se.fg);
+      $$("[data-s]", sea).forEach(function (e) { e.textContent = se[e.dataset.s]; });
+      $$("[data-sea-go]", sea).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.seaGo === se.id); });
+      var im = $("[data-sea-pic] img"), src = "assets/img/" + se.pic + ".webp";
+      if (im.getAttribute("src").split("?")[0] !== src) { im.src = src; im.className = ""; void im.offsetWidth; im.className = (se.cut ? "is-cut" : "") + (K.view ? " is-in" : ""); }
+      $("[data-sea-list]").innerHTML = se.items.map(function (id) { var c = item(id); return '<li data-item="' + id + '"><a href="' + (c.prices ? "decoration" : "menu") + ".html#" + id + '"><b>' + c.name + '</b><span class="yen" data-price></span></a></li>'; }).join("");
+    }
+    /* カフェ：いま注文できるセット */
+    $$("[data-sets]").forEach(function (u) {
+      var on = null, last = "";
+      $$("li", u).forEach(function (l) { var y = !i.closed && HM >= l.dataset.from && HM < l.dataset.to; l.classList.toggle("is-now", y); if (y) on = l; last = l.dataset.to; });
+      var m = $("[data-sets-now]", u.parentNode); m.textContent = i.closed ? "本日は休業日のため、セットの提供はありません。" : on ? "ただいま「" + $("h3", on).textContent + "」をご注文いただけます。" : HM >= last ? "本日のセット提供は終了しました。" : "セットは10:00からご注文いただけます。";
+    });
+    /* これから7日間の営業 */
+    var wk = $("[data-week]");
+    if (wk) { var wh = ""; for (var w = 0; w < 7; w++) { var wd = add(TODAY, w), wi = dayInfo(wd); wh += '<li class="' + (wi.closed ? "is-off" : "") + '"><small>' + (w ? WD[parse(wd).getDay()] + "曜日" : "今日") + "</small><b>" + parse(wd).getDate() + "</b><span>" + (wi.closed ? wi.why : s.open + "〜" + s.close) + "</span></li>"; } wk.innerHTML = wh; }
     /* 価格・売り切れ・販売する月 */
     $$("[data-item]").forEach(function (e) {
       var c = item(e.dataset.item); if (!c) return;
@@ -91,7 +105,7 @@
       var off = c.state !== "販売中" ? c.state : inMonth(c, NOW.getMonth() + 1) ? "" : monthsText(c) + "に販売", b = $("[data-off]", e), g = $("[data-go]", e), l = $("[data-lead]", e);
       if (b) { b.hidden = !off; b.textContent = off; e.classList.toggle("is-off", !!off); }
       if (l) l.textContent = c.web ? "受け取り日の" + c.lead + "日前まで" : "不可（電話・店頭のみ）";
-      if (g) { var no = c.state !== "販売中" ? c.state : !c.web ? "電話・店頭のみ" : firstPickup(c) ? "" : monthsText(c) + "に販売"; g.textContent = no || "WEB予約"; if (no) { g.removeAttribute("href"); g.setAttribute("aria-disabled", "true"); } else { g.href = "reservation.html?cake=" + c.id; g.removeAttribute("aria-disabled"); } }
+      if (g) { var no = c.state !== "販売中" ? c.state : !c.web ? "電話・店頭のみ" : firstPickup(c) ? "" : monthsText(c) + "に販売"; g.textContent = no || "このケーキを予約する"; if (no) { g.removeAttribute("href"); g.setAttribute("aria-disabled", "true"); } else { g.href = "reservation.html?cake=" + c.id; g.removeAttribute("aria-disabled"); } }
     });
     /* いま買えるものを先に並べる */
     $$("[data-sort]").forEach(function (u) { $$(".is-off", u).forEach(function (e) { u.appendChild(e); }); });
@@ -112,8 +126,13 @@
   addEventListener("hashchange", function () { if ($("[data-arts]")) { render(); scrollTo(0, 0); } });
   if ($("[data-arts]")) $("[data-arts]").addEventListener("click", function (e) { var a = e.target.closest('a[href="news.html"]'); if (a) { e.preventDefault(); location.hash = ""; } });
 
+  /* ---------- ヘッダー：下へ進むと隠れ、上へ戻ると出る ---------- */
+  var hd = $("[data-head]"), ly = 0;
+  function head() { var y = scrollY, up = y < ly || y < 80; if (Math.abs(y - ly) > 4 || y < 80) { hd.classList.toggle("is-hide", !up && !hd.classList.contains("is-open")); hd.classList.toggle("is-on", y > 80); document.body.classList.toggle("is-up", up && y > 80); ly = y; } }
+  if (hd) { addEventListener("scroll", head, { passive: true }); head(); }
+
   /* ---------- スマートフォンのメニュー ---------- */
-  var bg = $("[data-burger]"), hd = $("[data-head]");
+  var bg = $("[data-burger]");
   if (bg) {
     var tg = function (on) { bg.setAttribute("aria-expanded", on); bg.setAttribute("aria-label", on ? "メニューを閉じる" : "メニュー"); hd.classList.toggle("is-open", on); };
     bg.addEventListener("click", function () { tg(bg.getAttribute("aria-expanded") !== "true"); });
@@ -124,9 +143,62 @@
   var tb = $("[data-tabs]");
   if (tb) {
     var ls = $$("a", tb), secs = ls.map(function (a) { return $(a.getAttribute("href")); }), cur = -1, tick = false;
-    var upd = function () { tick = false; var y = 190, n = 0; secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= y) n = i; });
+    var upd = function () { tick = false; var y = 230, n = 0; secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= y) n = i; });
       if (n === cur) return; cur = n; ls.forEach(function (a, i) { if (i === n) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       var u = ls[n].closest("ul"); u.scrollTo({ left: ls[n].offsetLeft - u.offsetLeft - 60 }); };
     addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
   }
+
+  /* ---------- 動き ---------- */
+  var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  $$("[data-sea-go]").forEach(function (b) { b.addEventListener("click", function () { K.view = b.dataset.seaGo; render(); }); });
+  /* 店名の字は、押すと1回転する。スクロールすると右へ転がっていく */
+  var hero = $("[data-hero]"), ks = hero ? $$(".hero__k span", hero) : [];
+  if (!still) ks.forEach(function (k) {
+    k.addEventListener("animationend", function (e) { if (e.animationName === "korori" || e.animationName === "one") { k.style.animation = "none"; k.classList.remove("is-roll"); } });
+    k.addEventListener("pointerdown", function () { if (scrollY < 40) { k.style.animation = ""; k.classList.add("is-roll"); } });
+  });
+  function letters() { if (!ks.length || still || scrollY > hero.offsetHeight) return; var y = scrollY, r = ks[0].offsetHeight / 2; ks.forEach(function (k, i) { var d = y * (.25 + i * .22); if (y > 2) k.style.animation = "none"; k.style.transform = y > 2 ? "translateX(" + d + "px) rotate(" + d / r + "rad)" : ""; }); }
+  /* ホールケーキ：進んだ距離 ÷ 半径 だけ回す */
+  var R = $("[data-roll]"), wide = matchMedia("(min-width:900px) and (min-height:600px)"), li = R ? $$(".roll__l>li", R) : [], im = li.map(function (l) { return $(".roll__c", l); }), tb2 = R ? $$("[data-roll-tabs] button", R) : [], list = R && $("[data-roll-list]"), st = R && $(".roll__s", R), at = -1;
+  function now(n) { if (n === at) return; at = n; li.forEach(function (l, i) { l.classList.toggle("is-now", i === n); }); tb2.forEach(function (b, i) { if (i === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); st.style.setProperty("--bg", li[n].style.getPropertyValue("--bg")); st.style.setProperty("--fg", li[n].style.getPropertyValue("--fg")); }
+  function pinned() { return R.classList.contains("is-pin"); }
+  function setup() { var p = wide.matches && !still; R.classList.toggle("is-pin", p); R.style.height = p ? 100 + (li.length - 1) * 75 + "vh" : ""; im.forEach(function (m) { m.style.transform = ""; }); at = -1; roll(); }
+  function roll() {
+    if (!R) return; var n = li.length;
+    if (pinned()) {
+      var b = R.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) { if (at < 0) now(0); return; }
+      var p = Math.min(1, Math.max(0, -b.top / (R.offsetHeight - innerHeight))) * (n - 1), f = Math.floor(p), e = Math.min(1, Math.max(0, (p - f - .22) / .56)); p = f + e * e * (3 - 2 * e);
+      var w = st.clientWidth, r = im[0].offsetWidth / 2, gap = w * .5 + r * 2.4;
+      im.forEach(function (m, i) { var x = (i - p) * gap; m.style.visibility = Math.abs(x) > w ? "hidden" : ""; m.style.transform = "translateX(" + x + "px) rotate(" + x / r + "rad)"; }); now(Math.round(p));
+    } else {
+      var sl = list.scrollLeft, cw = list.clientWidth; if (!still) im.forEach(function (m, i) { m.style.transform = "rotate(" + (i * cw - sl) / (m.offsetWidth / 2 || 1) + "rad)"; }); now(Math.min(n - 1, Math.round(sl / cw)));
+    }
+  }
+  if (R) {
+    setup(); wide.addEventListener("change", setup); addEventListener("resize", roll); list.addEventListener("scroll", roll, { passive: true });
+    tb2.forEach(function (b, i) { b.addEventListener("click", function () { if (pinned()) scrollTo({ top: R.getBoundingClientRect().top + scrollY + (R.offsetHeight - innerHeight) * i / (li.length - 1) }); else list.scrollTo({ left: i * list.clientWidth, behavior: still ? "auto" : "smooth" }); }); });
+  }
+  var t2 = false; addEventListener("scroll", function () { if (!t2) { t2 = true; requestAnimationFrame(function () { t2 = false; letters(); if (R && pinned()) roll(); }); } }, { passive: true });
+  /* 何人で食べますか */
+  var M = $("[data-many]");
+  if (M) {
+    var mi = $("[data-m-in]", M), many = function () { var v = +mi.value, z = D.sizes.filter(function (x) { return v <= +x.p.match(/(\d+)人/)[1]; })[0], c = item("fraise");
+      $("[data-m-n]", M).textContent = v; $("[data-m-go]", M).textContent = z.go + "号・" + z.cm + "cm"; $("[data-m-yen]", M).textContent = yen(c.prices[z.go]); $("[data-m-cm]", M).textContent = z.cm + "cm"; $("[data-m-v]", M).style.setProperty("--cm", z.cm); mi.setAttribute("aria-valuetext", v + "人、" + z.go + "号、" + yen(c.prices[z.go]));
+      $$("[data-m-s]", M).forEach(function (l) { l.classList.toggle("is-now", l.dataset.mS === String(z.go)); }); };
+    mi.addEventListener("input", many); many(); document.addEventListener("k:update", many);
+  }
+  /* 目次の写真は、少し遅れてカーソルについてくる */
+  var X = $("[data-idx]");
+  if (X && !still && matchMedia("(hover:hover)").matches) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, run = false, step = function () { cx += (tx - cx) * .12; cy += (ty - cy) * .12; X.style.setProperty("--x", cx.toFixed(1) + "px"); X.style.setProperty("--y", cy.toFixed(1) + "px"); if (Math.abs(tx - cx) + Math.abs(ty - cy) > .5) requestAnimationFrame(step); else run = false; };
+    X.addEventListener("pointermove", function (e) { var b = X.getBoundingClientRect(); tx = ((e.clientX - b.left) / b.width - .5) * 48; ty = ((e.clientY - b.top) / b.height - .5) * 48; if (!run) { run = true; requestAnimationFrame(step); } });
+  }
+  /* 大きな写真は、画面に入ったときに一度だけ開く */
+  if (!still && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$(".rv", e.target).forEach(function (x) { x.classList.add("is-in"); }); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
+    $$(".cafe__p,.case__p,.order__p,.gtb thead img,.spec__p,.card__ph:not(.is-cut),.it__ph").forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("rv"); io.observe(e.parentElement); } });
+  }
+  /* 1分ごとに、営業とカフェの表示を今の時刻に合わせる */
+  setInterval(function () { clock(); render(); }, 60000);
 })();

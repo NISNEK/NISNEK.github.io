@@ -3,6 +3,7 @@
   "use strict";
   var R = document.querySelector("[data-rsv]"), $ = function (s) { return R.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(R.querySelectorAll(s)); };
   var st = { step: 1, id: null, go: null, date: null, time: "" }, F = $("[data-form]").elements;
+  function pic(c) { return '<img src="assets/img/' + (c.bg ? "cut-" : "") + c.id + '-400.webp" alt=""' + (c.bg ? ' class="is-c"' : "") + ' width="400" height="400">'; }
   function cake() { return K.item(st.id); }
   function size(g) { return K.D.sizes.filter(function (s) { return s.go === +g; })[0]; }
   function why(c) { return c.state !== "販売中" ? c.state : !c.web ? "電話・店頭のみ" : K.firstPickup(c) ? "" : K.monthsText(c) + "に販売"; }
@@ -11,7 +12,7 @@
   function drawCakes() {
     var l = K.D.cakes.slice().sort(function (a, b) { return !!why(a) - !!why(b); });
     $("[data-cakes]").innerHTML = l.map(function (c) { var w = why(c), g = Object.keys(c.prices), on = st.id === c.id;
-      return '<li><button type="button" data-id="' + c.id + '" aria-pressed="' + on + '"' + (w ? " disabled" : "") + '><img src="assets/img/' + c.id + '-400.webp" alt="" width="400" height="400"><b>' + c.name + '</b><span class="red">' + c.red + "</span><small>" + g[0] + "号〜" + g[g.length - 1] + "号／" + c.lead + '日前まで</small><span class="yen">' + K.price(c) + "</span><em>" + (w || (on ? "選択中の商品" : "このケーキを選ぶ")) + "</em></button></li>"; }).join("");
+      return '<li><button type="button" data-id="' + c.id + '" aria-pressed="' + on + '"' + (w ? " disabled" : "") + '>' + pic(c) + '<b>' + c.name + '</b><span class="red">' + c.red + "</span><small>" + g[0] + "号〜" + g[g.length - 1] + "号／" + c.lead + '日前まで</small><span class="yen">' + K.price(c) + "</span><em>" + (w || (on ? "選択中の商品" : "このケーキを選ぶ")) + "</em></button></li>"; }).join("");
   }
   function drawSizes() { var c = cake(); $("[data-sizes]").innerHTML = K.D.sizes.map(function (s) { var p = c.prices[s.go]; return '<label><input type="radio" name="size" value="' + s.go + '"' + (st.go === String(s.go) ? " checked" : "") + (p ? "" : " disabled") + "><span><b>" + s.go + "号</b><small>" + s.cm + "cm・" + s.p + "</small><em>" + (p ? K.yen(p) : "—") + "</em></span></label>"; }).join(""); }
   function drawDays() {
@@ -31,7 +32,7 @@
   function dl(ed) { return rows().map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + K.esc(r[1]) + "</dd>" + (ed && r[2] ? '<button type="button" class="ed" data-ed="' + r[2] + '" aria-label="' + r[0] + 'を編集">編集</button>' : "") + "</div>"; }).join(""); }
   function sum() {
     var c = st.id && cake(); $("[data-sum]").hidden = !c; if (!c) return;
-    var p = $("[data-sum-ph]"); if (p.dataset.k !== c.id) { p.dataset.k = c.id; p.innerHTML = '<img src="assets/img/' + c.id + '-400.webp" alt="" width="400" height="400">'; }
+    var p = $("[data-sum-ph]"); if (p.dataset.k !== c.id) { p.dataset.k = c.id; p.innerHTML = '' + pic(c) + ''; }
     $("[data-sum-n]").textContent = c.name; $("[data-sum-d]").textContent = [st.go ? st.go + "号" : "", st.date ? K.day(st.date) : "", st.time].filter(Boolean).join("　"); $("[data-sum-y]").textContent = st.go ? K.yen(c.prices[st.go]) : K.price(c);
   }
   var RULE = {
