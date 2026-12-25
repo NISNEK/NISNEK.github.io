@@ -3,101 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>まるとひときれ｜ケーキとお茶の店</title>
-<meta name="description" content="人数を選ぶと、ちょうどよい大きさのホールケーキが分かります。受け取り日を選んで、そのまま予約できるケーキとお茶の店です。">
+<title>まるとひときれ｜ケーキと焼き菓子の店</title>
+<meta name="description" content="季節の素材を大切に、一つひとつ丁寧に仕上げるケーキと焼き菓子のお店です。お誕生日や記念日のオーダーケーキは、ネットからご予約いただけます。">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="まるとひときれ｜ケーキとお茶の店"><meta property="og:description" content="人数を選ぶと、ちょうどよい大きさのホールケーキが分かります。受け取り日を選んで、そのまま予約できるケーキとお茶の店です。"><meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF7EE">
+<meta property="og:title" content="まるとひときれ｜ケーキと焼き菓子の店"><meta property="og:description" content="季節の素材を大切に、一つひとつ丁寧に仕上げるケーキと焼き菓子のお店です。お誕生日や記念日のオーダーケーキは、ネットからご予約いただけます。"><meta property="og:type" content="website">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Decol:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=b6c3c33f">
-<script src="assets/js/data.js?v=fa357e19" defer></script>
-<script src="assets/js/site.js?v=0152c2b8" defer></script>
-<noscript><style>.ppl, .hero__picks { display: none; }</style></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=a6b50f28">
+<link rel="preload" as="image" href="assets/img/hero.webp?v=156f18ec" media="(min-width: 900px)"><link rel="preload" as="image" href="assets/img/hero-sp.webp?v=df4aaa1b" media="(max-width: 899px)">
+<script src="assets/js/data.js?v=4f6c1c56" defer></script>
+<script src="assets/js/site.js?v=5da9087c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
 <p class="notice" data-notice hidden></p>
-<header class="head">
-  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 21V4a17 17 0 1 0 14.7 25.5z"/><path d="M23 17V1a17 17 0 0 1 14 24z"/></svg><span>まるとひときれ</span></a>
-  <nav class="head__nav" aria-label="ページ"><a href="cakes.html">ホールケーキ</a><a href="cafe.html">カフェと焼菓子</a><a href="shop.html">お店のこと</a></nav>
-  <a class="btn head__cta" href="reserve.html">ケーキを予約</a>
+<header class="head" data-head>
+  <a class="logo" href="index.html"><b>まるとひときれ</b><span>ケーキと焼き菓子の店</span></a>
+  <button class="head__menu" type="button" data-menu aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav class="head__nav" id="nav" aria-label="ページ"><ul><li><a href="cakes.html">季節のケーキ・焼き菓子</a></li><li><a href="order.html">オーダーケーキ</a></li><li><a href="guide.html">ご予約方法</a></li><li><a href="shop.html">店舗情報・アクセス</a></li><li><a class="btn btn--s" href="reserve.html">ケーキを予約する</a></li></ul></nav>
 </header>
 <main id="main">
 
-<section class="hero" data-hero>
-  <div class="hero__text">
-    <h1>何人で、<br>食べますか。</h1>
-    <div class="ppl" role="group" aria-label="食べる人数">
-      <button type="button" data-minus aria-label="1人減らす">−</button>
-      <p aria-live="polite"><b data-n>6</b>人</p>
-      <button type="button" data-plus aria-label="1人増やす">＋</button>
-    </div>
-    <div class="res">
-      <p class="res__name" data-r-name>木いちごと苺の生クリーム</p>
-      <p class="res__main"><b data-r-size>6号</b><span data-r-cm>直径18cm</span><strong data-r-price>5,600円</strong></p>
-      <p class="res__note" data-r-note>4号（2〜3人）から7号（9〜12人）まであります。</p>
-      <a class="btn btn--big" data-r-go href="reserve.html">この大きさで予約へ</a>
-    </div>
-  </div>
-  <div class="hero__stage" data-stage>
-    <div class="hero__cake"><div class="pie pie--hero" data-cake><img src="assets/img/w-berry.webp" width="1000" height="1000" alt="真上から見た、木いちごと苺の生クリーム"></div>
-    <p class="ruler" aria-hidden="true"><span data-cm>18cm</span></p></div>
-  </div>
-  <div class="hero__picks" role="group" aria-label="ケーキを選ぶ"><button type="button" data-pick="berry" aria-pressed="false"><img src="assets/img/w-berry-420.webp" width="420" height="420" alt="木いちごと苺の生クリーム"></button><button type="button" data-pick="star" aria-pressed="false"><img src="assets/img/w-star-420.webp" width="420" height="420" alt="苺の王冠"></button><button type="button" data-pick="violet" aria-pressed="false"><img src="assets/img/w-violet-420.webp" width="420" height="420" alt="ブルーベリーのムース"></button><button type="button" data-pick="choco" aria-pressed="false"><img src="assets/img/w-choco-420.webp" width="420" height="420" alt="いちじくのショコラタルト"></button><button type="button" data-pick="fruit" aria-pressed="false"><img src="assets/img/w-fruit-420.webp" width="420" height="420" alt="くだものとナッツのケーキ"></button><button type="button" data-pick="orange" aria-pressed="false"><img src="assets/img/w-orange-420.webp" width="420" height="420" alt="ブラッドオレンジのムース"></button></div>
-</section>
-<section class="now" aria-label="今日の営業"><p data-today>10:00〜18:30　水曜定休</p><p>ホールケーキのいちばん早い受け取り <b data-first>2日後から</b></p></section>
-
-<section class="season" data-season-block>
-  <div class="season__cake"><div class="pie" data-s-cake><img src="assets/img/w-orange.webp" width="1000" height="1000" alt=""></div></div>
-  <div class="season__text">
-    <h2 data-s-title>冬は、ブラッドオレンジ。</h2>
-    <p data-s-text>果汁を煮つめてムースにしました。上には、乾燥させた果肉とココナッツ、焼いたオーツ麦。やわらかいムースのあとに、かりっとした歯ざわりが残ります。</p>
-    <p class="season__name"><b data-s-name>ブラッドオレンジのムース</b><span data-s-price>5号 4,400円から</span></p>
-    <a class="link" data-s-link href="reserve.html?cake=orange">受け取れる日を見る</a>
+<section class="hero">
+  <picture class="hero__ph"><source media="(max-width: 899px)" srcset="assets/img/hero-sp.webp?v=df4aaa1b" width="1080" height="970"><img src="assets/img/hero.webp?v=156f18ec" width="2200" height="1524" alt="苺の断面が側面に並ぶ、苺のホールケーキ" fetchpriority="high"></picture>
+  <div class="hero__t">
+    <h1>特別な日にも、<br>いつものおやつにも。</h1>
+    <p>季節の素材を大切に、一つひとつ丁寧に仕上げるケーキと焼き菓子のお店です。</p>
+    <div class="hero__go"><a class="btn" href="order.html">オーダーケーキを予約する</a><a class="btn btn--line" href="cakes.html">ケーキを見る</a></div>
   </div>
 </section>
 
-<section class="whole" aria-labelledby="whole-t">
-  <div class="wrap sec"><h2 id="whole-t">ホールケーキは6種類</h2><a class="link" href="cakes.html">大きさと価格をくらべる</a></div>
-  <ul class="mosaic"><li style="--tint:#FBDDE3" data-item="berry"><a href="cakes.html#berry">
-<span class="pie" data-pull><img src="assets/img/w-berry.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>木いちごと苺の生クリーム</b><span><span data-price>3,400円</span>から</span></a></li><li style="--tint:#F6E3B4" data-item="star"><a href="cakes.html#star">
-<span class="pie" data-pull><img src="assets/img/w-star.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>苺の王冠</b><span><span data-price>4,600円</span>から</span></a></li><li style="--tint:#E4D8F0" data-item="violet"><a href="cakes.html#violet">
-<span class="pie" data-pull><img src="assets/img/w-violet.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>ブルーベリーのムース</b><span><span data-price>3,200円</span>から</span></a></li><li style="--tint:#E8D3CB" data-item="choco"><a href="cakes.html#choco">
-<span class="pie" data-pull><img src="assets/img/w-choco.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>いちじくのショコラタルト</b><span><span data-price>4,400円</span>から</span></a></li><li style="--tint:#DDE8C0" data-item="fruit"><a href="cakes.html#fruit">
-<span class="pie" data-pull><img src="assets/img/w-fruit.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>くだものとナッツのケーキ</b><span><span data-price>4,700円</span>から</span></a></li><li style="--tint:#FBD9B0" data-item="orange"><a href="cakes.html#orange">
-<span class="pie" data-pull><img src="assets/img/w-orange.webp" width="1000" height="1000" alt="" loading="lazy"></span>
-<b>ブラッドオレンジのムース</b><span><span data-price>4,400円</span>から</span></a></li></ul>
+<section class="intro wrap">
+  <div class="intro__a rv"><img src="assets/img/w-cheese.webp?v=107545d0" width="960" height="1200" alt="苺とベリー、食用ほおずきを飾ったチーズケーキ" loading=lazy></div>
+  <div class="intro__t rv"><h2>果物は、<br>その日の朝に切ります。</h2><p>切った果物は、時間がたつほど水が出て、香りが薄くなります。だから、土台は前の日までに仕込み、飾りつけは当日の朝に。</p><p>いちばんおいしい時間に、お渡しできるように作っています。</p></div>
+  <div class="intro__b rv"><img src="assets/img/p-hand.webp?v=787630c3" width="1300" height="1040" alt="作業台で、小さなタルトに苺を並べる手元" loading=lazy></div>
 </section>
 
-<section class="wrap block" aria-labelledby="cut-t">
-  <div class="sec"><h2 id="cut-t">ひときれは、店内でもお持ち帰りでも</h2><a class="link" href="cafe.html">カフェと焼菓子を見る</a></div>
-  <ul class="cuts"><li class="cutc" data-item="short"><img src="assets/img/s-short.webp" width="800" height="800" alt="苺のショートケーキ" loading="lazy">
-<h3>苺のショートケーキ</h3><p class="cutc__p" data-price>480円</p><p>卵を多めに使った、しっとりした生地。</p><p class="state" data-state></p></li><li class="cutc" data-item="cheese"><img src="assets/img/s-cheese.webp" width="800" height="800" alt="レアチーズ" loading="lazy">
-<h3>レアチーズ</h3><p class="cutc__p" data-price>460円</p><p>ブルーベリーをのせて、さっぱりと。</p><p class="state" data-state></p></li><li class="cutc" data-item="orange-cut"><img src="assets/img/s-orange.webp" width="800" height="800" alt="オレンジのケーキ" loading="lazy">
-<h3>オレンジのケーキ</h3><p class="cutc__p" data-price>500円</p><p>シロップで煮たオレンジを上に。</p><p class="state" data-state></p></li><li class="cutc" data-item="choco-cut"><img src="assets/img/s-choco.webp" width="800" height="800" alt="ショコラとさくらんぼ" loading="lazy">
-<h3>ショコラとさくらんぼ</h3><p class="cutc__p" data-price>520円</p><p>ココア生地に、チョコレートクリーム。</p><p class="state" data-state></p></li></ul>
+<section class="rail" aria-labelledby="t-rail">
+  <div class="wrap sec rv"><h2 id="t-rail">季節のケーキ</h2><a class="link" href="cakes.html">すべてのケーキと焼き菓子</a></div>
+  <div class="rail__v" data-rail tabindex="0" role="region" aria-label="季節のケーキ。横に動かして見られます"><ul data-rail-list><li class="card" data-item="c-short"><div class="card__ph"><img src="assets/img/c-short.webp?v=5d2ce7ef" width="960" height="1200" alt="苺のショートケーキ" loading=lazy></div>
+<h3>苺のショートケーキ</h3><p class="card__m"><span class="card__p" data-price>500円</span><span class="card__s">一年中</span></p><p class="card__d">卵を多めに使ったしっとりした生地に、生クリームと苺をはさみました。</p><p class="state" data-state></p></li><li class="card" data-item="c-rouge"><div class="card__ph"><img src="assets/img/c-rouge.webp?v=d2b5f1c4" width="960" height="1200" alt="苺のレアチーズ" loading=lazy></div>
+<h3>苺のレアチーズ</h3><p class="card__m"><span class="card__p" data-price>520円</span><span class="card__s">12月から5月</span></p><p class="card__d">苺のソースの甘ずっぱさと、なめらかなチーズ。</p><p class="state" data-state></p></li><li class="card" data-item="c-cassis"><div class="card__ph"><img src="assets/img/c-cassis.webp?v=569057b4" width="960" height="1200" alt="カシスと赤い実のケーキ" loading=lazy></div>
+<h3>カシスと赤い実のケーキ</h3><p class="card__m"><span class="card__p" data-price>580円</span><span class="card__s">10月から2月</span></p><p class="card__d">カシスのクリームをはさんだ、色の層が美しいケーキ。</p><p class="state" data-state></p></li><li class="card" data-item="c-berry"><div class="card__ph"><img src="assets/img/c-berry.webp?v=0398af65" width="960" height="1200" alt="ベリーのタルト" loading=lazy></div>
+<h3>ベリーのタルト</h3><p class="card__m"><span class="card__p" data-price>540円</span><span class="card__s">一年中</span></p><p class="card__d">香ばしいタルトに、カスタードと4種類のベリー。</p><p class="state" data-state></p></li><li class="card" data-item="c-choco"><div class="card__ph"><img src="assets/img/c-choco.webp?v=9a9a8674" width="960" height="1200" alt="ショコラとクリームのタルト" loading=lazy></div>
+<h3>ショコラとクリームのタルト</h3><p class="card__m"><span class="card__p" data-price>560円</span><span class="card__s">10月から3月</span></p><p class="card__d">ほろ苦いチョコレートと、小さく絞ったクリーム。</p><p class="state" data-state></p></li><li class="card" data-item="c-citron"><div class="card__ph"><img src="assets/img/c-citron.webp?v=f16b9eeb" width="960" height="1200" alt="レモンのタルト" loading=lazy></div>
+<h3>レモンのタルト</h3><p class="card__m"><span class="card__p" data-price>480円</span><span class="card__s">3月から8月</span></p><p class="card__d">皮まで使ったレモンのクリーム。すっきりした後味です。</p><p class="state" data-state></p></li><li class="card" data-item="c-blue"><div class="card__ph"><img src="assets/img/c-blue.webp?v=c4e06322" width="960" height="1200" alt="ブルーベリーのタルト" loading=lazy></div>
+<h3>ブルーベリーのタルト</h3><p class="card__m"><span class="card__p" data-price>520円</span><span class="card__s">6月から9月</span></p><p class="card__d">夏のあいだだけ。大粒のブルーベリーを山盛りに。</p><p class="state" data-state></p></li></ul></div>
 </section>
+
+<section class="feat" data-season-block>
+  <div class="feat__ph rv" data-s-ph><img src="assets/img/w-rouge.webp?v=b4e4913e" width="960" height="1200" alt="苺のレアチーズ" loading=lazy></div>
+  <div class="feat__t rv"><h2 data-s-title>冬は、苺のレアチーズ。</h2><p data-s-text>なめらかなレアチーズに、苺を煮つめたソースを薄く流しました。上には、切ったばかりの苺とミントを輪のように飾ります。</p>
+  <p class="feat__n"><b data-s-name>苺のレアチーズ</b><span data-s-price>4号 3,500円から</span></p><a class="link" data-s-link href="reserve.html?cake=rouge">このケーキを予約する</a></div>
+</section>
+
+<section class="order wrap" aria-labelledby="t-order">
+  <div class="order__ph rv"><img src="assets/img/w-deco.webp?v=4723f6f8" width="960" height="1200" alt="ベリーを高く盛った、生クリームのデコレーションケーキ" loading=lazy></div>
+  <div class="order__t rv"><h2 id="t-order">お祝いの日の、<br>オーダーケーキ。</h2><p>2人で囲む4号から、12人で分ける7号まで。お名前を入れたプレートとろうそくは、無料でお付けします。</p><table class="sizes"><caption class="sr">大きさごとの人数と価格</caption><thead><tr><th scope="col">大きさ</th><th scope="col"><span class="sr">比べた図</span></th><th scope="col">人数の目安</th><th scope="col">価格（税込）</th></tr></thead><tbody><tr><th scope="row"><b>4号</b><span>直径12cm</span></th><td><i class="dia" style="--d:12" aria-hidden="true"></i></td><td>2〜3人</td><td>3,500円から</td></tr><tr><th scope="row"><b>5号</b><span>直径15cm</span></th><td><i class="dia" style="--d:15" aria-hidden="true"></i></td><td>4〜5人</td><td>4,400円から</td></tr><tr><th scope="row"><b>6号</b><span>直径18cm</span></th><td><i class="dia" style="--d:18" aria-hidden="true"></i></td><td>6〜8人</td><td>5,700円から</td></tr><tr><th scope="row"><b>7号</b><span>直径21cm</span></th><td><i class="dia" style="--d:21" aria-hidden="true"></i></td><td>9〜12人</td><td>7,900円から</td></tr></tbody></table>
+  <p class="order__n">ご予約は、お受け取りの3日前まで（ショコラ・ノワゼットは4日前まで）。</p><div class="go"><a class="btn" href="order.html">オーダーケーキを選ぶ</a><a class="link" href="guide.html">ご予約方法を見る</a></div></div>
+</section>
+
+<section class="bake" aria-labelledby="t-bake"><div class="wrap">
+  <div class="sec rv"><h2 id="t-bake">毎日のおやつに、焼き菓子を。</h2><a class="link" href="cakes.html#baked">焼き菓子を見る</a></div>
+  <ul class="baked"><li class="card card--big" data-item="weekend"><div class="card__ph"><img src="assets/img/b-weekend.webp?v=ca4b3124" width="1400" height="1050" alt="ウィークエンド・シトロン" loading=lazy></div>
+<h3>ウィークエンド・シトロン</h3><p class="card__m"><span class="card__p">1本 <span data-price>1,900円</span></span><span class="card__s">常温で7日</span></p><p class="card__d">レモンの皮と果汁を混ぜて焼き、レモンの砂糖衣をかけました。</p><p class="state" data-state></p></li><li class="card" data-item="madeleine"><div class="card__ph"><img src="assets/img/b-madeleine.webp?v=7968adb8" width="960" height="1200" alt="はちみつのマドレーヌ" loading=lazy></div>
+<h3>はちみつのマドレーヌ</h3><p class="card__m"><span class="card__p">1つ <span data-price>220円</span></span><span class="card__s">常温で10日</span></p><p class="card__d">はちみつを加えて、しっとりと焼き色よく。</p><p class="state" data-state></p></li><li class="card" data-item="pound"><div class="card__ph"><img src="assets/img/b-pound.webp?v=bfb576c6" width="960" height="1200" alt="バターのパウンドケーキ" loading=lazy></div>
+<h3>バターのパウンドケーキ</h3><p class="card__m"><span class="card__p">1切れ <span data-price>260円</span></span><span class="card__s">常温で10日</span></p><p class="card__d">材料は、粉と卵とバターと砂糖。飾らない味です。</p><p class="state" data-state></p></li><li class="card" data-item="cookie"><div class="card__ph"><img src="assets/img/b-cookie.webp?v=72731d5b" width="960" height="1200" alt="チョコチップクッキー" loading=lazy></div>
+<h3>チョコチップクッキー</h3><p class="card__m"><span class="card__p">5枚 <span data-price>560円</span></span><span class="card__s">常温で14日</span></p><p class="card__d">ふちはさっくり、真ん中は少しやわらかく。</p><p class="state" data-state></p></li></ul>
+</div></section>
 
 <section class="visit">
-  <img src="assets/img/p-hand.webp" width="1600" height="760" alt="作業台で、小さなタルトに苺を並べる手元" loading="lazy">
-  <div class="visit__t"><h2>飾るのは、<br>お渡しする日の朝。</h2><p>くだものは切ってから時間がたつと、水が出て味が薄くなります。ホールケーキは前の日までに土台を作り、くだものは当日の朝にのせます。だから、2〜3日前までのご予約をお願いしています。</p><a class="link" href="shop.html">営業日と場所を見る</a></div>
+  <div class="visit__ph rv"><img src="assets/img/p-case.webp?v=0efd5588" width="1600" height="1100" alt="木いちごのケーキや苺のタルトが並ぶショーケース" loading=lazy></div>
+  <div class="visit__t rv"><h2>お店でも、<br>お待ちしています。</h2><p class="today" data-today>10:00〜18:30　水曜定休</p>
+  <dl class="facts"><div><dt>営業時間</dt><dd>10:00〜18:30</dd></div><div><dt>定休日</dt><dd>水曜日、12月31日〜1月4日</dd></div><div><dt>住所</dt><dd>愛知県ひときれ市まるの町1-2-3</dd></div><div><dt>交通</dt><dd>まるの駅 南口から歩いて6分・駐車場6台</dd></div></dl>
+  <a class="link" href="shop.html">営業日のカレンダーと地図</a></div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap foot__in">
-    <div><p class="logo logo--foot"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 21V4a17 17 0 1 0 14.7 25.5z"/><path d="M23 17V1a17 17 0 0 1 14 24z"/></svg><span>まるとひときれ</span></p><p>ケーキとお茶の店</p></div>
-    <dl class="facts">
-      <div><dt>営業</dt><dd>10:00〜18:30　水曜定休</dd></div>
-      <div><dt>カフェ</dt><dd>11:00〜17:30</dd></div>
-      <div><dt>電話</dt><dd>000-000-0000</dd></div>
-      <div><dt>住所</dt><dd>愛知県ひときれ市まるの町1-2-3</dd></div>
+    <div class="foot__name"><p class="logo"><b>まるとひときれ</b><span>ケーキと焼き菓子の店</span></p></div>
+    <dl class="foot__facts">
+      <div><dt>営業時間</dt><dd>10:00〜18:30</dd></div><div><dt>定休日</dt><dd>水曜日</dd></div>
+      <div><dt>電話</dt><dd>000-000-0000</dd></div><div><dt>住所</dt><dd>愛知県ひときれ市まるの町1-2-3</dd></div>
     </dl>
+    <ul class="foot__nav"><li><a href="cakes.html">季節のケーキ・焼き菓子</a></li><li><a href="order.html">オーダーケーキ</a></li><li><a href="guide.html">ご予約方法</a></li><li><a href="shop.html">店舗情報・アクセス</a></li><li><a href="reserve.html">ケーキを予約する</a></li></ul>
     <p class="foot__note">くるっくstudioの自主制作サンプルです。店名・住所・電話番号・商品・価格は架空のもので、実際のご予約はできません。<a href="admin/index.html">お店用の管理画面を見る</a></p>
   </div>
 </footer>
